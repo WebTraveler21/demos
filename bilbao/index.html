@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f5c400">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f5c400'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-weight='900' font-size='44' text-anchor='middle' fill='%23d7262e'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Roboto+Slab:wght@800;900&family=Roboto+Condensed:ital,wght@0,800;0,900;1,900&family=Commissioner:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Permanent+Marker&family=Roboto+Slab:wght@800;900&family=Roboto+Condensed:ital,wght@0,800;0,900;1,900&family=Commissioner:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--yel:#f5c400;--blue:#1d3f9a;--red:#d7262e;--green:#1f7a3a;--paper:#f3ead8;--ink:#141414;
 --slab:"Roboto Slab",Georgia,serif;--cond:"Roboto Condensed","Arial Narrow",sans-serif;--text:Commissioner,system-ui,sans-serif;--r1:10px;--ease:cubic-bezier(.23,1,.32,1)}
@@ -138,6 +138,75 @@ body::after{content:"";position:fixed;inset:-60px;z-index:95;pointer-events:none
 .food figcaption{z-index:2}
 .slot .ds{opacity:0;transition:opacity .4s .3s}.slot.torn .ds{opacity:1}
 .slot .cap{z-index:2}
+
+/* === mural hero (their painted wall) === */
+.hero .wrap{display:block;padding-top:40px;padding-bottom:88px}
+.mural{display:grid;grid-template-columns:clamp(56px,8vw,104px) 1fr clamp(44px,6vw,80px);grid-template-areas:"u g l" "u b l" "u v y";gap:8px;background:#1b1b1b;padding:8px;border:3px solid var(--ink);box-shadow:12px 12px 0 rgba(0,0,0,.35)}
+.m{font-family:var(--slab);font-weight:900;text-transform:uppercase;line-height:.85;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+ text-shadow:.04em .04em 0 var(--paper),.075em .075em 0 var(--ink);-webkit-text-stroke:.012em var(--ink);position:relative}
+.m::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 80% at 30% 20%,rgba(255,255,255,.10),transparent 60%),radial-gradient(50% 60% at 80% 90%,rgba(0,0,0,.14),transparent 70%)}
+.m.u{grid-area:u;background:#f0a21a;color:var(--red);writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(2rem,5.4vw,4.6rem);letter-spacing:-.12em;padding:12px 0}
+.m.g{grid-area:g;background:var(--yel);color:var(--green);font-size:clamp(2.4rem,7vw,6rem);padding:14px 8px}
+.m.b{grid-area:b;background:var(--blue);padding:10px 8px 18px}
+.m.b .wm{font-size:clamp(4rem,15vw,13rem)}
+.m.l{grid-area:l;background:var(--paper);color:var(--red);writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(1.4rem,3.6vw,3rem);letter-spacing:-.14em;padding:10px 0}
+.m.v{grid-area:v;background:var(--green);color:var(--yel);font-size:clamp(3rem,9vw,8rem);padding:10px 8px}
+.m.y{grid-area:y;background:var(--paper);color:var(--blue);font-size:clamp(1.3rem,3.6vw,3rem);text-shadow:none;-webkit-text-stroke:0}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;margin-top:56px}
+.hgrid h1{margin-top:20px}
+.hprints{position:relative;min-height:440px}
+.hprints .print{position:absolute;right:4%;top:0;width:68%}
+.hprints .print.sm{right:auto;left:0;top:auto;bottom:-24px;width:44%}
+/* === film prints, taped === */
+.print{background:#fbf8f1;padding:10px 10px 0;box-shadow:0 2px 0 rgba(0,0,0,.08),0 14px 30px rgba(20,10,0,.28);transform:rotate(var(--r,0deg));position:relative;transition:transform .5s var(--ease)}
+.print.rv{opacity:0;transform:rotate(var(--r,0deg)) translateY(24px)}.print.rv.in{opacity:1;transform:rotate(var(--r,0deg))}
+.print::before{content:"";position:absolute;top:-14px;left:50%;width:96px;height:28px;margin-left:-48px;background:rgba(236,226,196,.78);box-shadow:0 1px 2px rgba(0,0,0,.15);transform:rotate(calc(var(--r,0deg) * -2));z-index:3;
+ -webkit-mask:linear-gradient(90deg,transparent 0 2px,#000 2px calc(100% - 2px),transparent 0)}
+.print .film{aspect-ratio:4/5;overflow:hidden}
+.print .film img{width:100%;height:100%;object-fit:cover}
+.print figcaption{font:400 1.15rem/1.25 "Permanent Marker",cursive;color:#2a2a2a;padding:12px 6px 16px;text-align:center}
+@media(hover:hover){.album .print:hover{transform:rotate(0) scale(1.03);z-index:4}}
+.album{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 32px;margin-top:56px}
+.album .print{width:calc(33.333% - 32px);min-width:240px}
+.album .print:nth-child(1){width:calc(45% - 32px)}.album .print:nth-child(2){width:calc(35% - 32px)}
+#food{background:#e8dcc2 repeating-linear-gradient(90deg,rgba(120,80,40,.05) 0 2px,transparent 2px 7px)}
+.print.big{max-width:520px}
+.print.big .film{aspect-ratio:1}
+/* === flyer === */
+#visit{background:#3a332b url("img/flyer.jpg") center/cover;position:relative}
+#visit::before{content:"";position:absolute;inset:0;background:rgba(30,24,18,.72)}
+.flyer{position:relative;max-width:980px;margin:0 auto;background:#f1ebdd;color:#222;padding:48px clamp(20px,5vw,56px) 32px;transform:rotate(-1.2deg);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.flyer.rv.in{transform:rotate(-1.2deg)}
+.fh{display:flex;flex-direction:column;align-items:flex-start;border-bottom:2px solid #222;padding-bottom:16px;margin-bottom:28px}
+.fw{font:900 clamp(4rem,12vw,8.5rem)/.85 var(--slab);color:#e0493a;letter-spacing:-.03em;text-shadow:.05em .05em 0 #f1ebdd,.09em .09em 0 #b5372c;transform:rotate(-4deg);transform-origin:left bottom}
+.fs{font:900 clamp(1.3rem,2.6vw,2rem) var(--cond);text-transform:uppercase;color:#2b3550;margin-top:10px;transform:rotate(-4deg);transform-origin:left}
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.fcol{font-family:Georgia,"Times New Roman",serif;font-size:1rem;line-height:1.55;text-align:justify;hyphens:auto}
+.fcol h3{font:900 1.1rem var(--cond);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 6px;color:#b5372c}
+.fcol h3:first-child{margin-top:0}
+.fcol .addr{font:900 1.6rem/1.05 var(--cond);text-transform:uppercase;text-align:left;margin:0 0 10px}
+.fcol a{font-weight:700}
+.fcta{margin-top:24px}
+.fmap{border:2px solid #222;min-height:380px;filter:sepia(.25) saturate(.85)}
+.fmap iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+.ff{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid #222;margin-top:28px;padding-top:12px;font:800 .85rem var(--text);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:960px){
+ .hgrid{grid-template-columns:1fr;gap:40px}
+ .hprints{min-height:0;height:min(120vw,520px);max-width:460px;width:100%;margin:0 auto}
+ .fcols{grid-template-columns:1fr}
+ .album .print,.album .print:nth-child(1),.album .print:nth-child(2){width:calc(50% - 16px);min-width:0}
+ .album .print:nth-child(1){width:100%;max-width:480px}
+}
+@media(max-width:600px){
+ .hero .wrap{padding-top:20px}
+ .mural{gap:5px;padding:5px;box-shadow:6px 6px 0 rgba(0,0,0,.35)}
+ .m.b .wm{font-size:4.1rem}
+ .album{gap:28px 14px}
+ .print{padding:6px 6px 0}.print figcaption{font-size:.85rem;padding:8px 2px 10px}
+ .print::before{width:64px;height:20px;margin-left:-32px;top:-10px}
+ .flyer{transform:rotate(-.6deg);padding-top:36px}.flyer.rv.in{transform:rotate(-.6deg)}
+ .fmap,.fmap iframe{min-height:300px}
+}
 .mbar{display:none}
 @media(max-width:960px){
   .navl{display:none}
@@ -185,16 +254,25 @@ body::after{content:"";position:fixed;inset:-60px;z-index:95;pointer-events:none
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div>
-      <span class="stamp rv" data-t>Νέος Κόσμος · 2026</span>
-      <span class="wm rv" aria-hidden="true">BILBAO</span>
-      <h1 class="rv"><span data-t>Πίτσα, παρέα</span> <b data-t>και good vibes.</b></h1>
-      <p class="rv" data-t>Καινούριο στέκι στη Σφιγγός 13Α. Ζύμη που φουσκώνει από νωρίς, πίτσα για μοίρασμα και ένας τοίχος γεμάτος αφίσες.</p>
-      <div class="ctas rv"><a class="btn y" href="#wall" data-t>Σκίσε μια αφίσα</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=37.9583658,23.7227405" target="_blank" rel="noopener" data-t>Οδηγίες</a></div>
+    <div class="mural rv" aria-label="BILBAO · Urban · Local · Good vibes · Love · 2026">
+      <div class="m u" aria-hidden="true">URBAN</div>
+      <div class="m g" aria-hidden="true">GOOD VIBES</div>
+      <div class="m b"><span class="wm">BILBAO</span></div>
+      <div class="m l" aria-hidden="true">LOCAL</div>
+      <div class="m v" aria-hidden="true">LOVE</div>
+      <div class="m y" aria-hidden="true">20<br>26</div>
     </div>
-    <div class="hpic rv">
-      <div class="ph film"><img src="img/pizza.jpg" alt="Πίτσα που μοιράζεται η παρέα" fetchpriority="high"><span class="ds">'26 10 13</span></div>
-      <img class="flyer" src="img/flyer.jpg" alt="Το φυλλάδιο Bilbao coming soon">
+    <div class="hgrid">
+      <div>
+        <span class="stamp rv" data-t>Νέος Κόσμος · 2026</span>
+        <h1 class="rv"><span data-t>Πίτσα, παρέα</span> <b data-t>και good vibes.</b></h1>
+        <p class="rv" data-t>Καινούριο στέκι στη Σφιγγός 13Α. Ζύμη που φουσκώνει από νωρίς, πίτσα για μοίρασμα και ένας τοίχος γεμάτος αφίσες.</p>
+        <div class="ctas rv"><a class="btn y" href="#wall" data-t>Σκίσε μια αφίσα</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=37.9583658,23.7227405" target="_blank" rel="noopener" data-t>Οδηγίες</a></div>
+      </div>
+      <div class="hprints rv">
+        <figure class="print" style="--r:3deg"><div class="film"><img src="img/pizza.jpg" alt="Πίτσα που μοιράζεται η παρέα" fetchpriority="high"><span class="ds">'26 10 13</span></div><figcaption>Good things are better shared.</figcaption></figure>
+        <figure class="print sm" style="--r:-7deg"><div class="film"><img src="img/flyer.jpg" alt="Το φυλλάδιο Bilbao coming soon"><span class="ds">'26 09 17</span></div><figcaption>Bilbao, soon.</figcaption></figure>
+      </div>
     </div>
   </div>
 </header>
@@ -213,23 +291,23 @@ body::after{content:"";position:fixed;inset:-60px;z-index:95;pointer-events:none
 
 <section id="food">
   <div class="wrap">
-    <div class="kick rv" data-t>Τι ψήνεται</div>
-    <h2 class="h2 rv">A few things are cooking.</h2>
+    <div class="kick rv">A few things are cooking.</div>
+    <h2 class="h2 rv" data-t>Τι ψήνεται</h2>
     <p class="sub rv" data-t>Ζύμη που ξεκουράζεται, πίτσα που μοιράζεται και dips για βούτηγμα.</p>
-    <div class="food">
-      <figure class="f1 film rv"><img src="img/drip.jpg" alt="Κομμάτια πίτσας με dip" loading="lazy"><span class="ds">'26 10 25</span><figcaption>You’ll want to save room for this.</figcaption></figure>
-      <figure class="f2 film rv"><img src="img/dough.jpg" alt="Μπαλίτσες ζύμης που φουσκώνουν" loading="lazy"><span class="ds">'26 09 28</span><figcaption>Things are heating up.</figcaption></figure>
-      <figure class="f3 film rv"><img src="img/dip.jpg" alt="Πίτσα που βουτάει σε σάλτσα" loading="lazy"><span class="ds">'26 09 19</span></figure>
-      <figure class="f4 film rv"><img src="img/gimme.jpg" alt="Πιάτο με πίτσα" loading="lazy"><span class="ds">'26 10 05</span></figure>
-      <figure class="f5 film rv"><img src="img/mirrors.jpg" alt="Οι στρογγυλοί καθρέφτες στον μπλε τοίχο" loading="lazy"><span class="ds">'26 10 09</span></figure>
+    <div class="album">
+      <figure class="print rv" style="--r:-3deg"><div class="film"><img src="img/drip.jpg" alt="Κομμάτια πίτσας με dip" loading="lazy"><span class="ds">'26 10 25</span></div><figcaption>You’ll want to save room for this.</figcaption></figure>
+      <figure class="print rv" style="--r:2.5deg"><div class="film"><img src="img/dough.jpg" alt="Μπαλίτσες ζύμης που φουσκώνουν" loading="lazy"><span class="ds">'26 09 28</span></div><figcaption>Things are heating up.</figcaption></figure>
+      <figure class="print rv" style="--r:-1.5deg"><div class="film"><img src="img/dip.jpg" alt="Πίτσα που βουτάει σε σάλτσα" loading="lazy"><span class="ds">'26 09 19</span></div><figcaption>A few things are cooking.</figcaption></figure>
+      <figure class="print rv" style="--r:3.5deg"><div class="film"><img src="img/gimme.jpg" alt="Πιάτο με πίτσα" loading="lazy"><span class="ds">'26 10 05</span></div><figcaption>Gimme some more.</figcaption></figure>
+      <figure class="print rv" style="--r:-2.5deg"><div class="film"><img src="img/mirrors.jpg" alt="Οι στρογγυλοί καθρέφτες στον μπλε τοίχο" loading="lazy"><span class="ds">'26 10 09</span></div><figcaption>Looks good from here.</figcaption></figure>
     </div>
-    <div class="soon rv"><b data-t>Ο κατάλογος</b><span data-t>έρχεται σύντομα στο site. Μέχρι τότε, τα νέα ανεβαίνουν πρώτα στο Instagram.</span></div>
+    <div class="soon rv" hidden><b data-t>Ο κατάλογος</b><span data-t>έρχεται σύντομα στο site. Μέχρι τότε, τα νέα ανεβαίνουν πρώτα στο Instagram.</span></div>
   </div>
 </section>
 
 <section id="people">
   <div class="wrap pp">
-    <div class="ph film rv"><img src="img/mural.jpg" alt="Η τοιχογραφία Bilbao: Urban, Local, Good vibes, Love" loading="lazy"><span class="ds">'26 09 22</span></div>
+    <figure class="print big rv" style="--r:-2deg"><div class="film"><img src="img/mural.jpg" alt="Η τοιχογραφία Bilbao: Urban, Local, Good vibes, Love" loading="lazy"><span class="ds">'26 09 22</span></div><figcaption>You’ll want to remember this name.</figcaption></figure>
     <div>
       <div class="kick rv" style="color:var(--blue)" data-t>Έλα με την παρέα</div>
       <h2 class="h2 rv">Bring your people.</h2>
@@ -240,17 +318,27 @@ body::after{content:"";position:fixed;inset:-60px;z-index:95;pointer-events:none
 </section>
 
 <section id="visit">
-  <div class="wrap visit">
-    <div>
-      <div class="kick rv" data-t>Πού θα μας βρεις</div>
-      <p class="addr rv" data-t>Σφιγγός 13Α, Νέος Κόσμος</p>
-      <div class="info rv">
-        <div><span data-t>Διεύθυνση</span><span data-t>Σφιγγός 13Α, 117 45 Αθήνα</span></div>
-        <div><span data-t>Ωράριο</span><a href="https://www.instagram.com/bilbao_athens/" target="_blank" rel="noopener" data-t>Δες το Instagram</a></div>
-        <div><span data-t>Οδηγίες</span><a href="https://www.google.com/maps/dir/?api=1&destination=37.9583658,23.7227405" target="_blank" rel="noopener">Google Maps ↗</a></div>
+  <div class="wrap">
+    <article class="flyer rv">
+      <header class="fh">
+        <span class="fw">BILBAO</span>
+        <span class="fs" data-t>Σφιγγός 13Α · Νέος Κόσμος</span>
+      </header>
+      <div class="fcols">
+        <div class="fcol">
+          <h3 data-t>Πού θα μας βρεις</h3>
+          <p class="addr" data-t>Σφιγγός 13Α, 117 45 Αθήνα</p>
+          <p data-t>Καινούριο στέκι στη Σφιγγός 13Α. Ζύμη που φουσκώνει από νωρίς, πίτσα για μοίρασμα και ένας τοίχος γεμάτος αφίσες.</p>
+          <h3 data-t>Ωράριο</h3>
+          <p><a href="https://www.instagram.com/bilbao_athens/" target="_blank" rel="noopener" data-t>Δες το Instagram</a></p>
+          <h3 data-t>Ο κατάλογος</h3>
+          <p data-t>Έρχεται σύντομα στο site. Μέχρι τότε, τα νέα ανεβαίνουν πρώτα στο Instagram.</p>
+          <p class="fcta"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=37.9583658,23.7227405" target="_blank" rel="noopener" data-t>Οδηγίες</a></p>
+        </div>
+        <div class="fmap"><iframe title="Χάρτης" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Bilbao+Athens,+%CE%A3%CF%86%CE%B9%CE%B3%CE%B3%CF%8C%CF%82+13A,+%CE%91%CE%B8%CE%AE%CE%BD%CE%B1&z=17&output=embed"></iframe></div>
       </div>
-    </div>
-    <div class="map rv"><iframe title="Χάρτης" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Bilbao+Athens,+%CE%A3%CF%86%CE%B9%CE%B3%CE%B3%CF%8C%CF%82+13A,+%CE%91%CE%B8%CE%AE%CE%BD%CE%B1&z=17&output=embed"></iframe></div>
+      <div class="ff"><span>#BilbaoAthens</span><span>#NeosKosmos</span><span>@bilbao_athens</span></div>
+    </article>
   </div>
 </section>
 
@@ -283,10 +371,10 @@ const EN={
 "Πριν ανοίξει, το Bilbao μιλούσε μόνο με αφίσες. Πάτα ή τράβα μια αφίσα για να δεις τι κρύβεται από πίσω.":"Before opening, Bilbao only spoke in posters. Tap or drag a poster to see what’s behind it.",
 "Κόλλα τις ξανά":"Stick them back",
 "Ζύμη που ξεκουράζεται, πίτσα που μοιράζεται και dips για βούτηγμα.":"Resting dough, pizza for sharing, and dips for dunking.",
-"Ο κατάλογος":"The menu","έρχεται σύντομα στο site. Μέχρι τότε, τα νέα ανεβαίνουν πρώτα στο Instagram.":"is coming to the site soon. Until then, news drops first on Instagram.",
+"Ο κατάλογος":"The menu","Έρχεται σύντομα στο site. Μέχρι τότε, τα νέα ανεβαίνουν πρώτα στο Instagram.":"Coming to the site soon. Until then, news drops first on Instagram.","έρχεται σύντομα στο site. Μέχρι τότε, τα νέα ανεβαίνουν πρώτα στο Instagram.":"is coming to the site soon. Until then, news drops first on Instagram.",
 "Έλα με την παρέα":"Come with your crew",
 "Το Bilbao είναι φτιαγμένο για μοίρασμα: μια πίτσα στη μέση, όλοι γύρω της. Ακολούθησε στο Instagram για να μάθεις πρώτος τι ψήνεται.":"Bilbao is made for sharing: one pizza in the middle, everyone around it. Follow on Instagram to be the first to know what’s cooking.",
-"στο Google":"on Google","Πού θα μας βρεις":"Find us","Σφιγγός 13Α, Νέος Κόσμος":"13A Sfiggos St, Neos Kosmos",
+"στο Google":"on Google","Πού θα μας βρεις":"Find us","Σφιγγός 13Α, Νέος Κόσμος":"13A Sfiggos St, Neos Kosmos","Σφιγγός 13Α · Νέος Κόσμος":"13A Sfiggos St · Neos Kosmos",
 "Διεύθυνση":"Address","Σφιγγός 13Α, 117 45 Αθήνα":"13A Sfiggos St, 117 45 Athens","Ωράριο":"Hours","Δες το Instagram":"See Instagram",
 "Bilbao Athens · Σφιγγός 13Α, Νέος Κόσμος":"Bilbao Athens · 13A Sfiggos St, Neos Kosmos","Ιστοσελίδα από":"Website by",
 "Πίτσα που μοιράζεται η παρέα":"Pizza being shared","Το φυλλάδιο Bilbao coming soon":"The Bilbao coming soon flyer","Κομμάτια πίτσας με dip":"Pizza slices with a dip",
