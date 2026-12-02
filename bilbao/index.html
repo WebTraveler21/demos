@@ -9,11 +9,12 @@
 <meta name="theme-color" content="#f5c400">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f5c400'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-weight='900' font-size='44' text-anchor='middle' fill='%23d7262e'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@800;900&family=Roboto+Condensed:ital,wght@0,800;0,900;1,900&family=Commissioner:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Roboto+Slab:wght@800;900&family=Roboto+Condensed:ital,wght@0,800;0,900;1,900&family=Commissioner:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--yel:#f5c400;--blue:#1d3f9a;--red:#d7262e;--green:#1f7a3a;--paper:#f3ead8;--ink:#141414;
 --slab:"Roboto Slab",Georgia,serif;--cond:"Roboto Condensed","Arial Narrow",sans-serif;--text:Commissioner,system-ui,sans-serif;--r1:10px;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
 body{font-family:var(--text);background:var(--paper);color:var(--ink);line-height:1.6;padding-top:36px;overflow-x:hidden}
 img{display:block;max-width:100%}
@@ -70,7 +71,7 @@ section{padding:96px 0}
 
 /* poster wall — the wow */
 #wall{background:#2b2b2b url("img/posters.jpg") center/cover;position:relative;border-bottom:3px solid var(--ink)}
-#wall::before{content:"";position:absolute;inset:0;background:rgba(20,20,20,.82)}
+#wall::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.86) 0,rgba(20,20,20,.6) 340px,rgba(20,20,20,.45) 100%)}
 #wall .wrap{position:relative}
 #wall .h2{color:var(--yel)}#wall .sub{color:#ddd}#wall .kick{color:#ff8f95}
 .posters{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
@@ -124,6 +125,19 @@ footer{background:var(--ink);color:var(--paper);text-align:center;padding:64px 0
 footer .wm{font-size:4.5rem;display:inline-block;text-shadow:.04em .04em 0 var(--paper),.075em .075em 0 var(--yel);-webkit-text-stroke:0}
 footer p{margin-top:16px;font-size:.9rem;opacity:.85}
 
+
+/* analog film look, like their photos */
+body::after{content:"";position:fixed;inset:-60px;z-index:95;pointer-events:none;opacity:.16;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-12px,-8px)}80%{transform:translate(26px,20px)}100%{transform:translate(0,0)}}
+.film{position:relative}
+.film::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(20,10,0,.42) 100%),linear-gradient(115deg,rgba(255,140,40,.18),transparent 35%);mix-blend-mode:multiply}
+.film img{filter:saturate(.92) contrast(1.04) sepia(.08)}
+.ds{position:absolute;right:14px;bottom:10px;z-index:2;font:400 1.35rem/1 VT323,ui-monospace,monospace;letter-spacing:.08em;color:#ff8a22;text-shadow:0 0 4px rgba(255,110,20,.9),0 0 10px rgba(255,90,0,.5);pointer-events:none}
+.food figcaption{z-index:2}
+.slot .ds{opacity:0;transition:opacity .4s .3s}.slot.torn .ds{opacity:1}
+.slot .cap{z-index:2}
 .mbar{display:none}
 @media(max-width:960px){
   .navl{display:none}
@@ -154,7 +168,7 @@ footer p{margin-top:16px;font-size:.9rem;opacity:.85}
   .soon{flex-direction:column;align-items:flex-start}
   .map,.map iframe{min-height:340px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){body::after{display:none}*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -179,7 +193,7 @@ footer p{margin-top:16px;font-size:.9rem;opacity:.85}
       <div class="ctas rv"><a class="btn y" href="#wall" data-t>Σκίσε μια αφίσα</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=37.9583658,23.7227405" target="_blank" rel="noopener" data-t>Οδηγίες</a></div>
     </div>
     <div class="hpic rv">
-      <div class="ph"><img src="img/pizza.jpg" alt="Πίτσα που μοιράζεται η παρέα" fetchpriority="high"></div>
+      <div class="ph film"><img src="img/pizza.jpg" alt="Πίτσα που μοιράζεται η παρέα" fetchpriority="high"><span class="ds">'26 10 13</span></div>
       <img class="flyer" src="img/flyer.jpg" alt="Το φυλλάδιο Bilbao coming soon">
     </div>
   </div>
@@ -203,11 +217,11 @@ footer p{margin-top:16px;font-size:.9rem;opacity:.85}
     <h2 class="h2 rv">A few things are cooking.</h2>
     <p class="sub rv" data-t>Ζύμη που ξεκουράζεται, πίτσα που μοιράζεται και dips για βούτηγμα.</p>
     <div class="food">
-      <figure class="f1 rv"><img src="img/drip.jpg" alt="Κομμάτια πίτσας με dip" loading="lazy"><figcaption>You’ll want to save room for this.</figcaption></figure>
-      <figure class="f2 rv"><img src="img/dough.jpg" alt="Μπαλίτσες ζύμης που φουσκώνουν" loading="lazy"><figcaption>Things are heating up.</figcaption></figure>
-      <figure class="f3 rv"><img src="img/dip.jpg" alt="Πίτσα που βουτάει σε σάλτσα" loading="lazy"></figure>
-      <figure class="f4 rv"><img src="img/gimme.jpg" alt="Πιάτο με πίτσα" loading="lazy"></figure>
-      <figure class="f5 rv"><img src="img/mirrors.jpg" alt="Οι στρογγυλοί καθρέφτες στον μπλε τοίχο" loading="lazy"></figure>
+      <figure class="f1 film rv"><img src="img/drip.jpg" alt="Κομμάτια πίτσας με dip" loading="lazy"><span class="ds">'26 10 25</span><figcaption>You’ll want to save room for this.</figcaption></figure>
+      <figure class="f2 film rv"><img src="img/dough.jpg" alt="Μπαλίτσες ζύμης που φουσκώνουν" loading="lazy"><span class="ds">'26 09 28</span><figcaption>Things are heating up.</figcaption></figure>
+      <figure class="f3 film rv"><img src="img/dip.jpg" alt="Πίτσα που βουτάει σε σάλτσα" loading="lazy"><span class="ds">'26 09 19</span></figure>
+      <figure class="f4 film rv"><img src="img/gimme.jpg" alt="Πιάτο με πίτσα" loading="lazy"><span class="ds">'26 10 05</span></figure>
+      <figure class="f5 film rv"><img src="img/mirrors.jpg" alt="Οι στρογγυλοί καθρέφτες στον μπλε τοίχο" loading="lazy"><span class="ds">'26 10 09</span></figure>
     </div>
     <div class="soon rv"><b data-t>Ο κατάλογος</b><span data-t>έρχεται σύντομα στο site. Μέχρι τότε, τα νέα ανεβαίνουν πρώτα στο Instagram.</span></div>
   </div>
@@ -215,7 +229,7 @@ footer p{margin-top:16px;font-size:.9rem;opacity:.85}
 
 <section id="people">
   <div class="wrap pp">
-    <div class="ph rv"><img src="img/mural.jpg" alt="Η τοιχογραφία Bilbao: Urban, Local, Good vibes, Love" loading="lazy"></div>
+    <div class="ph film rv"><img src="img/mural.jpg" alt="Η τοιχογραφία Bilbao: Urban, Local, Good vibes, Love" loading="lazy"><span class="ds">'26 09 22</span></div>
     <div>
       <div class="kick rv" style="color:var(--blue)" data-t>Έλα με την παρέα</div>
       <h2 class="h2 rv">Bring your people.</h2>
@@ -254,12 +268,12 @@ footer p{margin-top:16px;font-size:.9rem;opacity:.85}
 <script>
 /* posters = their own real captions + the photo they were posted with */
 const POSTERS=[
- {c:'p1',t:'No such thing as enough.',d:'17.10',img:'enough.jpg',alt:['Μπολ με σάλτσα σε κίτρινο τελάρο','A bowl of sauce on a yellow crate']},
- {c:'p2',t:'Gimme some more.',d:'05.10',img:'gimme.jpg',alt:['Πιάτο με πίτσα','A plate of pizza']},
- {c:'p3',t:'Good things are better shared.',d:'13.10',img:'pizza.jpg',alt:['Πίτσα που μοιράζεται η παρέα','Pizza being shared']},
- {c:'p4',t:'You’re gonna like it here.',d:'25.09',img:'posters.jpg',alt:['Ο τοίχος με τις αφίσες','The poster wall']},
- {c:'p5',t:'Looks good from here.',d:'25.10',img:'drip.jpg',alt:['Κομμάτια πίτσας με dip','Pizza slices with a dip']},
- {c:'p6',t:'You’ll want to remember this name.',d:'22.09',img:'goodvibes.jpg',alt:['Η τοιχογραφία Good vibes','The Good vibes mural']}];
+ {c:'p1',t:'No such thing as enough.',d:'17.10',img:'enough.jpg',ds:"'26 10 17",alt:['Μπολ με σάλτσα σε κίτρινο τελάρο','A bowl of sauce on a yellow crate']},
+ {c:'p2',t:'Gimme some more.',d:'05.10',img:'gimme.jpg',ds:"'26 10 05",alt:['Πιάτο με πίτσα','A plate of pizza']},
+ {c:'p3',t:'Good things are better shared.',d:'13.10',img:'pizza.jpg',ds:"'26 10 13",alt:['Πίτσα που μοιράζεται η παρέα','Pizza being shared']},
+ {c:'p4',t:'You’re gonna like it here.',d:'25.09',img:'posters.jpg',ds:"'26 09 25",alt:['Ο τοίχος με τις αφίσες','The poster wall']},
+ {c:'p5',t:'Looks good from here.',d:'25.10',img:'drip.jpg',ds:"'26 10 25",alt:['Κομμάτια πίτσας με dip','Pizza slices with a dip']},
+ {c:'p6',t:'You’ll want to remember this name.',d:'22.09',img:'goodvibes.jpg',ds:"'26 10 21",alt:['Η τοιχογραφία Good vibes','The Good vibes mural']}];
 const EN={
 "Πρόταση νέας ιστοσελίδας για το Bilbao από τη":"Website proposal for Bilbao by","Σας αρέσει;":"Like it?",
 "Ο τοίχος":"The wall","Τι ψήνεται":"What’s cooking","Πού":"Where","Νέος Κόσμος · 2026":"Neos Kosmos · 2026",
@@ -287,7 +301,7 @@ const AT=[...document.querySelectorAll('[alt],[title]')].flatMap(e=>['alt','titl
 /* poster wall */
 const wall=document.getElementById('posters');
 let torn=new Set();
-function buildWall(){wall.innerHTML=POSTERS.map((p,i)=>`<div class="slot${torn.has(i)?' torn':''}" data-i="${i}"><img src="img/${p.img}" alt="${p.alt[lang==='en'?1:0]}" loading="lazy"><span class="cap">${p.t}</span>
+function buildWall(){wall.innerHTML=POSTERS.map((p,i)=>`<div class="slot film${torn.has(i)?' torn':''}" data-i="${i}"><img src="img/${p.img}" alt="${p.alt[lang==='en'?1:0]}" loading="lazy"><span class="cap">${p.t}</span><span class="ds">${p.ds}</span>
   <button class="poster ${p.c}" type="button" aria-label="${lang==='en'?'Tear poster':'Σκίσε την αφίσα'}"><span class="d"><span>Bilbao</span><span>${p.d}.2026</span></span><span class="t">${p.t}</span><span class="d"><span>#NeosKosmos</span><span>${lang==='en'?'tear here ↘':'σκίσε εδώ ↘'}</span></span><span class="peel"></span></button></div>`).join('');count()}
 function count(){document.getElementById('wallcount').textContent=lang==='en'?`${torn.size} / ${POSTERS.length} posters torn`:`${torn.size} / ${POSTERS.length} αφίσες σκισμένες`;
   document.getElementById('wallreset').hidden=!torn.size}
