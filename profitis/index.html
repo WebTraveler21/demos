@@ -335,6 +335,12 @@ footer p{font-size:.9rem}
   </div>
 </section>
 
+<section style="padding-bottom:0">
+  <div class="wrap">
+    <a class="morning rv" href="../athineza/"><img src="../athineza/img/girl-red.png" alt="Αθηνέζα" style="object-fit:contain;background:#fbf6ec;padding:8px"><span><h3 data-t>Το πρωί, στην ίδια γωνία: Αθηνέζα</h3><p data-t>Καφές, focaccia και cinnamon rolls από τις 7:00, στην ίδια ακριβώς διεύθυνση.</p></span><span class="go" data-t>Δες την Αθηνέζα →</span></a>
+  </div>
+</section>
+
 <section id="visit">
   <div class="wrap visit">
     <div>
@@ -481,7 +487,7 @@ document.addEventListener('pointermove',e=>{if(!matchMedia('(hover:hover)').matc
 
 
 /* Greek caps (Alegreya SC) must have no tonos */
-const CAPS='h1,h2,h3,h4,.kick,.navl,.btn,.brand b,.mtabs,.card b,.slot b,.mbar,.morning .go,.big blockquote,.mi .pr';
+const CAPS='h1,h2,h3,h4,.kick,.navl,.btn,.brand b,.mtabs,.card b,.slot b,.mbar,.big blockquote,.mi .pr';
 const deacc=t=>t.normalize('NFD').replace(/́/g,'').normalize('NFC');
 function capsFix(){document.querySelectorAll(CAPS).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=deacc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}})}
 new MutationObserver(()=>capsFix()).observe(document.body,{childList:true,subtree:true});

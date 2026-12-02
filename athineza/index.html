@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Αθηνέζα · Φουρνομπραντσάδικο στο Παγκράτι</title>
+<meta name="description" content="Focaccia, cinnamon rolls, brunch και specialty καφές στην πλατεία Προφήτη Ηλία, Παγκράτι. Από τις 7:00. Delivery με efood.">
+<meta name="theme-color" content="#b8263a">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b8263a;--red2:#97182b;--cream:#fbf6ec;--paper:#fffdf8;--ink:#1c1b1a;--mute:#6b625a;--dmd:#ff8a1e;--grid:rgba(184,38,58,.1);
+--disp:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--text:"Sofia Sans",system-ui,sans-serif;--r1:12px;--r2:24px;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:var(--text);background:var(--cream);color:var(--ink);line-height:1.6;padding-top:36px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.disp{font-family:var(--disp);font-weight:900;line-height:.92;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+p{text-wrap:pretty}
+.tab{font-variant-numeric:tabular-nums lining-nums}
+.tiles{background-color:var(--paper);background-image:linear-gradient(var(--grid) 2px,transparent 2px),linear-gradient(90deg,var(--grid) 2px,transparent 2px);background-size:32px 32px}
+.demobar{position:fixed;inset:0 0 auto 0;z-index:90;background:var(--ink);color:#fff;font:600 .8rem/1.4 var(--text);text-align:center;padding:8px 14px}
+.demobar a{font-weight:800;color:#ffb3bd}
+
+nav{position:sticky;top:36px;z-index:60;background:rgba(251,246,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:50px;width:auto}
+.brand b{font:900 1.7rem/1 var(--disp);color:var(--red);letter-spacing:.02em}
+.brand i{display:block;font:700 .66rem var(--text);letter-spacing:.18em;color:var(--ink);font-style:normal}
+.navl{display:flex;gap:24px;margin-left:auto;font:800 1.15rem var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.navl a{text-decoration:none}
+@media(hover:hover){.navl a:hover{color:var(--red)}}
+.lang{display:inline-flex;border:2px solid var(--ink);border-radius:999px;padding:2px;font:800 12px/1 var(--text)}
+.lang button{all:unset;cursor:pointer;padding:6px 10px;border-radius:999px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:800 1.2rem var(--disp);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;border:2px solid var(--ink);background:var(--red);color:#fff;box-shadow:4px 4px 0 var(--ink);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}}
+nav .btn{min-height:42px;padding:0 18px;font-size:1.05rem;box-shadow:3px 3px 0 var(--ink)}
+
+/* DMD (pinball dot-matrix display) */
+.dmd{position:relative;display:inline-flex;align-items:center;gap:10px;background:#141210;color:var(--dmd);font:800 1.15rem/1 var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;border-radius:8px;border:2px solid var(--ink);text-shadow:0 0 8px rgba(255,138,30,.7);overflow:hidden}
+.dmd::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#141210 1px,transparent 1px) 0 0/3px 3px,linear-gradient(90deg,#141210 1px,transparent 1px) 0 0/3px 3px;opacity:.6}
+.dmd.off{color:#d9822f;text-shadow:none}
+.dmd i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+
+/* hero */
+.hero{padding:56px 0 88px;border-bottom:2px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(3.4rem,7.6vw,6.6rem);margin:24px 0 20px}
+.hero h1 span{color:var(--red)}
+.hero h1 s{text-decoration:none;display:inline-block;background:var(--ink);color:var(--cream);padding:0 .14em;transform:rotate(-2deg)}
+.lead{font-size:1.18rem;max-width:44ch;color:#3a342f}
+.lead small{display:block;margin-top:8px;font-size:.95rem;color:var(--mute)}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.photo{position:relative}
+.photo .frame{border:2px solid var(--ink);border-radius:var(--r2);overflow:hidden;box-shadow:10px 10px 0 var(--red);aspect-ratio:4/5;transform:rotate(1.5deg)}
+.photo .frame img{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;left:-48px;bottom:-36px;width:168px;height:168px;display:grid;place-items:center}
+.sticker .ring{position:absolute;inset:0;animation:spin 22s linear infinite}
+.sticker .face{width:118px;height:118px;border-radius:50%;background:var(--red);border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+.sticker .face img{width:78%;margin-top:10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{position:absolute;right:-12px;top:28px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font:800 1rem var(--disp);text-transform:uppercase;letter-spacing:.04em;transform:rotate(6deg);box-shadow:3px 3px 0 var(--ink)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* marquee */
+.marq{background:var(--red);color:var(--cream);border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marq div{display:inline-flex;gap:32px;padding:14px 0;animation:marq 26s linear infinite;font:900 1.6rem var(--disp);text-transform:uppercase;letter-spacing:.03em}
+.marq span::after{content:"✺";margin-left:32px;color:#ffc2ca}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+section{padding:96px 0}
+.kick{font:800 .85rem var(--text);letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.h2{font-size:clamp(2.8rem,5.6vw,4.6rem);margin:12px 0 16px}
+.sub{max-width:58ch;font-size:1.08rem;color:#3a342f}
+
+/* menu */
+#menu{border-bottom:2px solid var(--ink)}
+.mtop{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.mtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:40px -24px 0;padding:4px 24px 12px}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{flex:none;border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:8px 18px;min-height:46px;font:800 1.15rem var(--disp);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.mtabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.board{background:#22201d;color:#f5efe4;border-radius:var(--r2);border:10px solid #5a3e28;box-shadow:inset 0 0 60px rgba(0,0,0,.5),8px 8px 0 var(--ink);padding:40px 48px;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:4px 56px;animation:fade .4s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mi{display:grid;grid-template-columns:1fr auto;gap:0 16px;padding:14px 0;border-bottom:1px dashed rgba(245,239,228,.22)}
+.mi h4{font:800 1.45rem/1.1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.mi .pr{font:800 1.45rem var(--disp);color:#ffc2ca;white-space:nowrap}
+.mi p{grid-column:1/3;color:#cfc6b8;font-size:.95rem;margin-top:2px}
+.bnote{grid-column:1/-1;font-style:italic;color:#cfc6b8;margin-top:16px;font-size:.95rem}
+.ps{font:700 1.05rem var(--text);font-style:italic;color:var(--red);margin-top:24px;transform:rotate(-1deg);display:inline-block}
+
+/* pinball */
+#pinball{background:var(--ink);color:var(--cream);border-bottom:2px solid var(--ink);overflow:hidden}
+#pinball .kick{color:#ff9fae}
+#pinball .sub{color:#d7cfc3}
+.pb{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center}
+.howto{display:grid;gap:12px;margin-top:24px;font-size:1rem;color:#d7cfc3}
+.howto b{color:#fff}
+kbd{display:inline-block;min-width:28px;text-align:center;border:2px solid #d7cfc3;border-bottom-width:4px;border-radius:6px;padding:0 6px;font:800 .85rem var(--text);color:#fff}
+.cab{width:min(380px,100%,calc((100svh - 240px) * .62 + 28px));min-width:280px;background:var(--red);border:2px solid #000;border-radius:28px 28px 16px 16px;padding:14px;box-shadow:0 30px 80px -20px rgba(184,38,58,.6)}
+.cab .dmd{display:flex;justify-content:space-between;width:100%;margin-bottom:12px;min-height:46px;font-size:1.05rem}
+.cab .glass{position:relative;border-radius:14px;overflow:hidden;border:2px solid #000;background:var(--paper)}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(28,27,26,.55);transition:opacity .25s}
+.start[hidden]{display:none}
+.start .btn{font-size:1.5rem;min-height:60px;padding:0 32px}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pads button{min-height:64px;border-radius:14px;border:2px solid #000;background:var(--cream);color:var(--ink);font:900 1.3rem var(--disp);text-transform:uppercase;letter-spacing:.05em;box-shadow:0 5px 0 #000;-webkit-user-select:none;user-select:none;touch-action:none}
+.pads button.on{transform:translateY(4px);box-shadow:0 1px 0 #000;background:#fff}
+@media(hover:hover) and (pointer:fine){.pads{display:none}}
+.result{margin-top:32px;background:var(--cream);color:var(--ink);border:2px solid #000;border-radius:var(--r2);padding:24px;box-shadow:6px 6px 0 var(--red)}
+.result[hidden]{display:none}
+.result .disp{font-size:2.6rem;color:var(--red);margin:4px 0 8px}
+.result .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.result .btn{min-height:46px;font-size:1.05rem}
+
+/* notes on pegboard */
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.note{position:relative;background:var(--paper);border:2px solid var(--ink);padding:32px 24px 24px;box-shadow:5px 5px 0 var(--ink)}
+.note:nth-child(1){transform:rotate(-2deg)}.note:nth-child(2){transform:rotate(1.5deg);background:#ffe3e6}.note:nth-child(3){transform:rotate(-1deg);background:#fff1c9}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+.note h3{font-size:2.2rem;margin-bottom:8px}
+.note p{color:#3a342f}
+.note a{font-weight:700}
+
+/* gallery */
+#gallery{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:16px;margin-top:48px}
+.gal figure{border:2px solid var(--ink);border-radius:var(--r1);overflow:hidden;position:relative;background:#ddd}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+@media(hover:hover){.gal figure:hover img{transform:scale(1.05)}}
+.gal .w{grid-column:span 2}.gal .t{grid-row:span 2}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:4px 12px;font:800 .95rem var(--disp);text-transform:uppercase}
+
+/* reviews */
+.rgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;margin-top:40px;align-items:start}
+.big{background:var(--red);color:var(--cream);border:2px solid var(--ink);border-radius:var(--r2);padding:48px 40px;box-shadow:8px 8px 0 var(--ink);position:relative}
+.big blockquote{font:900 clamp(2rem,3.6vw,3rem)/1 var(--disp);text-transform:uppercase}
+.big cite,.small cite{display:block;font-style:normal;margin-top:16px;font-size:.92rem;font-weight:700}
+.big img{position:absolute;right:24px;top:-56px;width:92px;transform:rotate(8deg)}
+.glink{text-decoration:none;border-bottom:2px solid currentColor}
+.small{border-bottom:2px solid var(--ink);padding:18px 0}
+.small:first-child{padding-top:0}
+.small p{font-size:1.1rem;font-weight:600}
+.small .st{color:var(--red);letter-spacing:.1em;font-size:.85rem}
+.score{display:flex;gap:24px;margin-top:32px;flex-wrap:wrap}
+.score div{border:2px solid var(--ink);border-radius:var(--r1);padding:12px 18px;background:var(--paper)}
+.score b{font:900 2.4rem/1 var(--disp)}
+.score span{display:block;font-size:.85rem;color:var(--mute)}
+
+/* order */
+#order{border-top:2px solid var(--ink)}
+.ord{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
+.oc{border:2px solid var(--ink);border-radius:var(--r2);padding:32px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+@media(hover:hover){.oc:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}}
+.oc.ef{background:var(--red);color:#fff}
+.oc.ph{background:var(--paper)}
+.oc h3{font-size:2.6rem}
+.oc p{font-size:1.02rem;opacity:.9}
+.oc .go{margin-top:auto;font:900 1.4rem var(--disp);text-transform:uppercase}
+
+/* evening */
+.evening{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;background:#15110d;color:#efe2c4;border-radius:var(--r2);padding:28px 36px;text-decoration:none;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--red);transition:transform .2s var(--ease)}
+@media(hover:hover){.evening:hover{transform:translateY(-3px)}}
+.evening img{width:58px}
+.evening h3{font-size:2.3rem;color:#f2a93b}
+.evening p{color:#cbbd9f}
+.evening .go{font:900 1.3rem var(--disp);text-transform:uppercase;color:#f2a93b;white-space:nowrap}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.map{border:2px solid var(--ink);border-radius:var(--r2);overflow:hidden;box-shadow:8px 8px 0 var(--ink);min-height:440px}
+.map iframe{width:100%;height:100%;min-height:440px;border:0;display:block}
+.hours{width:100%;border-collapse:collapse;margin-top:16px;font-size:1.05rem}
+.hours td{padding:9px 0;border-bottom:2px dashed rgba(28,27,26,.2)}
+.hours td:last-child{text-align:right;font-weight:800}
+.hours tr.today td{color:var(--red)}
+.contact{display:grid;gap:8px;margin-top:24px;font-weight:700}
+.contact a{text-decoration:none}
+footer{background:var(--red);color:var(--cream);text-align:center;padding:64px 0 120px;border-top:2px solid var(--ink)}
+footer img{width:150px;margin:0 auto 20px}
+footer p{font-size:.9rem;opacity:.9}
+
+.mbar{display:none}
+@media(max-width:960px){
+  .navl{display:none}
+  .hero .wrap,.pb,.rgrid,.visit,.ord{grid-template-columns:1fr;gap:48px}
+  .photo{max-width:440px;margin:0 auto;width:100%}
+  .sticker{left:-8px;bottom:-40px;width:132px;height:132px}.sticker .face{width:92px;height:92px}
+  .cab{margin:0 auto}
+  .notes{grid-template-columns:1fr;gap:28px}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .board{grid-template-columns:1fr;padding:28px 24px}
+  .evening{grid-template-columns:auto 1fr;gap:16px}.evening .go{grid-column:1/3}
+  .mbar{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:75;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--cream);border-top:2px solid var(--ink)}
+  .mbar a{min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font:900 1.1rem var(--disp);text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);background:var(--paper)}
+  .mbar a.p{background:var(--red);color:#fff}
+}
+@media(max-width:600px){
+  html{font-size:14.5px}
+  body{padding-top:42px}nav{top:42px}
+  .demobar{font-size:11px;padding:6px 10px;line-height:1.35}
+  .wrap{padding:0 16px}
+  section{padding:64px 0}
+  nav .wrap{height:60px;gap:12px}
+  nav .btn{display:none}
+  .lang{margin-left:auto}
+  .brand img{height:42px}.brand b{font-size:1.45rem}
+  .hero{padding:32px 0 72px}
+  .hero h1{font-size:3.3rem}
+  .h2{font-size:2.8rem}
+  .tag{right:4px}
+  .mtabs{margin:32px -16px 0;padding:4px 16px 12px}
+  .board{border-width:7px;padding:20px 18px}
+  .mi h4,.mi .pr{font-size:1.3rem}
+  .big{padding:36px 22px}
+  .big img{width:70px;top:-44px}
+  .oc{padding:24px}
+  .evening{padding:22px}
+  .map,.map iframe{min-height:340px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demobar">✨ <span data-t>Πρόταση νέας ιστοσελίδας για την Αθηνέζα από τη</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a>. <span data-t>Σας αρέσει;</span> <a href="https://wa.me/306988214186?text=%CE%93%CE%B5%CE%B9%CE%B1!%20%CE%95%CE%AF%CE%B4%CE%B1%20%CF%84%CE%BF%20site%20%CF%84%CE%B7%CF%82%20%CE%91%CE%B8%CE%B7%CE%BD%CE%AD%CE%B6%CE%B1%CF%82" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/girl-red.png" alt=""><span><b>ΑΘΗΝΕΖΑ</b><i>ΦΟΥΡΝΟΜΠΡΑΝΤΣΑΔΙΚΟ</i></span></a>
+    <div class="navl"><a href="#menu" data-t>Βιτρίνα</a><a href="#pinball" data-t>Φλιπεράκι</a><a href="#order" data-t>Παραγγελία</a><a href="#visit" data-t>Πού</a></div>
+    <span class="lang" translate="no"><button type="button" data-l="el" aria-pressed="true">ΕΛ</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
+    <a class="btn" href="https://www.e-food.gr/delivery/pagrati/athineza-8807743" target="_blank" rel="noopener" data-t>Παράγγειλε</a>
+  </div>
+</nav>
+
+<header class="hero tiles" id="top">
+  <div class="wrap">
+    <div>
+      <div class="dmd rv" id="status"><i></i><span id="statusTx"></span></div>
+      <h1 class="rv"><span data-t>Καφεδάκι,</span> <s data-t>φλιπεράκι</s> <span data-t>και focaccia.</span></h1>
+      <p class="lead rv"><span data-t>Φουρνομπραντσάδικο στην πλατεία Προφήτη Ηλία. Φρέσκια focaccia, cinnamon rolls και specialty καφές, από τις 7 το πρωί.</span><small data-t>Και ναι, ο σκύλος σου είναι ευπρόσδεκτος.</small></p>
+      <div class="ctas rv"><a class="btn" href="https://www.e-food.gr/delivery/pagrati/athineza-8807743" target="_blank" rel="noopener" data-t>Παράγγειλε στο efood</a><a class="btn ghost" href="#menu" data-t>Δες τη βιτρίνα</a></div>
+    </div>
+    <div class="photo rv">
+      <div class="frame"><img src="img/hero.jpg" alt="Ο πάγκος της Αθηνέζας με τη βιτρίνα" fetchpriority="high"></div>
+      <span class="tag" data-t>Από τις 7:00</span>
+      <div class="sticker" aria-hidden="true">
+        <svg class="ring" viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><circle cx="100" cy="100" r="98" fill="#fbf6ec" stroke="#1c1b1a" stroke-width="3"/><text font-family="Sofia Sans Extra Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="21" letter-spacing="3.2" fill="#1c1b1a"><textPath href="#c">ΦΟΥΡΝΟΜΠΡΑΝΤΣΑΔΙΚΟ ✺ ΠΑΓΚΡΑΤΙ ✺ ΑΘΗΝΑ ✺</textPath></text></svg>
+        <div class="face"><img src="img/girl-cream.png" alt=""></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div><span>Focaccia</span><span>Cinnamon rolls</span><span>Freddo espresso</span><span>Brunch</span><span>Banana cake</span><span>Babka</span><span>Φλιπεράκι</span><span>Focaccia</span><span>Cinnamon rolls</span><span>Freddo espresso</span><span>Brunch</span><span>Banana cake</span><span>Babka</span><span>Φλιπεράκι</span></div></div>
+
+<section id="menu" class="tiles">
+  <div class="wrap">
+    <div class="mtop">
+      <div><div class="kick rv" data-t>Η βιτρίνα</div><h2 class="h2 rv" data-t>Τι έχει σήμερα</h2><p class="sub rv" data-t>Ζυμώνουμε κάθε πρωί. Η βιτρίνα αλλάζει, ρώτα τι βγήκε φρέσκο.</p></div>
+    </div>
+    <div class="mtabs" id="mtabs" role="tablist"></div>
+    <div class="board" id="mlist" role="tabpanel"></div>
+    <p class="ps rv" data-t>Υ.Γ. Αν δεν φάτε, θα πεινάσουμε και οι δύο!</p>
+  </div>
+</section>
+
+<section id="pinball">
+  <div class="wrap pb">
+    <div>
+      <div class="kick rv" data-t>Το φλιπεράκι αποφασίζει</div>
+      <h2 class="h2 rv" data-t>Δεν ξέρεις τι να φας; Παίξε.</h2>
+      <p class="sub rv" data-t>Στο μαγαζί έχουμε αληθινό φλίπερ. Εδώ έχουμε αυτό. Κάθε bumper είναι κάτι από τη βιτρίνα. Ό,τι χτυπήσεις περισσότερο, αυτό παίρνεις σήμερα.</p>
+      <div class="howto rv">
+        <p><b data-t>Υπολογιστής:</b> <kbd>←</kbd> <kbd>→</kbd> <span data-t>ή</span> <kbd>Z</kbd> <kbd>M</kbd> <span data-t>για τα φλίπερ,</span> <kbd>Space</kbd> <span data-t>για να ξεκινήσεις.</span></p>
+        <p><b data-t>Κινητό:</b> <span data-t>πάτα αριστερά ή δεξιά στο τραπέζι ή στα κουμπιά.</span></p>
+      </div>
+      <div class="result" id="result" hidden aria-live="polite"></div>
+    </div>
+    <div class="cab rv">
+      <div class="dmd" id="pbdmd"><span id="pbL">ΣΚΟΡ 0</span><span id="pbR">ΜΠΑΛΑ 1/3</span></div>
+      <div class="glass">
+        <canvas id="pb" width="360" height="580" aria-label="Φλιπεράκι"></canvas>
+        <div class="start" id="pbstart"><button class="btn" type="button" id="pbgo" data-t>Παίξε</button></div>
+      </div>
+      <div class="pads"><button type="button" id="padL" aria-label="Αριστερό φλίπερ" data-t>◀ Αριστερά</button><button type="button" id="padR" aria-label="Δεξί φλίπερ" data-t>Δεξιά ▶</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tiles">
+  <div class="wrap">
+    <div class="kick rv" data-t>Καλό να ξέρεις</div>
+    <h2 class="h2 rv" data-t>Η γωνιά της γειτονιάς</h2>
+    <div class="notes">
+      <div class="note rv"><h3 data-t>Από τις 7:00</h3><p data-t>Ο πρώτος καφές της πλατείας. Σαββατοκύριακο ανοίγουμε στις 8.</p></div>
+      <div class="note rv"><h3>Dog friendly</h3><p><span data-t>Ο σκύλος σου μπαίνει μέσα και του έχουμε και μπισκοτάκι.</span> <a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChdDSUhNMG9nS0VJQ0FnTUN3d1pqbzNnRRAB!2m1!1s0x0:0x310676cd7cf43347" data-t>Το λέει και η Kelly ↗</a></p></div>
+      <div class="note rv"><h3 data-t>Ελληνικό όνομα</h3><p><span data-t>Αθηνέζα, με ελληνικά γράμματα, γιατί εδώ είναι Αθήνα.</span> <a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChdDSUhNMG9nS0VJQ0FnTUNJam8yR2tRRRAB!2m1!1s0x0:0x310676cd7cf43347" data-t>«Επιτέλους» ↗</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="kick rv" data-t>Από τη βιτρίνα</div>
+    <h2 class="h2 rv" data-t>Φρέσκα, κάθε πρωί</h2>
+    <div class="gal">
+      <figure class="w rv"><img src="img/rolls.jpg" alt="Cinnamon rolls στη βιτρίνα" loading="lazy"><figcaption>Cinnamon rolls</figcaption></figure>
+      <figure class="t rv"><img src="img/pinball.jpg" alt="Το φλιπεράκι του μαγαζιού" loading="lazy"><figcaption data-t>Το φλιπεράκι</figcaption></figure>
+      <figure class="rv"><img src="img/coffee.jpg" alt="Καφές στο ποτήρι της Αθηνέζας" loading="lazy"></figure>
+      <figure class="rv"><img src="img/eggs.jpg" alt="Αυγά μάτια σε φοκάτσα" loading="lazy"><figcaption>Brunch</figcaption></figure>
+      <figure class="rv"><img src="img/bowl.jpg" alt="Bowl με φρούτα και σοκολάτα" loading="lazy"></figure>
+      <figure class="w rv"><img src="img/focaccia-case.jpg" alt="Focaccia στη βιτρίνα" loading="lazy"><figcaption>Focaccia</figcaption></figure>
+      <figure class="rv"><img src="img/cinnamon.jpg" alt="Cinnamon roll" loading="lazy"></figure>
+      <figure class="rv"><img src="img/rolls2.jpg" alt="Cinnamon rolls με φιστίκι" loading="lazy"></figure>
+      <figure class="rv"><img src="img/sandwich.jpg" alt="Focaccia σάντουιτς με καφέ" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="tiles">
+  <div class="wrap">
+    <div class="kick rv" data-t>Τι λένε</div>
+    <h2 class="h2 rv" data-t>Η γειτονιά μίλησε</h2>
+    <div class="rgrid">
+      <div>
+        <figure class="big rv">
+          <img src="img/girl-cream.png" alt="">
+          <blockquote data-t>«Η αγαπημένη γωνιά στο Παγκράτι. Με καφεδάκι, φλιπεράκι και focaccia. Τι άλλο θες!»</blockquote>
+          <cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChdDSUhNMG9nS0VJQ0FnTUN3NmE3T3V3RRAB!2m1!1s0x0:0x310676cd7cf43347">— Dimitra K., Google</a> ↗</cite>
+        </figure>
+        <div class="score rv"><div><b class="tab">4,3★</b><span data-t>224 κριτικές στο Google</span></div><div><b class="tab">4,5★</b><span data-t>196 κριτικές στο efood</span></div></div>
+      </div>
+      <div>
+        <figure class="small rv"><span class="st">★★★★★</span><p>«THAT CINNAMON ROLL THO»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xGVFVsSm9URTFwWkd0R2VWQmlXRXcwUjI1R2QxRRAB!2m1!1s0x0:0x310676cd7cf43347">— Αλέξανδρος Κ., Google</a> ↗</cite></figure>
+        <figure class="small rv"><span class="st">★★★★★</span><p data-t>«Έλειπε πολύ κάτι τέτοιο από το Παγκράτι! Τρομερή χειροποίητη focaccia.»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChZDSUhNMG9nS0VJQ0FnTUNRbWJDY2JnEAE!2m1!1s0x0:0x310676cd7cf43347">— Αλέξανδρος Γ., Google</a> ↗</cite></figure>
+        <figure class="small rv"><span class="st">★★★★★</span><p>«Brownie is to die for… Dogs are also welcome!»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xSRVdFWjZVVFZ1Ym5KaVpFaGpURlZIYVZrMk5IYxAB!2m1!1s0x0:0x310676cd7cf43347">— Tonia F., Google</a> ↗</cite></figure>
+        <figure class="small rv"><span class="st">★★★★★</span><p data-t>«Ποπ, μοντέρνα και νεανική.»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChdDSUhNMG9nS0VKRFR0b2F2NE91cGpnRRAB!2m1!1s0x0:0x310676cd7cf43347">— Antonis T., Google</a> ↗</cite></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="kick rv" data-t>Πεινάς τώρα;</div>
+    <h2 class="h2 rv" data-t>Στο σπίτι ή στο χέρι</h2>
+    <div class="ord">
+      <a class="oc ef rv" href="https://www.e-food.gr/delivery/pagrati/athineza-8807743" target="_blank" rel="noopener"><h3 data-t>Delivery με efood</h3><p data-t>Focaccia, cinnamon rolls, bowls και καφέδες στην πόρτα σου, σε 25–30 λεπτά.</p><span class="go" data-t>Παράγγειλε →</span></a>
+      <a class="oc ph rv" href="tel:+302162024782"><h3 data-t>Πακέτο από τη βιτρίνα</h3><p data-t>Πέρνα από την πλατεία ή πάρε τηλέφωνο να σου τα ετοιμάσουμε.</p><span class="go tab">☎ 216 202 4782</span></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <a class="evening rv" href="../profitis/"><img src="../profitis/img/logo-cream.png" alt="Προφήτης"><span><h3 data-t>Το βράδυ, στην ίδια γωνία: Προφήτης</h3><p data-t>Spritz, κρασιά, τυριά και αλλαντικά από τις 16:30, στην ίδια ακριβώς διεύθυνση.</p></span><span class="go" data-t>Δες τον Προφήτη →</span></a>
+  </div>
+</section>
+
+<section id="visit" class="tiles" style="border-top:2px solid var(--ink)">
+  <div class="wrap visit">
+    <div>
+      <div class="kick rv" data-t>Πού θα μας βρεις</div>
+      <h2 class="h2 rv" data-t>Πλατεία Προφήτη Ηλία 5</h2>
+      <p class="sub rv" data-t>Παγκράτι, 116 35 Αθήνα</p>
+      <table class="hours tab rv" id="hours"></table>
+      <div class="contact rv">
+        <a href="tel:+302162024782">☎ 216 202 4782</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=37.9656922,23.7460482" target="_blank" rel="noopener">➜ <span data-t>Οδηγίες με το Google Maps</span></a>
+        <a href="https://www.e-food.gr/delivery/pagrati/athineza-8807743" target="_blank" rel="noopener">🛵 <span data-t>Η Αθηνέζα στο efood</span></a>
+      </div>
+    </div>
+    <div class="map rv"><iframe title="Χάρτης" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Athineza+-+%CE%91%CE%B8%CE%B7%CE%BD%CE%AD%CE%B6%CE%B1,+%CE%A0%CE%B1%CE%B3%CE%BA%CF%81%CE%AC%CF%84%CE%B9&z=17&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo-cream.png" alt="Αθηνέζα">
+  <p>Αθηνέζα · Πλ. Προφήτη Ηλία 5, 116 35 Αθήνα</p>
+  <p style="margin-top:8px;opacity:.75"><span data-t>Ιστοσελίδα από</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a></p>
+</footer>
+
+<div class="mbar">
+  <a href="tel:+302162024782" data-t>Κλήση</a>
+  <a class="p" href="https://www.e-food.gr/delivery/pagrati/athineza-8807743" target="_blank" rel="noopener" data-t>Παράγγειλε</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=37.9656922,23.7460482" target="_blank" rel="noopener" data-t>Οδηγίες</a>
+</div>
+
+<script>
+const EFOOD='https://www.e-food.gr/delivery/pagrati/athineza-8807743';
+const MENU=[
+ {id:'foc',el:'Focaccia',en:'Focaccia',note:['Από τον πίνακα της βιτρίνας · αλλάζει συχνά · τιμές καταστήματος','From the counter board · changes often · in-store prices'],items:[
+  ['Mortadella','8,20','Mozzarella, pesto φιστικιού, ντομάτα|Mozzarella, pistachio pesto, tomato'],
+  ['Prosciutto','7,80','Σύκο, provolone, ρόκα|Fig, provolone, rocket'],
+  ['Pastrami','8,00','Γιαούρτι δυόσμου, ψητή πιπεριά, ρόκα|Mint yoghurt, roasted pepper, rocket'],
+  ['Τυρόπιτα|Cheese pie','6,00','Φέτα, τσαλαφούτι, ρίγανη|Feta, tsalafouti, oregano'],
+  ['Vegan','7,20','Μουχαμάρα, μανιτάρια, βαλεριάνα|Muhammara, mushrooms, lamb’s lettuce'],
+  ['Pizza chorizo','5,00','']]},
+ {id:'brunch',el:'Brunch',en:'Brunch',note:['Όλα τα brunch 6,00€','All brunch dishes €6.00'],items:[
+  ['Καγιανάς τσιαπάτα|Kagianas ciabatta','6,00','3 αυγά, σάλτσα ντομάτας, σιγομαγειρεμένο χοιρινό, σχοινόπρασο|3 eggs, tomato sauce, slow-cooked pork, chives'],
+  ['Αυγά σκραμπλ τσιαπάτα|Scrambled eggs ciabatta','6,00','Τσαλαφούτι, σιγομαγειρεμένο κοτόπουλο|Tsalafouti cheese, slow-cooked chicken'],
+  ['Αβοκάντο τοστ φοκάτσα|Avocado toast focaccia','6,00','Κρέμα πατάτας, κρέμα αβοκάντο, ρόκα, 2 βραστά αυγά, ντοματίνια, άνηθος|Potato cream, avocado cream, rocket, 2 boiled eggs, cherry tomatoes, dill'],
+  ['Αυγά μάτια φοκάτσα|Fried eggs focaccia','6,00','Κρέμα καρότο, 3 αυγά, ντοματίνια, σχοινόπρασο, ξύσμα λάιμ|Carrot cream, 3 eggs, cherry tomatoes, chives, lime zest']]},
+ {id:'sweet',el:'Γλυκά',en:'Sweets',note:['Ρώτα τι βγήκε από τον φούρνο σήμερα','Ask what just came out of the oven'],items:[
+  ['Cinnamon roll','4,00','Το κλασικό|The classic'],['Cinnamon roll φιστίκι|Pistachio cinnamon roll','4,50',''],['Babka φιστίκι|Pistachio babka','4,00',''],
+  ['Banana cake','3,50',''],['Carrot cake','4,00',''],['Cookies','3,50','']]},
+ {id:'coffee',el:'Καφές',en:'Coffee',note:['Φυτικό γάλα +0,50€','Plant milk +€0.50'],items:[
+  ['Freddo espresso','2,30'],['Freddo cappuccino','2,60'],['Espresso','1,80'],['Espresso double','2,30'],['Cappuccino','2,30'],['Cappuccino double','2,50'],
+  ['Latte','2,50'],['Iced latte','2,50'],['Flat white','2,50'],['Iced flat white','2,50'],['Cortado','2,50'],['Americano','2,30'],['Batch brew','2,70'],
+  ['Cold brew natural','3,50'],['Cold brew organic','3,20']]},
+ {id:'more',el:'Χυμοί & άλλα',en:'Juice & more',items:[
+  ['Φρέσκος χυμός|Fresh juice','4,80'],['Κεφίρ|Kefir','2,50'],['Ξινό νερό|Sparkling water','3,50'],['Τσάι|Tea','2,30'],['Νερό 500ml|Water 500ml','0,50']]}
+];
+const EN={
+"Πρόταση νέας ιστοσελίδας για την Αθηνέζα από τη":"Website proposal for Athineza by","Σας αρέσει;":"Like it?",
+"Βιτρίνα":"Counter","Φλιπεράκι":"Pinball","Παραγγελία":"Order","Πού":"Where","Παράγγειλε":"Order",
+"Καφεδάκι,":"Coffee,","φλιπεράκι":"pinball","και focaccia.":"and focaccia.",
+"Φουρνομπραντσάδικο στην πλατεία Προφήτη Ηλία. Φρέσκια focaccia, cinnamon rolls και specialty καφές, από τις 7 το πρωί.":"A bakery-brunch spot on Profitis Ilias Square. Fresh focaccia, cinnamon rolls and specialty coffee, from 7 am.",
+"Και ναι, ο σκύλος σου είναι ευπρόσδεκτος.":"And yes, your dog is welcome.",
+"Παράγγειλε στο efood":"Order on efood","Δες τη βιτρίνα":"See the counter","Από τις 7:00":"From 7:00",
+"Η βιτρίνα":"The counter","Τι έχει σήμερα":"What’s on today","Ζυμώνουμε κάθε πρωί. Η βιτρίνα αλλάζει, ρώτα τι βγήκε φρέσκο.":"We bake every morning. The counter changes, so ask what’s fresh.",
+"Υ.Γ. Αν δεν φάτε, θα πεινάσουμε και οι δύο!":"P.S. If you don’t eat, we’ll both go hungry!",
+"Το φλιπεράκι αποφασίζει":"The pinball decides","Δεν ξέρεις τι να φας; Παίξε.":"Can’t decide? Play.",
+"Στο μαγαζί έχουμε αληθινό φλίπερ. Εδώ έχουμε αυτό. Κάθε bumper είναι κάτι από τη βιτρίνα. Ό,τι χτυπήσεις περισσότερο, αυτό παίρνεις σήμερα.":"There’s a real pinball machine in the shop. Here, there’s this one. Every bumper is something from the counter. Whatever you hit most is what you’re having today.",
+"Υπολογιστής:":"Desktop:","ή":"or","για τα φλίπερ,":"for the flippers,","για να ξεκινήσεις.":"to start.","Κινητό:":"Phone:","πάτα αριστερά ή δεξιά στο τραπέζι ή στα κουμπιά.":"tap the left or right side of the table, or the buttons.",
+"Παίξε":"Play","◀ Αριστερά":"◀ Left","Δεξιά ▶":"Right ▶",
+"Καλό να ξέρεις":"Good to know","Η γωνιά της γειτονιάς":"The neighbourhood corner",
+"Ο πρώτος καφές της πλατείας. Σαββατοκύριακο ανοίγουμε στις 8.":"The square’s first coffee. Weekends we open at 8.",
+"Ο σκύλος σου μπαίνει μέσα και του έχουμε και μπισκοτάκι.":"Your dog comes in, and there’s a biscuit waiting.","Το λέει και η Kelly ↗":"Kelly says so too ↗",
+"Ελληνικό όνομα":"A Greek name","Αθηνέζα, με ελληνικά γράμματα, γιατί εδώ είναι Αθήνα.":"Athineza, in Greek letters, because this is Athens.","«Επιτέλους» ↗":"“Finally” ↗",
+"Από τη βιτρίνα":"From the counter","Φρέσκα, κάθε πρωί":"Fresh, every morning","Το φλιπεράκι":"The pinball",
+"Τι λένε":"What people say","Η γειτονιά μίλησε":"The neighbourhood has spoken",
+"«Η αγαπημένη γωνιά στο Παγκράτι. Με καφεδάκι, φλιπεράκι και focaccia. Τι άλλο θες!»":"“My favourite corner in Pangrati. Coffee, pinball and focaccia. What else do you need!”",
+"224 κριτικές στο Google":"224 Google reviews","196 κριτικές στο efood":"196 efood reviews",
+"«Έλειπε πολύ κάτι τέτοιο από το Παγκράτι! Τρομερή χειροποίητη focaccia.»":"“Pangrati really needed this! Amazing handmade focaccia.”",
+"«Ποπ, μοντέρνα και νεανική.»":"“Pop, modern and young.”",
+"Πεινάς τώρα;":"Hungry now?","Στο σπίτι ή στο χέρι":"Delivered or to go","Delivery με efood":"Delivery with efood",
+"Focaccia, cinnamon rolls, bowls και καφέδες στην πόρτα σου, σε 25–30 λεπτά.":"Focaccia, cinnamon rolls, bowls and coffee at your door in 25–30 minutes.","Παράγγειλε →":"Order →",
+"Πακέτο από τη βιτρίνα":"Takeaway from the counter","Πέρνα από την πλατεία ή πάρε τηλέφωνο να σου τα ετοιμάσουμε.":"Drop by the square, or call and we’ll have it ready.",
+"Το βράδυ, στην ίδια γωνία: Προφήτης":"In the evening, same corner: Profitis","Spritz, κρασιά, τυριά και αλλαντικά από τις 16:30, στην ίδια ακριβώς διεύθυνση.":"Spritz, wine, cheese and charcuterie from 4:30 pm, at the very same address.","Δες τον Προφήτη →":"See Profitis →",
+"Πού θα μας βρεις":"Find us","Πλατεία Προφήτη Ηλία 5":"5 Profitis Ilias Square","Παγκράτι, 116 35 Αθήνα":"Pangrati, 116 35 Athens","Οδηγίες με το Google Maps":"Directions on Google Maps","Η Αθηνέζα στο efood":"Athineza on efood",
+"Ιστοσελίδα από":"Website by","Κλήση":"Call","Οδηγίες":"Directions"
+};
+const DAYS={el:['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+const HRS=[[8,17],[7,16],[7,16],null,[7,16],[7,16],[8,17]];
+let lang='el';
+try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('atLang');lang=(q==='el'||q==='en')?q:(s==='el'||s==='en')?s:(/^el/i.test(navigator.language||'')?'el':'en')}catch(e){}
+const tN=[...document.querySelectorAll('[data-t]')];tN.forEach(n=>n._el=n.textContent.trim());
+const L=s=>{const [a,b]=String(s).split('|');return lang==='en'&&b?b:a};
+const hm=h=>`${String(Math.floor(h)).padStart(2,'0')}:${h%1?'30':'00'}`;
+function now(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),t:(+g('hour')%24)+(+g('minute'))/60}}
+function status(){const n=now(),h=HRS[n.d],el=document.getElementById('status'),tx=document.getElementById('statusTx');
+  if(h&&n.t>=h[0]&&n.t<h[1]){el.classList.remove('off');tx.textContent=lang==='en'?`Open now · until ${hm(h[1])}`:`Ανοιχτά τώρα · ως τις ${hm(h[1])}`;return}
+  el.classList.add('off');let d=n.d,k=0;if(!(h&&n.t<h[0])){do{d=(d+1)%7;k++}while(!HRS[d])}
+  const day=k===0?(lang==='en'?'today':'σήμερα'):k===1?(lang==='en'?'tomorrow':'αύριο'):DAYS[lang][d];
+  tx.textContent=lang==='en'?`Closed · opens ${day} ${hm(HRS[d][0])}`:`Κλειστά · ανοίγουμε ${day} ${hm(HRS[d][0])}`}
+function hours(){const n=now();document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===n.d?'today':''}"><td>${DAYS[lang][d]}</td><td>${HRS[d]?hm(HRS[d][0])+' – '+hm(HRS[d][1]):(lang==='en'?'Closed':'Κλειστά')}</td></tr>`).join('')}
+let cur=(()=>{const t=now().t;return t<11?'coffee':t<14?'foc':'sweet'})();
+function menu(){document.getElementById('mtabs').innerHTML=MENU.map(c=>`<button role="tab" data-c="${c.id}" aria-selected="${c.id===cur}">${c[lang]}</button>`).join('');
+  const c=MENU.find(x=>x.id===cur),ml=document.getElementById('mlist');ml.style.animation='none';void ml.offsetWidth;ml.style.animation='';
+  ml.innerHTML=c.items.map(it=>`<div class="mi"><h4>${L(it[0])}</h4><span class="pr tab">${it[1]}€</span>${it[2]?`<p>${L(it[2])}</p>`:''}</div>`).join('')+(c.note?`<p class="bnote">${lang==='en'?c.note[1]:c.note[0]}</p>`:'');capsFix()}
+document.getElementById('mtabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;menu()}};
+
+/* Greek uppercase: no tonos */
+const CAPS='h1,h2,h3,h4,.btn,.navl,.mtabs,.dmd,.marq,.tag,.go,.gal figcaption,.big blockquote,.pads,.mbar,.disp';
+const deacc=t=>t.normalize('NFD').replace(/́/g,'').normalize('NFC');
+function capsFix(){document.querySelectorAll(CAPS).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=deacc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}})}
+
+/* ---------------- PINBALL ---------------- */
+const PB=(()=>{
+ const cv=document.getElementById('pb'),ctx=cv.getContext('2d'),W=360,H=580,R=9;
+ const girl=new Image();girl.src='img/girl-red.png';
+ const BUMP=[
+  {x:112,y:152,r:27,n:['CINNAMON','ROLL'],item:['Cinnamon roll','Cinnamon roll'],p:'4,00',ef:1},
+  {x:248,y:152,r:27,n:['FOCACCIA'],item:['Focaccia','Focaccia'],p:'5,00–8,20',ef:1},
+  {x:180,y:238,r:29,n:['FREDDO'],item:['Freddo espresso','Freddo espresso'],p:'2,30',ef:1,drink:1},
+  {x:96,y:318,r:23,n:['BANANA','CAKE'],item:['Banana cake','Banana cake'],p:'3,50',ef:1},
+  {x:264,y:318,r:23,n:['BRUNCH'],item:['Αυγά μάτια φοκάτσα','Fried eggs focaccia'],p:'6,00',ef:0}];
+ const WALLS=[];{const cx=180,cy=190,r=160,N=16;let px=cx-r,py=cy;for(let i=1;i<=N;i++){const a=Math.PI+Math.PI*i/N,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);WALLS.push([px,py,x,y]);px=x;py=y}}
+ WALLS.push([20,190,20,432],[340,190,340,432],[20,432,112,494],[340,432,248,494]);
+ const FL=[{px:112,py:494,s:1,a:.52,pa:.52,on:false},{px:248,py:494,s:-1,a:.52,pa:.52,on:false}],FLEN=56,REST=.52,UP=-.5,FTH=6;
+ let ball=null,score=0,balls=3,run=false,visible=false,raf=0,hits=[0,0,0,0,0],flash=[0,0,0,0,0],cool=[0,0,0,0,0],msg='',msgT=0,best=+(localStorage.getItem('atBest')||0);
+ const tip=(f,a)=>[f.px+f.s*FLEN*Math.cos(a),f.py+FLEN*Math.sin(a)];
+ function launch(){ball={x:322,y:420,vx:-(1+Math.random()*1.6),vy:-13.5-Math.random()*1.5}}
+ function segHit(b,ax,ay,bx,by,e,rad,vs){const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;let t=((b.x-ax)*dx+(b.y-ay)*dy)/l2;t=t<0?0:t>1?1:t;
+  const cx=ax+t*dx,cy=ay+t*dy;let nx=b.x-cx,ny=b.y-cy;const d=Math.hypot(nx,ny);if(d>=rad||d===0)return false;nx/=d;ny/=d;b.x=cx+nx*rad;b.y=cy+ny*rad;
+  const sx=vs?vs[0]*t:0,sy=vs?vs[1]*t:0,rvx=b.vx-sx,rvy=b.vy-sy,vn=rvx*nx+rvy*ny;if(vn<0){b.vx-=(1+e)*vn*nx;b.vy-=(1+e)*vn*ny}return true}
+ function step(){const SUB=5,dt=1/SUB;
+  for(const f of FL){f.pa=f.a}
+  for(let s=0;s<SUB;s++){
+   for(const f of FL){const tgt=f.on?UP:REST,sp=(f.on?.34:.2)*dt;f.prev=f.a;f.a+=Math.max(-sp,Math.min(sp,tgt-f.a))}
+   if(!ball)continue;const b=ball;b.vy+=.26*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+   for(const w of WALLS)segHit(b,w[0],w[1],w[2],w[3],.45,R,null);
+   for(const f of FL){const t1=tip(f,f.a),t0=tip(f,f.prev);segHit(b,f.px,f.py,t1[0],t1[1],.25,R+FTH,[(t1[0]-t0[0])/dt,(t1[1]-t0[1])/dt])}
+   BUMP.forEach((u,i)=>{let nx=b.x-u.x,ny=b.y-u.y;const d=Math.hypot(nx,ny);if(d<u.r+R&&d>0){nx/=d;ny/=d;b.x=u.x+nx*(u.r+R);b.y=u.y+ny*(u.r+R);const vn=b.vx*nx+b.vy*ny;if(vn<0){b.vx-=2*vn*nx;b.vy-=2*vn*ny}b.vx+=nx*3.4;b.vy+=ny*3.4;
+     if(cool[i]<=0){score+=100;hits[i]++;flash[i]=1;cool[i]=10;msg=u.item[lang==='en'?1:0].toUpperCase()+' +100';msgT=70}}});
+   const v=Math.hypot(b.vx,b.vy);if(v>17){b.vx*=17/v;b.vy*=17/v}
+  }
+  cool=cool.map(c=>c-1);flash=flash.map(f=>Math.max(0,f-.06));if(msgT>0)msgT--;
+  if(ball&&ball.y>H+24){ball=null;balls--;if(balls>0){msg=lang==='en'?'BALL LOST':'ΧΑΘΗΚΕ Η ΜΠΑΛΑ';msgT=60;setTimeout(()=>{if(run)launch()},700)}else end()}
+  dmd()}
+ function dmd(){document.getElementById('pbL').textContent=msgT>0?deacc(msg):(lang==='en'?'SCORE ':'ΣΚΟΡ ')+score.toLocaleString('el-GR');
+  document.getElementById('pbR').textContent=run?(lang==='en'?'BALL ':'ΜΠΑΛΑ ')+Math.min(4-balls,3)+'/3':(lang==='en'?'BEST ':'ΡΕΚΟΡ ')+best.toLocaleString('el-GR')}
+ function draw(){const s=cv.width/W;ctx.setTransform(s,0,0,s,0,0);
+  ctx.fillStyle='#fbf6ec';ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.beginPath();ctx.moveTo(20,432);ctx.lineTo(20,190);ctx.arc(180,190,160,Math.PI,0);ctx.lineTo(340,432);ctx.lineTo(248,494);ctx.lineTo(248,H);ctx.lineTo(112,H);ctx.lineTo(112,494);ctx.closePath();ctx.fillStyle='#fffdf8';ctx.fill();ctx.clip();
+  ctx.strokeStyle='rgba(184,38,58,.1)';ctx.lineWidth=2;for(let x=0;x<W;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=24){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+  if(girl.complete&&girl.naturalWidth){ctx.globalAlpha=.1;const gw=110,gh=gw*girl.naturalHeight/girl.naturalWidth;ctx.drawImage(girl,180-gw/2,392-gh/2,gw,gh);ctx.globalAlpha=1}
+  ctx.restore();
+  ctx.strokeStyle='#1c1b1a';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();for(const w of WALLS){ctx.moveTo(w[0],w[1]);ctx.lineTo(w[2],w[3])}ctx.stroke();
+  BUMP.forEach((u,i)=>{const k=1+flash[i]*.12;ctx.save();ctx.translate(u.x,u.y);ctx.scale(k,k);
+   ctx.beginPath();ctx.arc(0,0,u.r+5,0,7);ctx.fillStyle='#1c1b1a';ctx.fill();ctx.beginPath();ctx.arc(0,0,u.r,0,7);ctx.fillStyle=flash[i]>.05?'#ff8a1e':'#b8263a';ctx.fill();
+   ctx.beginPath();ctx.arc(0,0,u.r-5,0,7);ctx.strokeStyle='#fbf6ec';ctx.lineWidth=2;ctx.stroke();
+   ctx.fillStyle='#fff';ctx.font='900 13px "Sofia Sans Extra Condensed",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+   u.n.forEach((t,j)=>ctx.fillText(t,0,(j-(u.n.length-1)/2)*13));ctx.restore()});
+  for(const f of FL){const t=tip(f,f.a);ctx.strokeStyle='#1c1b1a';ctx.lineWidth=FTH*2+2;ctx.beginPath();ctx.moveTo(f.px,f.py);ctx.lineTo(t[0],t[1]);ctx.stroke();ctx.strokeStyle='#b8263a';ctx.lineWidth=FTH*2-4;ctx.stroke();ctx.fillStyle='#1c1b1a';ctx.beginPath();ctx.arc(f.px,f.py,4,0,7);ctx.fill()}
+  if(ball){const g=ctx.createRadialGradient(ball.x-3,ball.y-3,1,ball.x,ball.y,R);g.addColorStop(0,'#fff');g.addColorStop(.5,'#b9b9b9');g.addColorStop(1,'#555');ctx.fillStyle=g;ctx.beginPath();ctx.arc(ball.x,ball.y,R,0,7);ctx.fill()}}
+ function loop(){raf=0;if(!run||!visible){draw();return}step();draw();raf=requestAnimationFrame(loop)}
+ function kick(){if(!raf&&run&&visible)raf=requestAnimationFrame(loop)}
+ function size(){const w=cv.getBoundingClientRect().width||360,dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr*H/W);draw()}
+ function start(){const cr=document.querySelector('.cab').getBoundingClientRect();if(cr.top<90||cr.bottom>innerHeight)document.querySelector('.cab').scrollIntoView({block:'end',behavior:'smooth'});score=0;balls=3;hits=[0,0,0,0,0];run=true;document.getElementById('pbstart').hidden=true;document.getElementById('result').hidden=true;cv.style.touchAction='none';launch();msg=lang==='en'?'GOOD LUCK!':'ΚΑΛΗ ΕΠΙΤΥΧΙΑ!';msgT=60;kick()}
+ let last=null;
+ function end(){run=false;cv.style.touchAction='pan-y';if(score>best){best=score;try{localStorage.setItem('atBest',best)}catch(e){}}
+  document.getElementById('pbstart').hidden=false;last={score,hits:hits.slice()};renderRes();
+  const r=document.getElementById('result');r.hidden=false;dmd();draw();if(innerWidth>960)r.scrollIntoView({block:'nearest',behavior:'smooth'})}
+ function renderRes(){if(!last)return;const score=last.score,hits=last.hits;document.getElementById('pbgo').textContent=deacc(lang==='en'?'Play again':'Ξαναπαίξε');
+  const mx=Math.max(...hits),i=hits.indexOf(mx),r=document.getElementById('result');
+  r.innerHTML=mx===0?`<p class="kick">${lang==='en'?'Game over':'Τέλος παιχνιδιού'}</p><p class="disp">${deacc(lang==='en'?'Not a single bumper?':'Ούτε ένα bumper;')}</p><p>${lang==='en'?'Come play the real one, the coffee is on the counter.':'Έλα να παίξεις το αληθινό. Ο καφές σε περιμένει στη βιτρίνα.'}</p><div class="row"><button class="btn" type="button" data-again>${deacc(lang==='en'?'Play again':'Ξαναπαίξε')}</button></div>`
+   :`<p class="kick">${lang==='en'?'The pinball has decided':'Το φλιπεράκι αποφάσισε'} · ${score.toLocaleString(lang==='en'?'en-GB':'el-GR')} ${lang==='en'?'points':'πόντοι'}</p><p class="disp">${deacc((BUMP[i].drink?(lang==='en'?'Today you drink: ':'Σήμερα πίνεις: '):(lang==='en'?'Today you eat: ':'Σήμερα τρως: '))+BUMP[i].item[lang==='en'?1:0])}</p><p>${BUMP[i].p}€ ${BUMP[i].ef?(lang==='en'?'at the counter, or delivered with efood.':'στη βιτρίνα, ή στο σπίτι με efood.'):(lang==='en'?'Brunch is served at the shop, come by the square.':'Το brunch σερβίρεται στο μαγαζί, έλα από την πλατεία.')}</p><div class="row">${BUMP[i].ef?`<a class="btn" href="${EFOOD}" target="_blank" rel="noopener">${deacc(lang==='en'?'Order on efood':'Παράγγειλε στο efood')}</a>`:`<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=37.9656922,23.7460482" target="_blank" rel="noopener">${deacc(lang==='en'?'Directions':'Οδηγίες')}</a>`}<button class="btn ghost" type="button" data-again>${deacc(lang==='en'?'Play again':'Ξαναπαίξε')}</button></div>`;
+ }
+ function relang(){renderRes();dmd();draw()}
+ document.getElementById('pbgo').onclick=start;
+ document.getElementById('result').addEventListener('click',e=>{if(e.target.closest('[data-again]'))start()});
+ const set=(i,v)=>{FL[i].on=v;document.getElementById(i?'padR':'padL').classList.toggle('on',v)};
+ const ptr={};
+ cv.addEventListener('pointerdown',e=>{if(!run)return;const r=cv.getBoundingClientRect(),i=e.clientX-r.left<r.width/2?0:1;ptr[e.pointerId]=i;set(i,true);cv.setPointerCapture(e.pointerId);e.preventDefault()});
+ const up=e=>{if(ptr[e.pointerId]!==undefined){set(ptr[e.pointerId],false);delete ptr[e.pointerId]}};
+ ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,up));
+ [['padL',0],['padR',1]].forEach(([id,i])=>{const b=document.getElementById(id);b.addEventListener('pointerdown',e=>{set(i,true);b.setPointerCapture(e.pointerId);e.preventDefault()});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>set(i,false)));b.addEventListener('contextmenu',e=>e.preventDefault())});
+ const KL=['ArrowLeft','KeyZ'],KR=['ArrowRight','KeyM','Slash'];
+ addEventListener('keydown',e=>{if(!visible)return;if(KL.includes(e.code)){set(0,true);e.preventDefault()}else if(KR.includes(e.code)){set(1,true);e.preventDefault()}else if((e.code==='Space'||e.code==='Enter')&&!run&&!e.target.closest('a,button')){start();e.preventDefault()}else if(e.code==='Space'&&run)e.preventDefault()});
+ addEventListener('keyup',e=>{if(KL.includes(e.code))set(0,false);if(KR.includes(e.code))set(1,false)});
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()},{threshold:.25}).observe(cv);
+ addEventListener('resize',size);girl.onload=draw;document.fonts&&document.fonts.ready.then(draw);size();dmd();
+ return{dmd,draw,relang}
+})();
+
+function apply(l){lang=l;document.documentElement.lang=l;
+  tN.forEach(n=>{n.textContent=l==='en'&&EN[n._el]?EN[n._el]:n._el});
+  document.title=l==='en'?'Athineza · Bakery & brunch in Pangrati, Athens':'Αθηνέζα · Φουρνομπραντσάδικο στο Παγκράτι';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('atLang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+  status();hours();menu();PB.relang();capsFix()}
+document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(b)apply(b.dataset.l)};
+apply(lang);setInterval(status,60000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%6)*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
