@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Προφήτης · Spritzeria στο Παγκράτι</title>
+<meta name="description" content="Spritz, ελληνικά κρασιά, τυριά και αλλαντικά στην πλατεία Προφήτη Ηλία, Παγκράτι. Χωρίς κρατήσεις, απλά έλα.">
+<meta name="theme-color" content="#15110d">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@500;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--night:#15110d;--night2:#211a13;--parch:#efe2c4;--parch2:#e4d3ae;--amber:#f2a93b;--ember:#e2552d;--mute:#bfae8f;--inkm:#5a4c3a;
+--disp:"Alegreya SC",Georgia,serif;--text:Literata,Georgia,serif;--r1:12px;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:var(--text);background:var(--night);color:var(--parch);line-height:1.65;padding-top:36px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.02;letter-spacing:.01em;text-wrap:balance}
+p{text-wrap:pretty}
+.tab{font-variant-numeric:tabular-nums lining-nums}
+.demobar{position:fixed;inset:0 0 auto 0;z-index:90;background:#000;color:#f3e6cc;font:500 .8rem/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.demobar a{font-weight:700;color:var(--amber)}
+
+nav{position:sticky;top:36px;z-index:60;background:rgba(21,17,13,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(239,226,196,.14)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand b{font-family:var(--disp);font-size:1.35rem;letter-spacing:.08em;line-height:1}
+.brand i{display:block;font-size:.85rem;color:var(--mute)}
+.navl{display:flex;gap:24px;margin-left:auto;font-family:var(--disp);font-size:1.02rem;letter-spacing:.04em}
+.navl a{text-decoration:none;opacity:.85}
+@media(hover:hover){.navl a:hover{opacity:1;color:var(--amber)}}
+.lang{display:inline-flex;border:1px solid rgba(239,226,196,.4);border-radius:999px;padding:2px;font:700 12px/1 system-ui,sans-serif}
+.lang button{all:unset;cursor:pointer;padding:7px 10px;border-radius:999px}
+.lang button[aria-pressed=true]{background:var(--parch);color:var(--night)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font:700 1.05rem var(--disp);letter-spacing:.05em;text-decoration:none;border:1px solid var(--amber);background:var(--amber);color:var(--night);transition:transform .15s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--parch);border-color:rgba(239,226,196,.5)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+nav .btn{min-height:42px;padding:0 18px;font-size:.95rem}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 96px;background:radial-gradient(60% 70% at 78% 40%,rgba(242,169,59,.16),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(239,226,196,.25);padding:6px 14px;border-radius:999px;font:600 .85rem system-ui,sans-serif;margin-bottom:24px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(242,169,59,.22),0 0 14px var(--amber)}
+.status.closed i{background:#8a7d68;box-shadow:none}
+.kick{font-family:var(--disp);letter-spacing:.2em;color:var(--amber);font-size:.95rem}
+.hero h1{font-size:clamp(2.8rem,6.2vw,5.2rem);margin:12px 0 24px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{font-size:1.15rem;color:#e2d3b2;max-width:46ch}
+.walk{display:flex;gap:12px;align-items:center;margin:24px 0 32px;font-style:italic;color:var(--mute)}
+.walk img{width:22px;opacity:.9}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.arch{position:relative;border-radius:999px 999px 16px 16px;overflow:hidden;border:1px solid rgba(239,226,196,.25)}
+.arch::after{content:"";position:absolute;inset:10px;border-radius:999px 999px 10px 10px;border:1px solid rgba(239,226,196,.35);pointer-events:none}
+.hero .arch{aspect-ratio:3/4;max-width:460px;margin-left:auto;box-shadow:0 40px 90px -30px rgba(242,169,59,.35)}
+.hero .arch img{width:100%;height:100%;object-fit:cover}
+.flame{position:absolute;left:-28px;bottom:40px;width:120px;border-radius:999px 999px 12px 12px;overflow:hidden;aspect-ratio:2/3;border:1px solid rgba(239,226,196,.3)}
+.flame img{width:100%;height:100%;object-fit:cover}
+.heroimg{position:relative}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+section{padding:96px 0}
+.h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin:8px 0 16px}
+.sub{max-width:58ch;color:#d9c9a8;font-size:1.06rem}
+
+/* oracle — the wow */
+#oracle{background:var(--parch);color:var(--night);text-align:center;position:relative;overflow:hidden}
+#oracle .kick{color:var(--ember)}
+#oracle .sub{color:var(--inkm);margin:0 auto}
+.eye{width:min(320px,70vw);margin:40px auto 24px;cursor:pointer;display:block;background:none;border:0}
+.eye svg{width:100%;height:auto;overflow:visible}
+.eye .lid{transform-origin:50% 50%;transition:transform .18s var(--ease)}
+.eye.blink .lid{transform:scaleY(.06)}
+.eye .pupil{transition:transform .5s var(--ease)}
+.eye:focus-visible{outline:3px solid var(--ember);outline-offset:8px;border-radius:50%}
+.ask{font-size:1.15rem}
+.prophecy{max-width:620px;margin:32px auto 0;min-height:250px;position:relative}
+.card{background:var(--night);color:var(--parch);border-radius:999px 999px 16px 16px;padding:72px 40px 40px;box-shadow:0 30px 60px -30px rgba(21,17,13,.6);opacity:0;transform:translateY(16px) scale(.98);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.card.show{opacity:1;transform:none}
+.card q{display:block;font-style:italic;font-size:clamp(1.25rem,2.4vw,1.55rem);line-height:1.4;quotes:"«" "»"}
+.card .drink{margin-top:24px;padding-top:20px;border-top:1px solid rgba(239,226,196,.2);display:flex;justify-content:space-between;gap:16px;align-items:baseline;text-align:left}
+.card .drink b{font-family:var(--disp);font-size:1.7rem;color:var(--amber)}
+.card .drink small{display:block;color:var(--mute);font-size:.88rem}
+.card .drink span.pr{font-family:var(--disp);font-size:1.6rem}
+.hint{color:var(--inkm);font-style:italic;margin-top:16px;font-size:.95rem}
+
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:200;background:var(--night);display:grid;place-items:center;transition:opacity .5s var(--ease)}
+#intro.out{opacity:0;pointer-events:none}
+#intro svg{width:min(200px,46vw);display:block;margin:0 auto}
+#intro .lid{transform-box:fill-box;transform-origin:center;transform:scaleY(.04);animation:openEye .7s .3s var(--ease) forwards}
+#intro p{font:italic 1.25rem var(--text);color:var(--mute);text-align:center;margin-top:16px;opacity:0;animation:fadeUp .6s .75s var(--ease) forwards}
+@keyframes openEye{to{transform:scaleY(1)}}
+.eye .lid{transform-box:fill-box}
+.card .share{margin-top:20px;min-height:44px;font-size:.95rem}
+
+/* when */
+.when{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.meter{display:grid;gap:12px}
+.slot{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:16px 20px;border-radius:var(--r1);border:1px solid rgba(239,226,196,.15);transition:background .3s,border-color .3s}
+.slot b{font-family:var(--disp);font-size:1.3rem}
+.slot p{color:#d9c9a8;font-size:.98rem}
+.slot .bar{grid-column:1/3;height:6px;border-radius:999px;background:rgba(239,226,196,.12);overflow:hidden}
+.slot .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--amber),var(--ember));transform-origin:left;transform:scaleX(var(--f));transition:transform 1.2s var(--ease)}
+.slot.now{background:rgba(242,169,59,.1);border-color:var(--amber)}
+.slot.now b::after{content:" · τώρα";color:var(--amber);font-size:.95rem}
+html[lang=en] .slot.now b::after{content:" · now"}
+.noresv{margin-top:24px;display:flex;gap:16px;align-items:center;background:var(--night2);border-radius:var(--r1);padding:20px;border:1px dashed rgba(239,226,196,.3)}
+.noresv img{width:28px;flex:none}
+
+/* menu */
+#menu{background:var(--night2);border-top:1px solid rgba(239,226,196,.1);border-bottom:1px solid rgba(239,226,196,.1)}
+.mhead{text-align:center}.mhead .sub{margin:0 auto}
+.mtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:40px -24px 0;padding:4px 24px 12px;justify-content:center}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs button{flex:none;border:1px solid rgba(239,226,196,.35);background:transparent;border-radius:999px;padding:10px 18px;font:700 1rem var(--disp);letter-spacing:.04em;white-space:nowrap;min-height:44px}
+.mtabs button[aria-selected=true]{background:var(--parch);color:var(--night);border-color:var(--parch)}
+.mlist{max-width:820px;margin:32px auto 0;animation:fadeUp .45s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mi{display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding:16px 0;border-bottom:1px solid rgba(239,226,196,.12)}
+.mi h4{font-family:var(--disp);font-size:1.3rem;font-weight:700;letter-spacing:.02em}
+.mi h4 .by{font:italic 400 .82rem var(--text);color:var(--mute);margin-left:8px;letter-spacing:0}
+.mi .pr{font-family:var(--disp);font-size:1.3rem;color:var(--amber);text-align:right;white-space:nowrap}
+.mi p{grid-column:1/3;font-style:italic;color:var(--mute);font-size:.95rem}
+.mnote{max-width:820px;margin:24px auto 0;color:var(--mute);font-style:italic;font-size:.92rem;text-align:center}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px;align-items:end}
+.gal figure{overflow:hidden;border-radius:var(--r1);position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+@media(hover:hover){.gal figure:hover img{transform:scale(1.04)}}
+.gal .a{border-radius:999px 999px 12px 12px;aspect-ratio:3/4.4}
+.gal .s{aspect-ratio:1}
+.gal .w{grid-column:span 2;aspect-ratio:16/10}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(21,17,13,.8);font:600 .8rem system-ui,sans-serif;padding:6px 12px;border-radius:999px}
+
+/* reviews */
+#reviews{background:var(--parch);color:var(--night)}
+#reviews .kick{color:var(--ember)}
+.rgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;margin-top:40px;align-items:start}
+.big{background:var(--night);color:var(--parch);border-radius:999px 999px 16px 16px;padding:96px 40px 40px;text-align:center}
+.big blockquote{font-family:var(--disp);font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1.15}
+.big cite,.small cite{display:block;font-style:normal;margin-top:16px;font-size:.9rem}
+.glink{text-decoration:none;border-bottom:1px solid currentColor}
+.small{border-bottom:1px solid rgba(21,17,13,.18);padding:20px 0}
+.small:first-child{padding-top:0}
+.small p{font-style:italic;font-size:1.05rem}
+.small .st{color:#c27b00;letter-spacing:.1em;font-size:.85rem}
+.score{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:24px}
+.score b{font-family:var(--disp);font-size:3rem;line-height:1}
+.score span{color:var(--inkm);font-size:.92rem;text-align:left}
+
+/* morning link */
+.morning{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center;background:#fbf7ee;color:#1d1d1b;border-radius:var(--r1);padding:24px 32px;text-decoration:none;border:2px solid #c2393f;transition:transform .2s var(--ease)}
+@media(hover:hover){.morning:hover{transform:translateY(-3px)}}
+.morning img{width:96px;height:96px;object-fit:cover;border-radius:50%}
+.morning h3{font-size:1.7rem;color:#c2393f}
+.morning p{color:#555}
+.morning .go{font:800 1rem system-ui,sans-serif;color:#c2393f;white-space:nowrap}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.map{border-radius:999px 999px 16px 16px;overflow:hidden;border:1px solid rgba(239,226,196,.25);min-height:460px}
+.map iframe{width:100%;height:100%;min-height:460px;border:0;display:block;filter:grayscale(.5) sepia(.35) brightness(.92)}
+.hours{width:100%;border-collapse:collapse;margin-top:16px}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(239,226,196,.12)}
+.hours td:last-child{text-align:right;font-family:var(--disp);font-size:1.08rem}
+.hours tr.today td{color:var(--amber)}
+.contact{display:grid;gap:8px;margin-top:24px}
+.contact a{text-decoration:none}
+.soc{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.soc a{border:1px solid rgba(239,226,196,.35);border-radius:999px;padding:8px 16px;font:600 .85rem system-ui,sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+footer{padding:64px 0 120px;text-align:center;color:var(--mute);border-top:1px solid rgba(239,226,196,.1)}
+footer img{width:90px;margin:0 auto 20px;opacity:.85}
+footer p{font-size:.9rem}
+
+.mbar{display:none}
+@media(max-width:900px){
+  .navl{display:none}
+  .hero .wrap,.when,.rgrid,.visit{grid-template-columns:1fr;gap:40px}
+  .hero .arch{margin:0 auto;max-width:380px}
+  .flame{left:0;width:96px}
+  .gal{grid-template-columns:1fr 1fr}.gal .w{grid-column:span 2}
+  .morning{grid-template-columns:auto 1fr;gap:16px}.morning .go{grid-column:1/3}
+  .mtabs{justify-content:flex-start}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:75;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(21,17,13,.96);border-top:1px solid rgba(239,226,196,.2)}
+  .mbar a{min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font:700 1rem var(--disp);letter-spacing:.04em;text-decoration:none;border:1px solid rgba(239,226,196,.4)}
+  .mbar a.p{background:var(--amber);border-color:var(--amber);color:var(--night)}
+}
+@media(max-width:600px){
+  html{font-size:14.5px}
+  body{padding-top:42px}nav{top:42px}
+  .demobar{font-size:11px;padding:6px 10px;line-height:1.35}
+  .wrap{padding:0 16px}
+  section{padding:64px 0}
+  nav .wrap{height:60px;gap:12px}
+  nav .btn{display:none}
+  .lang{margin-left:auto}
+  .brand img{height:40px}
+  .hero{padding:40px 0 64px}
+  .hero h1{font-size:2.6rem}
+  .h2{font-size:2.1rem}
+  .card{padding:60px 22px 28px}
+  .card .drink{flex-direction:column;gap:4px}
+  .slot{grid-template-columns:96px 1fr;padding:14px 16px}
+  .big{padding:72px 22px 28px}
+  .mtabs{margin:32px -16px 0;padding:4px 16px 12px}
+  .map,.map iframe{min-height:360px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div><svg viewBox="0 0 240 190"><g fill="none" stroke="#efe2c4" stroke-width="7" stroke-linecap="round"><line x1="120" y1="6" x2="120" y2="26"/><line x1="58" y1="22" x2="72" y2="38"/><line x1="182" y1="22" x2="168" y2="38"/></g><g class="lid"><path d="M14 92 Q120 -4 226 92 Q120 188 14 92 Z" fill="#15110d" stroke="#efe2c4" stroke-width="8"/><circle cx="120" cy="92" r="27" fill="#efe2c4"/></g></svg><p>spritzeria</p></div></div>
+<script>(function(){var i=document.getElementById('intro');try{if(sessionStorage.getItem('prIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches){i.remove();return}sessionStorage.setItem('prIntro',1)}catch(e){}setTimeout(function(){i.classList.add('out');setTimeout(function(){i.remove()},550)},1500)})()</script>
+<div class="demobar">✨ <span data-t>Πρόταση νέας ιστοσελίδας για τον Προφήτη από τη</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a>. <span data-t>Σας αρέσει;</span> <a href="https://wa.me/306988214186?text=%CE%93%CE%B5%CE%B9%CE%B1!%20%CE%95%CE%AF%CE%B4%CE%B1%20%CF%84%CE%BF%20site%20%CF%84%CE%BF%CF%85%20%CE%A0%CF%81%CE%BF%CF%86%CE%AE%CF%84%CE%B7" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo-cream.png" alt="Προφήτης spritzeria"><span><b>ΠΡΟΦΗΤΗΣ</b><i>spritzeria</i></span></a>
+    <div class="navl"><a href="#oracle" data-t>Ρώτα τον Προφήτη</a><a href="#when" data-t>Πότε να έρθεις</a><a href="#menu" data-t>Μενού</a><a href="#visit" data-t>Πού</a></div>
+    <span class="lang" translate="no"><button type="button" data-l="el" aria-pressed="true">ΕΛ</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
+    <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=37.9656922,23.7460482" target="_blank" rel="noopener" data-t>Οδηγίες</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="status rv" id="status"><i></i><span id="statusTx"></span></div>
+      <div class="kick rv" data-t>Spritzeria · Πλατεία Προφήτη Ηλία</div>
+      <h1 class="rv"><span data-t>Ο Προφήτης ξέρει</span> <em data-t>τι θα πιεις απόψε.</em></h1>
+      <p class="lead rv" data-t>Spritz, ελληνικά κρασιά, τυριά και αλλαντικά στο Παγκράτι. Κεριά, καλή μουσική και η πλατεία γεμάτη κόσμο από τις 16:30.</p>
+      <p class="walk rv"><img src="img/logo-cream.png" alt=""><span data-t>Δεν κάνουμε κρατήσεις. Απλά έλα.</span></p>
+      <div class="ctas rv"><a class="btn" href="#oracle" data-t>Ρώτα τον Προφήτη</a><a class="btn ghost" href="#menu" data-t>Δες το μενού</a></div>
+    </div>
+    <div class="heroimg rv">
+      <div class="arch"><img src="img/hero.jpg" alt="Το μπαρ του Προφήτη με τα ποτήρια κρεμασμένα" fetchpriority="high"></div>
+      <div class="flame"><img src="img/candles.jpg" alt="Κεριά στον τοίχο"></div>
+    </div>
+  </div>
+</header>
+
+<section id="oracle">
+  <div class="wrap">
+    <div class="kick rv" data-t>Ο χρησμός της βραδιάς</div>
+    <h2 class="h2 rv" data-t>Ρώτα τον Προφήτη</h2>
+    <p class="sub rv" data-t>Κάθε κοκτέιλ του σπιτιού έχει όνομα προφήτη. Πάτα το μάτι και άσε τον να διαλέξει για σένα.</p>
+    <button class="eye rv" id="eye" aria-label="Πάρε χρησμό">
+      <svg viewBox="0 0 240 150" aria-hidden="true">
+        <g fill="none" stroke="#15110d" stroke-width="7" stroke-linecap="round">
+          <line x1="120" y1="6" x2="120" y2="26"/><line x1="58" y1="22" x2="72" y2="38"/><line x1="182" y1="22" x2="168" y2="38"/>
+        </g>
+        <g class="lid">
+          <path d="M14 92 Q120 -4 226 92 Q120 188 14 92 Z" fill="#efe2c4" stroke="#15110d" stroke-width="8"/>
+          <g class="pupil" id="pupil"><circle cx="120" cy="92" r="27" fill="#15110d"/><circle cx="130" cy="82" r="7" fill="#efe2c4"/></g>
+        </g>
+      </svg>
+    </button>
+    <p class="ask rv"><b data-t>Πάτα το μάτι.</b></p>
+    <div class="prophecy" aria-live="polite"><div class="card" id="card"></div></div>
+    <p class="hint" id="hint" hidden data-t>Πάτα ξανά για άλλο χρησμό.</p>
+  </div>
+</section>
+
+
+<section id="when">
+  <div class="wrap when">
+    <div>
+      <div class="kick rv" data-t>Χωρίς κρατήσεις</div>
+      <h2 class="h2 rv" data-t>Πότε να έρθεις</h2>
+      <p class="sub rv" data-t>Δεν κρατάμε τραπέζια. Όποιος έρθει πρώτος κάθεται. Για τραπέζι έλα νωρίς. Για τον χαμό της πλατείας έλα μετά τις 9.</p>
+      <div class="noresv rv"><img src="img/logo-cream.png" alt=""><p data-t>Κόλπο από τους θαμώνες: στις 17:00 βρίσκεις εύκολα θέση, στις 21:00 το μαγαζί είναι γεμάτο, και μετά τις 23:00 πίνεις όρθιος στην πλατεία.</p></div>
+    </div>
+    <div class="meter rv" id="meter"></div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="mhead"><div class="kick rv" data-t>Sip, savor, repeat</div><h2 class="h2 rv" data-t>Ο κατάλογος</h2><p class="sub rv" data-t>Δικές μας συνταγές spritz, κρασιά από τον Γιώργο Καραμπίνη και τυριά και αλλαντικά ανά 100 γραμμάρια.</p></div>
+    <div class="mtabs" id="mtabs" role="tablist"></div>
+    <div class="mlist" id="mlist" role="tabpanel"></div>
+    <p class="mnote" id="mnote"></p>
+  </div>
+</section>
+
+<section id="place">
+  <div class="wrap">
+    <div class="kick rv" data-t>Ο χώρος</div>
+    <h2 class="h2 rv" data-t>Σαν εκκλησάκι, με spritz</h2>
+    <p class="sub rv" data-t>Παλιοί τοίχοι, κεριά, ένα χέρι ζωγραφισμένο στον τοίχο και ποτήρια κρεμασμένα πάνω από το μπαρ. Έξω η πλατεία και ο Προφήτης Ηλίας.</p>
+    <div class="gal">
+      <figure class="a rv"><img src="img/door.jpg" alt="Η είσοδος με την ταμπέλα" loading="lazy"></figure>
+      <figure class="w rv"><img src="img/platter.jpg" alt="Πλατό με αλλαντικά, τυριά και ελιές" loading="lazy"><figcaption data-t>Πλατό για την παρέα</figcaption></figure>
+      <figure class="a rv"><img src="img/hand.jpg" alt="Το χέρι ζωγραφισμένο στον τοίχο" loading="lazy"></figure>
+      <figure class="s rv"><img src="img/zacharias.jpg" alt="Το μωβ κοκτέιλ Ζαχαρίας" loading="lazy"><figcaption>Ζαχαρίας</figcaption></figure>
+      <figure class="s rv"><img src="img/candle.jpg" alt="Κρασί δίπλα σε κεριά" loading="lazy"></figure>
+      <figure class="w rv"><img src="img/night.jpg" alt="Η είσοδος το βράδυ γεμάτη κόσμο" loading="lazy"><figcaption data-t>Παρασκευή, 22:00</figcaption></figure>
+      <figure class="s rv"><img src="img/spritz2.jpg" alt="Aperol spritz" loading="lazy"></figure>
+      <figure class="s rv"><img src="img/platter2.jpg" alt="Τυριά και πιπεριές" loading="lazy"></figure>
+      <figure class="w rv"><img src="img/church.jpg" alt="Ο Προφήτης Ηλίας στην πλατεία" loading="lazy"><figcaption data-t>Η πλατεία Προφήτη Ηλία</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="kick rv" data-t>Τι λένε</div>
+    <h2 class="h2 rv" data-t>Ήρθαν για ένα. Έμειναν.</h2>
+    <div class="rgrid">
+      <div>
+        <figure class="big rv">
+          <blockquote data-t>«Από τα μέρη που πας “για ένα ποτό” και καταλήγεις να μη θέλεις να φύγεις!»</blockquote>
+          <cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT214TGFYTTJNMVZ5T1ZobFFUTmFYMU0wWjNab1pFRRAB!2m1!1s0x0:0x49133185bb9dfb31">— Athina P., Google</a> ↗</cite>
+        </figure>
+        <div class="score rv"><b class="tab">4,1</b><span><span style="color:#c27b00">★★★★★</span><br>374 <span data-t>κριτικές στο Google</span></span></div>
+      </div>
+      <div>
+        <figure class="small rv"><span class="st">★★★★★</span><p data-t>«Άμα δεν έχετε επισκεφθεί τον Προφήτη, δεν έχετε καταλάβει το νόημα της ζωής!»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xaUU9FOW9WV2R2YkdoRU1FUlRabTFUWDJSeGJHYxAB!2m1!1s0x0:0x49133185bb9dfb31">— Pro Justitia, Google</a> ↗</cite></figure>
+        <figure class="small rv"><span class="st">★★★★★</span><p data-t>«Χώρος ατμοσφαιρικός που θυμίζει εσωτερικό εκκλησίας! Ιδιαίτερος κατάλογος με κρασιά και spritz.»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChdDSUhNMG9nS0VJQ0FnSURmdksyWWxBRRAB!2m1!1s0x0:0x49133185bb9dfb31">— Google</a> ↗</cite></figure>
+        <figure class="small rv"><span class="st">★★★★★</span><p data-t>«Το ιδανικό μέρος για early drinking και after work wines!»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChZDSUhNMG9nS0VJQ0FnSUR2cnBXdWRREAE!2m1!1s0x0:0x49133185bb9dfb31">— Phaethon V., Google</a> ↗</cite></figure>
+        <figure class="small rv"><span class="st">★★★★★</span><p data-t>«Είτε για να ξεκινήσουμε τη βραδιά με ένα campari spritz, είτε για να τη “σβήσουμε” με ένα campari spritz.»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChZDSUhNMG9nS0VJQ0FnTUNna1BtaFNnEAE!2m1!1s0x0:0x49133185bb9dfb31">— Marina P., Google</a> ↗</cite></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit">
+    <div>
+      <div class="kick rv" data-t>Πού θα μας βρεις</div>
+      <h2 class="h2 rv" data-t>Πλατεία Προφήτη Ηλία 5, Παγκράτι</h2>
+      <table class="hours tab rv" id="hours"></table>
+      <div class="contact rv">
+        <a href="tel:+306984508530">☎ 698 450 8530</a>
+        <a href="mailto:info.profitis@gmail.com">✉ info.profitis@gmail.com</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=37.9656922,23.7460482" target="_blank" rel="noopener">➜ <span data-t>Οδηγίες με το Google Maps</span></a>
+      </div>
+      <div class="soc rv">
+        <a href="https://instagram.com/profitis_spritzeria" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@profitis.spritzer" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.facebook.com/profile.php?id=61567904654663" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.youtube.com/channel/UCDg2RdNhhEivmSV1B47P_ug" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="map rv"><iframe title="Χάρτης" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%CE%A0%CF%81%CE%BF%CF%86%CE%AE%CF%84%CE%B7%CF%82+spritzeria,+%CE%A0%CE%B1%CE%B3%CE%BA%CF%81%CE%AC%CF%84%CE%B9&z=17&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo-cream.png" alt="Προφήτης">
+  <p>Προφήτης spritzeria · Πλ. Προφήτη Ηλία 5, 116 35 Αθήνα</p>
+  <p style="margin-top:8px;opacity:.6"><span data-t>Ιστοσελίδα από</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a></p>
+</footer>
+
+<div class="mbar">
+  <a href="tel:+306984508530" data-t>Κλήση</a>
+  <a href="#menu" data-t>Μενού</a>
+  <a class="p" href="https://www.google.com/maps/dir/?api=1&destination=37.9656922,23.7460482" target="_blank" rel="noopener" data-t>Οδηγίες</a>
+</div>
+
+<script>
+/* ---------- house cocktails = prophecies ---------- */
+const P=[
+ {n:'Δαβίδ',p:'7,50',d:'Verde, Cinzano to spritz, Three Cents Ginger Beer',el:'Απόψε θα νικήσεις κάτι πολύ μεγαλύτερο από σένα. Ίσως απλά τη Δευτέρα.',en:'Tonight you’ll beat something much bigger than you. Maybe just Monday.'},
+ {n:'Profitis Syros',p:'8,00',d:'Rocks n Grapes, Peach Melba cordial, Three Cents Fig Leaf Soda',el:'Βλέπω ένα νησί στο μέλλον σου. Μέχρι τότε, φέρε το νησί στο ποτήρι.',en:'I see an island in your future. Until then, the island comes in a glass.'},
+ {n:'Αγγαίος',p:'8,00',d:'Italicus, spicy citrus cordial, Cinzano to spritz, Mandarin & Bergamot Soda',el:'Κάποιος θα σου στείλει «πού είσαι;». Θα απαντήσεις «στον Προφήτη». Θα έρθει.',en:'Someone will text “where are you?”. You’ll answer “at Profitis”. They’ll come.'},
+ {n:'Ζαχαρίας',p:'10,00',d:'Bulldog gin με τσάι butterfly, kaffir, Three Cents Tonic',el:'Κάτι θα αλλάξει χρώμα απόψε. Θα ξεκινήσει από το ποτήρι σου.',en:'Something will change colour tonight. It starts with your glass.'},
+ {n:'Ιεζεκιήλ',p:'8,00',d:'Mezcal, berries oleo, Cinzano to spritz, Pink Grapefruit Soda',by:'by Nicole Litsa',el:'Θα δεις φωτιά και καπνό. Ηρέμησε, είναι το mezcal.',en:'You will see fire and smoke. Relax, it’s the mezcal.'},
+ {n:'Ιώβ',p:'8,00',d:'Blended scotch, feel calm tea, Cinzano to spritz, Fig Leaf Soda',by:'by Nicole Litsa',el:'Η εβδομάδα σε δοκίμασε. Η υπομονή σου ανταμείβεται τώρα.',en:'The week tested you. Your patience gets rewarded right now.'},
+ {n:'Σοφονίας',p:'8,00',d:'Aperol με βανίλια, passion fruit, Cinzano to spritz, Two Cents Plain Soda',el:'Μια γλυκιά έκπληξη πλησιάζει. Μυρίζει βανίλια.',en:'A sweet surprise is coming. It smells of vanilla.'},
+ {n:'Ησαΐας',p:'7,50',d:'Μαστίχα, λικέρ πράσινο μήλο, ιβίσκος, Cinzano to spritz, Pink Grapefruit',by:'by Nicole Litsa',el:'Βλέπω Αιγαίο, καλοκαίρι και μια παρέα που δεν θέλει να φύγει.',en:'I see the Aegean, summer, and friends who don’t want to leave.'},
+ {n:'Αββακούμ',p:'7,50',d:'Aperol, ροζέ κρασί, φράουλα, λικέρ ραβέντι, Three Cents Aegean Tonic',el:'Απόψε όλα θα φαίνονται λίγο πιο ροζ. Μην αντισταθείς.',en:'Tonight everything will look a little pinker. Don’t resist.'}
+];
+const MENU=[
+ {id:'spritz',el:'Spritz & aperitivi',en:'Spritz & aperitivi',items:[
+  ['Aperol Spritz','6,50','Aperol, Cinzano to spritz, Three Cents Two Cents Plain Soda'],
+  ['Campari Spritz','6,50','Campari, Cinzano to spritz, Three Cents Two Cents Plain Soda'],
+  ['Rosa','7,00','Aperol ή Campari, Cinzano to spritz, Pink Grapefruit Soda|Aperol or Campari, Cinzano to spritz, Pink Grapefruit Soda'],
+  ['Americano','6,50','Campari, Del Professore vermouth Rosso, Two Cents Plain Soda'],
+  ['Negroni','7,50','Campari, Del Professore vermouth Rosso, Bulldog London dry gin'],
+  ['Hugo Spritz','7,50','St-Germain, Cinzano to spritz, Two Cents Plain Soda'],
+  ['Spritzelo','6,50','Limoncello, Cinzano to spritz, Two Cents Plain Soda'],
+  ['Sarti Spritz','6,50','Sarti Rosa, Cinzano to spritz, Two Cents Plain Soda'],
+  ['Crodino','6,50','Spritz χωρίς αλκοόλ|Non-alcoholic spritz'],
+ ]},
+ {id:'house',el:'Του σπιτιού',en:'Fatto a casa',items:P.map(x=>[x.n,x.p,x.d,x.by])},
+ {id:'wine',el:'Κρασί',en:'Wine',items:[
+  ['Roille','6,00','Αφρώδες · ποτήρι|Sparkling · glass'],['Cava Rosé Montblanc','6,20','Αφρώδες · ποτήρι|Sparkling · glass'],
+  ['Twin Vines Vinho Verde','5,50','Λευκό|White'],['The Blender Project','3,50','Λευκό|White'],['Telmo Rodríguez Basa','4,80','Λευκό|White'],
+  ['Κτήμα Μάτσα Λαουτάρι','6,00','Λευκό|White'],['Salty Goat Μαλαγουζιά','6,00','Λευκό|White'],['Vincent Dampt Chablis','8,80','Λευκό|White'],['Monograph Μοσχοφίλερο','5,00','Λευκό|White'],
+  ['Μάρκου Pixie','4,20','Ροζέ|Rosé'],['Nautilus Latour Melas','4,40','Ροζέ|Rosé'],['Truffle Hunter Blush','3,80','Ροζέ|Rosé'],['Rosé de Xinomavro','5,00','Ροζέ|Rosé'],
+  ['Naoussa Alta','4,80','Κόκκινο|Red'],['Côtes du Rhône Famille Perrin','5,20','Κόκκινο|Red'],['Ca’ del Doge Merlot','4,50','Κόκκινο|Red'],
+ ]},
+ {id:'cured',el:'Αλλαντικά',en:'Cold cuts',items:[
+  ['Προσούτο San Daniele','9,50'],['Μορταδέλα','3,90'],['Παστράμι μοσχαρίσιο','6,80'],['Λούζα Τήνου','7,30'],['Σαλάμι chorizo','6,80'],['Σαλάμι finocchiona','7,30'],
+  ['Παστράμι γαλοπούλας','6,80'],['Cinghiale αγριογούρουνο','9,20'],['Ζαμπόν κόκορι','7,60'],['Σαλάμι pepita','9,70'],['Fuet Rutton','7,60'],
+  ['Carpaccio Black Angus','14,00'],['Tartar Black Angus','14,00'],
+ ]},
+ {id:'cheese',el:'Τυριά',en:'Cheese',items:[
+  ['Παρμεζάνα','7,80'],['Γραβιέρα Νάξου','5,10'],['Γραβιέρα Μπούκοβο','5,20'],['Ελληνικό brie','8,30'],['Κατσικίσιος κορμός chèvre','5,10'],['Fior di Arancio','12,50'],
+  ['Κυανό blue','7,20'],['Manchego','9,20'],['Pecorino truffle','10,50'],['Occeli di Castagno','14,80'],['Gouda 36 mesi','5,30'],['Cheddar','8,20'],
+  ['Ντοματίνια / Ελιές','3,20'],['Chutney','0,50'],
+ ]},
+ {id:'drinks',el:'Ποτά & αναψυκτικά',en:'Spirits & soft drinks',items:[
+  ['Campari','6,50 / 3,00','Ποτήρι / σφηνάκι|Glass / shot'],['Grappa','8,00 / 3,00','Ποτήρι / σφηνάκι|Glass / shot'],['Τσίπουρο Rocks ’n’ Grapes','8,50 / 3,50','Ποτήρι / σφηνάκι|Glass / shot'],
+  ['Παλαιωμένο τσίπουρο Τσιλιλή Dark Cave','10,00 / 4,00','Ποτήρι / σφηνάκι|Glass / shot'],['Sol','6,00'],['Heineken Free 330ml','5,00'],
+  ['Three Cents Pink Grapefruit / Gentlemen’s / Ginger Beer','5,00'],['Coca-Cola Zero','4,00'],['San Pellegrino','5,00'],['Νερό 500ml','0,50'],
+ ]},
+];
+const NOTES={cured:['Η τιμή είναι ανά 100gr · μπρουσκέτες +2,80€ ανά άτομο','Price per 100g · bruschetta +€2.80 per person'],cheese:['Η τιμή είναι ανά 100gr · μπρουσκέτες +2,80€ ανά άτομο','Price per 100g · bruschetta +€2.80 per person'],house:['Οι συνταγές του σπιτιού · τιμές με ΦΠΑ','House recipes · prices include VAT'],wine:['Τιμές ανά ποτήρι · επιμέλεια λίστας: Γιώργος Καραμπίνης','Prices per glass · list curated by Giorgos Karampinis']};
+const EN={
+"Πρόταση νέας ιστοσελίδας για τον Προφήτη από τη":"Website proposal for Profitis by","Σας αρέσει;":"Like it?",
+"Ρώτα τον Προφήτη":"Ask the Prophet","Πότε να έρθεις":"When to come","Μενού":"Menu","Πού":"Where","Οδηγίες":"Directions",
+"Spritzeria · Πλατεία Προφήτη Ηλία":"Spritzeria · Profitis Ilias Square","Ο Προφήτης ξέρει":"The Prophet knows","τι θα πιεις απόψε.":"what you’re drinking tonight.",
+"Spritz, ελληνικά κρασιά, τυριά και αλλαντικά στο Παγκράτι. Κεριά, καλή μουσική και η πλατεία γεμάτη κόσμο από τις 16:30.":"Spritz, Greek wines, cheese and charcuterie in Pangrati. Candles, good music, and a square full of people from 4:30 pm.",
+"Δεν κάνουμε κρατήσεις. Απλά έλα.":"No reservations. Just walk in.","Δες το μενού":"See the menu",
+"Ο χρησμός της βραδιάς":"Tonight’s oracle","Κάθε κοκτέιλ του σπιτιού έχει όνομα προφήτη. Πάτα το μάτι και άσε τον να διαλέξει για σένα.":"Every house cocktail is named after a prophet. Tap the eye and let him choose for you.",
+"Πάτα το μάτι.":"Tap the eye.","Πάτα ξανά για άλλο χρησμό.":"Tap again for another prophecy.",
+"Χωρίς κρατήσεις":"No reservations","Δεν κρατάμε τραπέζια. Όποιος έρθει πρώτος κάθεται. Για τραπέζι έλα νωρίς. Για τον χαμό της πλατείας έλα μετά τις 9.":"We don’t hold tables: first come, first seated. Come early for a table, or after 9 for the full buzz of the square.",
+"Κόλπο από τους θαμώνες: στις 17:00 βρίσκεις εύκολα θέση, στις 21:00 το μαγαζί είναι γεμάτο, και μετά τις 23:00 πίνεις όρθιος στην πλατεία.":"Regulars’ tip: at 5 pm you’ll easily find a seat, by 9 pm it’s full, and after 11 pm you’re drinking standing on the square.",
+"Sip, savor, repeat":"Sip, savor, repeat","Ο κατάλογος":"The menu","Δικές μας συνταγές spritz, κρασιά από τον Γιώργο Καραμπίνη και τυριά και αλλαντικά ανά 100 γραμμάρια.":"House spritz recipes, wines picked by Giorgos Karampinis, and cheese and charcuterie by the 100 g.",
+"Ο χώρος":"The place","Σαν εκκλησάκι, με spritz":"Like a little chapel, with spritz",
+"Παλιοί τοίχοι, κεριά, ένα χέρι ζωγραφισμένο στον τοίχο και ποτήρια κρεμασμένα πάνω από το μπαρ. Έξω η πλατεία και ο Προφήτης Ηλίας.":"Old walls, candles, a hand drawn on the wall and glasses hanging over the bar. Outside, the square and the church of Profitis Ilias.",
+"Πλατό για την παρέα":"A platter to share","Παρασκευή, 22:00":"Friday, 10 pm","Η πλατεία Προφήτη Ηλία":"Profitis Ilias Square",
+"Τι λένε":"What people say","Ήρθαν για ένα. Έμειναν.":"Came for one. Stayed.",
+"«Από τα μέρη που πας “για ένα ποτό” και καταλήγεις να μη θέλεις να φύγεις!»":"“One of those places you go to ‘for one drink’ and end up never wanting to leave!”",
+"κριτικές στο Google":"Google reviews",
+"«Άμα δεν έχετε επισκεφθεί τον Προφήτη, δεν έχετε καταλάβει το νόημα της ζωής!»":"“If you haven’t been to Profitis, you haven’t understood the meaning of life!”",
+"«Χώρος ατμοσφαιρικός που θυμίζει εσωτερικό εκκλησίας! Ιδιαίτερος κατάλογος με κρασιά και spritz.»":"“An atmospheric space that feels like the inside of a church! A special list of wines and spritz.”",
+"«Το ιδανικό μέρος για early drinking και after work wines!»":"“The perfect place for early drinking and after-work wines!”",
+"«Είτε για να ξεκινήσουμε τη βραδιά με ένα campari spritz, είτε για να τη “σβήσουμε” με ένα campari spritz.»":"“Either to start the night with a Campari spritz, or to end it with a Campari spritz.”",
+"Το πρωί, στην ίδια γωνία: Αθηνέζα":"In the morning, same corner: Athineza","Καφές, focaccia και cinnamon rolls από τις 7:00, στην ίδια ακριβώς διεύθυνση.":"Coffee, focaccia and cinnamon rolls from 7 am, at the very same address.","Δες την Αθηνέζα →":"See Athineza →",
+"Πού θα μας βρεις":"Find us","Πλατεία Προφήτη Ηλία 5, Παγκράτι":"5 Profitis Ilias Square, Pangrati","Οδηγίες με το Google Maps":"Directions on Google Maps",
+"Ιστοσελίδα από":"Website by","Κλήση":"Call"
+};
+const SLOTS=[[16.5,19,'16:30 – 19:00','Ήσυχα. Βρίσκεις εύκολα τραπέζι, ιδανικό για early drinks.','Quiet. Easy to find a table, perfect for early drinks.',.3],
+ [19,21,'19:00 – 21:00','Γεμίζει. Μετά τις 8 τα τραπέζια φεύγουν γρήγορα.','Filling up. After 8 the tables go fast.',.65],
+ [21,24.5,'21:00 – 00:30','Χαμός. Ο κόσμος πίνει και όρθιος στην πλατεία.','Buzzing. People drink standing out on the square.',1]];
+const DAYS={el:['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+const HRS=[[15,24],[16.5,24.5],[16.5,24.5],[16.5,24.5],[16.5,24.5],[16.5,24.5],[16.5,24.5]];
+let lang='el';
+try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('prLang');lang=(q==='el'||q==='en')?q:(s==='el'||s==='en')?s:(/^el/i.test(navigator.language||'')?'el':'en')}catch(e){}
+const tN=[...document.querySelectorAll('[data-t]')];tN.forEach(n=>n._el=n.textContent.trim());
+const L=s=>{const [a,b]=String(s).split('|');return lang==='en'&&b?b:a};
+const hm=h=>`${String(Math.floor(h)%24).padStart(2,'0')}:${h%1?'30':'00'}`;
+function now(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),t:(+g('hour')%24)+(+g('minute'))/60}}
+function isOpen(){const n=now(),td=HRS[n.d],yd=HRS[(n.d+6)%7];if(n.t>=td[0]&&n.t<Math.min(td[1],24))return{o:1,c:td[1]};if(n.t<yd[1]-24)return{o:1,c:yd[1]};return{o:0,n:n.t<td[0]?td[0]:HRS[(n.d+1)%7][0]}}
+function status(){const s=isOpen(),el=document.getElementById('status');el.classList.toggle('closed',!s.o);
+  document.getElementById('statusTx').textContent=s.o?(lang==='en'?`Open now · until ${hm(s.c)}`:`Ανοιχτά τώρα · ως τις ${hm(s.c)}`):(lang==='en'?`Closed · opens ${hm(s.n)}`:`Κλειστά · ανοίγουμε ${hm(s.n)}`)}
+function hours(){const n=now();document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===n.d?'today':''}"><td>${DAYS[lang][d]}</td><td>${hm(HRS[d][0])} – ${hm(HRS[d][1])}</td></tr>`).join('')}
+function meter(){const t=now().t,tt=t<4?t+24:t;document.getElementById('meter').innerHTML=SLOTS.map(s=>`<div class="slot ${tt>=s[0]&&tt<s[1]?'now':''}"><b class="tab">${s[2]}</b><p>${lang==='en'?s[4]:s[3]}</p><span class="bar"><i style="--f:${s[5]}"></i></span></div>`).join('')}
+let cur='spritz';
+function menu(){document.getElementById('mtabs').innerHTML=MENU.map(c=>`<button role="tab" data-c="${c.id}" aria-selected="${c.id===cur}">${c[lang]}</button>`).join('');
+  const c=MENU.find(x=>x.id===cur),ml=document.getElementById('mlist');ml.style.animation='none';void ml.offsetWidth;ml.style.animation='';
+  ml.innerHTML=c.items.map(it=>`<div class="mi"><h4>${it[0]}${it[3]?`<span class="by">${it[3]}</span>`:''}</h4><span class="pr tab">${it[1]}€</span>${it[2]?`<p>${L(it[2])}</p>`:''}</div>`).join('');
+  const nt=NOTES[cur];document.getElementById('mnote').textContent=nt?(lang==='en'?nt[1]:nt[0]):(lang==='en'?'Prices include VAT':'Οι τιμές περιλαμβάνουν ΦΠΑ')}
+document.getElementById('mtabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;menu()}};
+
+/* oracle */
+let last=-1,shown=null;
+const eye=document.getElementById('eye'),card=document.getElementById('card');
+function renderCard(i){const x=P[i];card.innerHTML=`<q>${lang==='en'?x.en:x.el}</q><div class="drink"><span><small>${lang==='en'?'The Prophet pours you':'Ο Προφήτης σού βάζει'}</small><b>${x.n}</b><small>${x.d}</small></span><span class="pr tab">${x.p}€</span></div><a class="btn ghost share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent((lang==='en'?'The Prophet told me: «'+x.en+'» My drink tonight: ':'Ο Προφήτης μου είπε: «'+x.el+'» Απόψε πίνω ')+x.n+' 🕯️\n'+location.origin+location.pathname+'#oracle')}">${lang==='en'?'Send the prophecy to friends':'Στείλε τον χρησμό στην παρέα'}</a>`}
+eye.onclick=()=>{let i;do{i=Math.floor(Math.random()*P.length)}while(i===last&&P.length>1);last=i;
+  eye.classList.add('blink');card.classList.remove('show');
+  const pu=document.getElementById('pupil');pu.style.transform=`translate(${(Math.random()*30-15).toFixed(0)}px,${(Math.random()*10-5).toFixed(0)}px)`;
+  setTimeout(()=>{eye.classList.remove('blink');renderCard(i);shown=i;card.classList.add('show');document.getElementById('hint').hidden=false},280)};
+/* pupil follows pointer */
+document.addEventListener('pointermove',e=>{if(!matchMedia('(hover:hover)').matches)return;const r=eye.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  const dx=(e.clientX-(r.left+r.width/2))/innerWidth,dy=(e.clientY-(r.top+r.height*.6))/innerHeight;document.getElementById('pupil').style.transform=`translate(${(dx*50).toFixed(1)}px,${(dy*22).toFixed(1)}px)`},{passive:true});
+
+
+/* Greek caps (Alegreya SC) must have no tonos */
+const CAPS='h1,h2,h3,h4,.kick,.navl,.btn,.brand b,.mtabs,.card b,.slot b,.mbar,.morning .go,.big blockquote,.mi .pr';
+const deacc=t=>t.normalize('NFD').replace(/́/g,'').normalize('NFC');
+function capsFix(){document.querySelectorAll(CAPS).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=deacc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}})}
+new MutationObserver(()=>capsFix()).observe(document.body,{childList:true,subtree:true});
+function apply(l){lang=l;document.documentElement.lang=l;
+  tN.forEach(n=>{n.textContent=l==='en'&&EN[n._el]?EN[n._el]:n._el});
+  document.title=l==='en'?'Profitis · Spritzeria in Pangrati, Athens':'Προφήτης · Spritzeria στο Παγκράτι';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('prLang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+  status();hours();meter();menu();if(shown!==null)renderCard(shown);capsFix()}
+document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(b)apply(b.dataset.l)};
+apply(lang);setInterval(()=>{status();meter()},60000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%6)*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
