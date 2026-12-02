@@ -444,7 +444,7 @@ footer .goats{filter:invert(1) sepia(.4);opacity:.25;margin-bottom:40px}
   <div class="goats"></div>
   <div class="wrap">
     <img class="sign" src="img/sign.jpg" alt="Η ταμπέλα του Τράγου" loading="lazy">
-    <p>Τράγος · Μοντέρνο καφενείο · Πλατεία Αγίων Αναργύρων, 105 54 Αθήνα</p>
+    <p data-t>Τράγος · Μοντέρνο καφενείο · Πλατεία Αγίων Αναργύρων, 105 54 Αθήνα</p>
     <p style="margin-top:8px;opacity:.6"><span data-t>Ιστοσελίδα από</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a></p>
   </div>
 </footer>
@@ -609,7 +609,14 @@ const EN={
 "Demo: στο κανονικό site η κράτηση φτάνει αμέσως στο κινητό και στο email του μαγαζιού, και ο πελάτης παίρνει επιβεβαίωση.":"Demo: on the live site the booking goes straight to the shop’s phone and email, and the guest gets a confirmation.",
 "Γενέθλια, εταιρικό ή πάρτι για 20+ άτομα;":"Birthday, company event or a party for 20+?","Γράψε μας":"Email us",
 "Πλατεία Αγίων Αναργύρων, Ψυρρή":"Agion Anargyron Square, Psyrri","Δύο λεπτά από το Μοναστηράκι, μπροστά στην εκκλησία.":"Two minutes from Monastiraki, right in front of the church.",
-"Οδηγίες με το Google Maps":"Directions on Google Maps","Ιστοσελίδα από":"Website by",
+"Οδηγίες με το Google Maps":"Directions on Google Maps","Τράγος · Μοντέρνο καφενείο · Πλατεία Αγίων Αναργύρων, 105 54 Αθήνα":"Tragos · Modern kafeneio · Agion Anargyron Square, 105 54 Athens",
+"Cappuccino στο φλιτζάνι με τον τράγο":"Cappuccino in the cup with the goat","Mini burgers με πατάτες":"Mini burgers with fries","Pinsa με προσούτο":"Pinsa with prosciutto",
+"Η ταμπέλα του Τράγου":"The Tragos sign","Το μπαρ με τη φωτεινή επιγραφή":"The bar with the neon sign","Το μακρύ μπαρ":"The long bar","Το κόκκινο εσωτερικό":"The red interior",
+"Τα τραπέζια στην πλατεία":"Tables on the square","Το εσωτερικό τη νύχτα με κόκκινα φώτα":"The interior at night in red light",
+"Το εσωτερικό του Τράγου με το μακρύ μπαρ και τα κόκκινα σκαμπό":"Inside Tragos: the long bar and red stools","Το νεοκλασικό κτίριο του Τράγου":"The neoclassical Tragos building",
+"Τραπέζι με κόκκινες καρέκλες στην είσοδο":"A table with red chairs at the entrance","Σφακιανή πίτα":"Sfakiani pie","Κόκκινες καρέκλες στην είσοδο":"Red chairs at the entrance",
+"Χωριάτικη σαλάτα μέσα σε καρβέλι":"Greek salad in a bread loaf","Καρβελάτι":"Karvelati","Χάρτης":"Map","Καθάρισε":"Clear",
+"Ιστοσελίδα από":"Website by",
 "Το τραπέζι σου":"Your table","Κλήση":"Call","Οδηγίες":"Directions"
 };
 let lang='el';
@@ -676,8 +683,10 @@ document.getElementById('bform').onsubmit=e=>{e.preventDefault();const nm=docume
   document.getElementById('bform').scrollIntoView({behavior:'smooth',block:'center'})};
 
 /* ---------- apply language ---------- */
+const AT=[...document.querySelectorAll('[alt],[aria-label],[title]')].flatMap(e=>['alt','aria-label','title'].filter(a=>e.hasAttribute(a)&&/[\u0370-\u03ff]/.test(e.getAttribute(a))).map(a=>[e,a,e.getAttribute(a)]));
 function apply(l){lang=l;document.documentElement.lang=l;
   tNodes.forEach(n=>{n.textContent=l==='en'&&EN[n._el]?EN[n._el]:n._el});
+  AT.forEach(([e,a,v])=>e.setAttribute(a,l==='en'&&EN[v]?EN[v]:v));
   document.getElementById('bnote').placeholder=l==='en'?'e.g. birthday, high chair for a baby':'π.χ. γενέθλια, καρεκλάκι για μωρό';
   document.title=l==='en'?'Tragos · Modern kafeneio in Psyrri, Athens':'Τράγος · Μοντέρνο καφενείο στου Ψυρρή';
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));

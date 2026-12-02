@@ -226,7 +226,7 @@ footer p{font-size:.9rem}
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/logo-cream.png" alt="Προφήτης spritzeria"><span><b>ΠΡΟΦΗΤΗΣ</b><i>spritzeria</i></span></a>
+    <a class="brand" href="#top"><img src="img/logo-cream.png" alt="Προφήτης spritzeria"><span><b data-t>ΠΡΟΦΗΤΗΣ</b><i>spritzeria</i></span></a>
     <div class="navl"><a href="#oracle" data-t>Ρώτα τον Προφήτη</a><a href="#when" data-t>Πότε να έρθεις</a><a href="#menu" data-t>Μενού</a><a href="#visit" data-t>Πού</a></div>
     <span class="lang" translate="no"><button type="button" data-l="el" aria-pressed="true">ΕΛ</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
     <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=37.9656922,23.7460482" target="_blank" rel="noopener" data-t>Οδηγίες</a>
@@ -303,7 +303,7 @@ footer p{font-size:.9rem}
       <figure class="a rv"><img src="img/door.jpg" alt="Η είσοδος με την ταμπέλα" loading="lazy"></figure>
       <figure class="w rv"><img src="img/platter.jpg" alt="Πλατό με αλλαντικά, τυριά και ελιές" loading="lazy"><figcaption data-t>Πλατό για την παρέα</figcaption></figure>
       <figure class="a rv"><img src="img/hand.jpg" alt="Το χέρι ζωγραφισμένο στον τοίχο" loading="lazy"></figure>
-      <figure class="s rv"><img src="img/zacharias.jpg" alt="Το μωβ κοκτέιλ Ζαχαρίας" loading="lazy"><figcaption>Ζαχαρίας</figcaption></figure>
+      <figure class="s rv"><img src="img/zacharias.jpg" alt="Το μωβ κοκτέιλ Ζαχαρίας" loading="lazy"><figcaption data-t>Ζαχαρίας</figcaption></figure>
       <figure class="s rv"><img src="img/candle.jpg" alt="Κρασί δίπλα σε κεριά" loading="lazy"></figure>
       <figure class="w rv"><img src="img/night.jpg" alt="Η είσοδος το βράδυ γεμάτη κόσμο" loading="lazy"><figcaption data-t>Παρασκευή, 22:00</figcaption></figure>
       <figure class="s rv"><img src="img/spritz2.jpg" alt="Aperol spritz" loading="lazy"></figure>
@@ -365,7 +365,7 @@ footer p{font-size:.9rem}
 
 <footer>
   <img src="img/logo-cream.png" alt="Προφήτης">
-  <p>Προφήτης spritzeria · Πλ. Προφήτη Ηλία 5, 116 35 Αθήνα</p>
+  <p data-t>Προφήτης spritzeria · Πλ. Προφήτη Ηλία 5, 116 35 Αθήνα</p>
   <p style="margin-top:8px;opacity:.6"><span data-t>Ιστοσελίδα από</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a></p>
 </footer>
 
@@ -378,15 +378,15 @@ footer p{font-size:.9rem}
 <script>
 /* ---------- house cocktails = prophecies ---------- */
 const P=[
- {n:'Δαβίδ',p:'7,50',d:'Verde, Cinzano to spritz, Three Cents Ginger Beer',el:'Απόψε θα νικήσεις κάτι πολύ μεγαλύτερο από σένα. Ίσως απλά τη Δευτέρα.',en:'Tonight you’ll beat something much bigger than you. Maybe just Monday.'},
+ {n:'Δαβίδ|David',p:'7,50',d:'Verde, Cinzano to spritz, Three Cents Ginger Beer',el:'Απόψε θα νικήσεις κάτι πολύ μεγαλύτερο από σένα. Ίσως απλά τη Δευτέρα.',en:'Tonight you’ll beat something much bigger than you. Maybe just Monday.'},
  {n:'Profitis Syros',p:'8,00',d:'Rocks n Grapes, Peach Melba cordial, Three Cents Fig Leaf Soda',el:'Βλέπω ένα νησί στο μέλλον σου. Μέχρι τότε, φέρε το νησί στο ποτήρι.',en:'I see an island in your future. Until then, the island comes in a glass.'},
- {n:'Αγγαίος',p:'8,00',d:'Italicus, spicy citrus cordial, Cinzano to spritz, Mandarin & Bergamot Soda',el:'Κάποιος θα σου στείλει «πού είσαι;». Θα απαντήσεις «στον Προφήτη». Θα έρθει.',en:'Someone will text “where are you?”. You’ll answer “at Profitis”. They’ll come.'},
- {n:'Ζαχαρίας',p:'10,00',d:'Bulldog gin με τσάι butterfly, kaffir, Three Cents Tonic',el:'Κάτι θα αλλάξει χρώμα απόψε. Θα ξεκινήσει από το ποτήρι σου.',en:'Something will change colour tonight. It starts with your glass.'},
- {n:'Ιεζεκιήλ',p:'8,00',d:'Mezcal, berries oleo, Cinzano to spritz, Pink Grapefruit Soda',by:'by Nicole Litsa',el:'Θα δεις φωτιά και καπνό. Ηρέμησε, είναι το mezcal.',en:'You will see fire and smoke. Relax, it’s the mezcal.'},
- {n:'Ιώβ',p:'8,00',d:'Blended scotch, feel calm tea, Cinzano to spritz, Fig Leaf Soda',by:'by Nicole Litsa',el:'Η εβδομάδα σε δοκίμασε. Η υπομονή σου ανταμείβεται τώρα.',en:'The week tested you. Your patience gets rewarded right now.'},
- {n:'Σοφονίας',p:'8,00',d:'Aperol με βανίλια, passion fruit, Cinzano to spritz, Two Cents Plain Soda',el:'Μια γλυκιά έκπληξη πλησιάζει. Μυρίζει βανίλια.',en:'A sweet surprise is coming. It smells of vanilla.'},
- {n:'Ησαΐας',p:'7,50',d:'Μαστίχα, λικέρ πράσινο μήλο, ιβίσκος, Cinzano to spritz, Pink Grapefruit',by:'by Nicole Litsa',el:'Βλέπω Αιγαίο, καλοκαίρι και μια παρέα που δεν θέλει να φύγει.',en:'I see the Aegean, summer, and friends who don’t want to leave.'},
- {n:'Αββακούμ',p:'7,50',d:'Aperol, ροζέ κρασί, φράουλα, λικέρ ραβέντι, Three Cents Aegean Tonic',el:'Απόψε όλα θα φαίνονται λίγο πιο ροζ. Μην αντισταθείς.',en:'Tonight everything will look a little pinker. Don’t resist.'}
+ {n:'Αγγαίος|Haggai',p:'8,00',d:'Italicus, spicy citrus cordial, Cinzano to spritz, Mandarin & Bergamot Soda',el:'Κάποιος θα σου στείλει «πού είσαι;». Θα απαντήσεις «στον Προφήτη». Θα έρθει.',en:'Someone will text “where are you?”. You’ll answer “at Profitis”. They’ll come.'},
+ {n:'Ζαχαρίας|Zechariah',p:'10,00',d:'Bulldog gin με τσάι butterfly, kaffir, Three Cents Tonic|Bulldog gin infused with butterfly tea, kaffir, Three Cents Tonic',el:'Κάτι θα αλλάξει χρώμα απόψε. Θα ξεκινήσει από το ποτήρι σου.',en:'Something will change colour tonight. It starts with your glass.'},
+ {n:'Ιεζεκιήλ|Ezekiel',p:'8,00',d:'Mezcal, berries oleo, Cinzano to spritz, Pink Grapefruit Soda',by:'by Nicole Litsa',el:'Θα δεις φωτιά και καπνό. Ηρέμησε, είναι το mezcal.',en:'You will see fire and smoke. Relax, it’s the mezcal.'},
+ {n:'Ιώβ|Job',p:'8,00',d:'Blended scotch, feel calm tea, Cinzano to spritz, Fig Leaf Soda',by:'by Nicole Litsa',el:'Η εβδομάδα σε δοκίμασε. Η υπομονή σου ανταμείβεται τώρα.',en:'The week tested you. Your patience gets rewarded right now.'},
+ {n:'Σοφονίας|Zephaniah',p:'8,00',d:'Aperol με βανίλια, passion fruit, Cinzano to spritz, Two Cents Plain Soda|Vanilla-infused Aperol, passion fruit, Cinzano to spritz, Two Cents Plain Soda',el:'Μια γλυκιά έκπληξη πλησιάζει. Μυρίζει βανίλια.',en:'A sweet surprise is coming. It smells of vanilla.'},
+ {n:'Ησαΐας|Isaiah',p:'7,50',d:'Μαστίχα, λικέρ πράσινο μήλο, ιβίσκος, Cinzano to spritz, Pink Grapefruit|Mastiha, sour apple liqueur, hibiscus, Cinzano to spritz, Pink Grapefruit',by:'by Nicole Litsa',el:'Βλέπω Αιγαίο, καλοκαίρι και μια παρέα που δεν θέλει να φύγει.',en:'I see the Aegean, summer, and friends who don’t want to leave.'},
+ {n:'Αββακούμ|Habakkuk',p:'7,50',d:'Aperol, ροζέ κρασί, φράουλα, λικέρ ραβέντι, Three Cents Aegean Tonic|Aperol, rosé wine, strawberry, rhubarb liqueur, Three Cents Aegean Tonic',el:'Απόψε όλα θα φαίνονται λίγο πιο ροζ. Μην αντισταθείς.',en:'Tonight everything will look a little pinker. Don’t resist.'}
 ];
 const MENU=[
  {id:'spritz',el:'Spritz & aperitivi',en:'Spritz & aperitivi',items:[
@@ -404,24 +404,24 @@ const MENU=[
  {id:'wine',el:'Κρασί',en:'Wine',items:[
   ['Roille','6,00','Αφρώδες · ποτήρι|Sparkling · glass'],['Cava Rosé Montblanc','6,20','Αφρώδες · ποτήρι|Sparkling · glass'],
   ['Twin Vines Vinho Verde','5,50','Λευκό|White'],['The Blender Project','3,50','Λευκό|White'],['Telmo Rodríguez Basa','4,80','Λευκό|White'],
-  ['Κτήμα Μάτσα Λαουτάρι','6,00','Λευκό|White'],['Salty Goat Μαλαγουζιά','6,00','Λευκό|White'],['Vincent Dampt Chablis','8,80','Λευκό|White'],['Monograph Μοσχοφίλερο','5,00','Λευκό|White'],
-  ['Μάρκου Pixie','4,20','Ροζέ|Rosé'],['Nautilus Latour Melas','4,40','Ροζέ|Rosé'],['Truffle Hunter Blush','3,80','Ροζέ|Rosé'],['Rosé de Xinomavro','5,00','Ροζέ|Rosé'],
+  ['Κτήμα Μάτσα Λαουτάρι|Ktima Matsa Laoutari','6,00','Λευκό|White'],['Salty Goat Μαλαγουζιά|Salty Goat Malagousia','6,00','Λευκό|White'],['Vincent Dampt Chablis','8,80','Λευκό|White'],['Monograph Μοσχοφίλερο|Monograph Moschofilero','5,00','Λευκό|White'],
+  ['Μάρκου Pixie|Markou Pixie','4,20','Ροζέ|Rosé'],['Nautilus Latour Melas','4,40','Ροζέ|Rosé'],['Truffle Hunter Blush','3,80','Ροζέ|Rosé'],['Rosé de Xinomavro','5,00','Ροζέ|Rosé'],
   ['Naoussa Alta','4,80','Κόκκινο|Red'],['Côtes du Rhône Famille Perrin','5,20','Κόκκινο|Red'],['Ca’ del Doge Merlot','4,50','Κόκκινο|Red'],
  ]},
  {id:'cured',el:'Αλλαντικά',en:'Cold cuts',items:[
-  ['Προσούτο San Daniele','9,50'],['Μορταδέλα','3,90'],['Παστράμι μοσχαρίσιο','6,80'],['Λούζα Τήνου','7,30'],['Σαλάμι chorizo','6,80'],['Σαλάμι finocchiona','7,30'],
-  ['Παστράμι γαλοπούλας','6,80'],['Cinghiale αγριογούρουνο','9,20'],['Ζαμπόν κόκορι','7,60'],['Σαλάμι pepita','9,70'],['Fuet Rutton','7,60'],
+  ['Προσούτο San Daniele|Prosciutto San Daniele','9,50'],['Μορταδέλα|Mortadella','3,90'],['Παστράμι μοσχαρίσιο|Beef pastrami','6,80'],['Λούζα Τήνου|Louza from Tinos','7,30'],['Σαλάμι chorizo|Chorizo salami','6,80'],['Σαλάμι finocchiona|Finocchiona salami','7,30'],
+  ['Παστράμι γαλοπούλας|Turkey pastrami','6,80'],['Cinghiale αγριογούρουνο|Cinghiale (wild boar)','9,20'],['Ζαμπόν κόκορι|Cooked ham','7,60'],['Σαλάμι pepita|Pepita salami','9,70'],['Fuet Rutton','7,60'],
   ['Carpaccio Black Angus','14,00'],['Tartar Black Angus','14,00'],
  ]},
  {id:'cheese',el:'Τυριά',en:'Cheese',items:[
-  ['Παρμεζάνα','7,80'],['Γραβιέρα Νάξου','5,10'],['Γραβιέρα Μπούκοβο','5,20'],['Ελληνικό brie','8,30'],['Κατσικίσιος κορμός chèvre','5,10'],['Fior di Arancio','12,50'],
-  ['Κυανό blue','7,20'],['Manchego','9,20'],['Pecorino truffle','10,50'],['Occeli di Castagno','14,80'],['Gouda 36 mesi','5,30'],['Cheddar','8,20'],
-  ['Ντοματίνια / Ελιές','3,20'],['Chutney','0,50'],
+  ['Παρμεζάνα|Parmigiano','7,80'],['Γραβιέρα Νάξου|Graviera from Naxos','5,10'],['Γραβιέρα Μπούκοβο|Graviera with chili flakes','5,20'],['Ελληνικό brie|Greek brie','8,30'],['Κατσικίσιος κορμός chèvre|Goat chèvre log','5,10'],['Fior di Arancio','12,50'],
+  ['Κυανό blue|Greek blue cheese','7,20'],['Manchego','9,20'],['Pecorino truffle','10,50'],['Occeli di Castagno','14,80'],['Gouda 36 mesi','5,30'],['Cheddar','8,20'],
+  ['Ντοματίνια / Ελιές|Cherry tomatoes / Olives','3,20'],['Chutney','0,50'],
  ]},
  {id:'drinks',el:'Ποτά & αναψυκτικά',en:'Spirits & soft drinks',items:[
-  ['Campari','6,50 / 3,00','Ποτήρι / σφηνάκι|Glass / shot'],['Grappa','8,00 / 3,00','Ποτήρι / σφηνάκι|Glass / shot'],['Τσίπουρο Rocks ’n’ Grapes','8,50 / 3,50','Ποτήρι / σφηνάκι|Glass / shot'],
-  ['Παλαιωμένο τσίπουρο Τσιλιλή Dark Cave','10,00 / 4,00','Ποτήρι / σφηνάκι|Glass / shot'],['Sol','6,00'],['Heineken Free 330ml','5,00'],
-  ['Three Cents Pink Grapefruit / Gentlemen’s / Ginger Beer','5,00'],['Coca-Cola Zero','4,00'],['San Pellegrino','5,00'],['Νερό 500ml','0,50'],
+  ['Campari','6,50 / 3,00','Ποτήρι / σφηνάκι|Glass / shot'],['Grappa','8,00 / 3,00','Ποτήρι / σφηνάκι|Glass / shot'],['Τσίπουρο Rocks ’n’ Grapes|Tsipouro Rocks ’n’ Grapes','8,50 / 3,50','Ποτήρι / σφηνάκι|Glass / shot'],
+  ['Παλαιωμένο τσίπουρο Τσιλιλή Dark Cave|Aged tsipouro Tsilili Dark Cave','10,00 / 4,00','Ποτήρι / σφηνάκι|Glass / shot'],['Sol','6,00'],['Heineken Free 330ml','5,00'],
+  ['Three Cents Pink Grapefruit / Gentlemen’s / Ginger Beer','5,00'],['Coca-Cola Zero','4,00'],['San Pellegrino','5,00'],['Νερό 500ml|Water 500ml','0,50'],
  ]},
 ];
 const NOTES={cured:['Η τιμή είναι ανά 100gr · μπρουσκέτες +2,80€ ανά άτομο','Price per 100g · bruschetta +€2.80 per person'],cheese:['Η τιμή είναι ανά 100gr · μπρουσκέτες +2,80€ ανά άτομο','Price per 100g · bruschetta +€2.80 per person'],house:['Οι συνταγές του σπιτιού · τιμές με ΦΠΑ','House recipes · prices include VAT'],wine:['Τιμές ανά ποτήρι · επιμέλεια λίστας: Γιώργος Καραμπίνης','Prices per glass · list curated by Giorgos Karampinis']};
@@ -448,6 +448,11 @@ const EN={
 "«Είτε για να ξεκινήσουμε τη βραδιά με ένα campari spritz, είτε για να τη “σβήσουμε” με ένα campari spritz.»":"“Either to start the night with a Campari spritz, or to end it with a Campari spritz.”",
 "Το πρωί, στην ίδια γωνία: Αθηνέζα":"In the morning, same corner: Athineza","Καφές, focaccia και cinnamon rolls από τις 7:00, στην ίδια ακριβώς διεύθυνση.":"Coffee, focaccia and cinnamon rolls from 7 am, at the very same address.","Δες την Αθηνέζα →":"See Athineza →",
 "Πού θα μας βρεις":"Find us","Πλατεία Προφήτη Ηλία 5, Παγκράτι":"5 Profitis Ilias Square, Pangrati","Οδηγίες με το Google Maps":"Directions on Google Maps",
+"ΠΡΟΦΗΤΗΣ":"PROFITIS","Ζαχαρίας":"Zechariah","Προφήτης spritzeria · Πλ. Προφήτη Ηλία 5, 116 35 Αθήνα":"Profitis spritzeria · 5 Profitis Ilias Square, 116 35 Athens",
+"Προφήτης spritzeria":"Profitis spritzeria","Το μπαρ του Προφήτη με τα ποτήρια κρεμασμένα":"The bar at Profitis with hanging glasses","Κεριά στον τοίχο":"Candles on the wall","Πάρε χρησμό":"Get a prophecy",
+"Η είσοδος με την ταμπέλα":"The entrance and sign","Πλατό με αλλαντικά, τυριά και ελιές":"Platter of cold cuts, cheese and olives","Το χέρι ζωγραφισμένο στον τοίχο":"The hand drawn on the wall",
+"Το μωβ κοκτέιλ Ζαχαρίας":"The purple Zechariah cocktail","Κρασί δίπλα σε κεριά":"Wine next to candles","Η είσοδος το βράδυ γεμάτη κόσμο":"The entrance at night, full of people",
+"Τυριά και πιπεριές":"Cheese and peppers","Ο Προφήτης Ηλίας στην πλατεία":"The Profitis Ilias church on the square","Αθηνέζα":"Athineza","Χάρτης":"Map","Προφήτης":"Profitis",
 "Ιστοσελίδα από":"Website by","Κλήση":"Call"
 };
 const SLOTS=[[16.5,19,'16:30 – 19:00','Ήσυχα. Βρίσκεις εύκολα τραπέζι, ιδανικό για early drinks.','Quiet. Easy to find a table, perfect for early drinks.',.3],
@@ -469,14 +474,14 @@ function meter(){const t=now().t,tt=t<4?t+24:t;document.getElementById('meter').
 let cur='spritz';
 function menu(){document.getElementById('mtabs').innerHTML=MENU.map(c=>`<button role="tab" data-c="${c.id}" aria-selected="${c.id===cur}">${c[lang]}</button>`).join('');
   const c=MENU.find(x=>x.id===cur),ml=document.getElementById('mlist');ml.style.animation='none';void ml.offsetWidth;ml.style.animation='';
-  ml.innerHTML=c.items.map(it=>`<div class="mi"><h4>${it[0]}${it[3]?`<span class="by">${it[3]}</span>`:''}</h4><span class="pr tab">${it[1]}€</span>${it[2]?`<p>${L(it[2])}</p>`:''}</div>`).join('');
+  ml.innerHTML=c.items.map(it=>`<div class="mi"><h4>${L(it[0])}${it[3]?`<span class="by">${it[3]}</span>`:''}</h4><span class="pr tab">${it[1]}€</span>${it[2]?`<p>${L(it[2])}</p>`:''}</div>`).join('');
   const nt=NOTES[cur];document.getElementById('mnote').textContent=nt?(lang==='en'?nt[1]:nt[0]):(lang==='en'?'Prices include VAT':'Οι τιμές περιλαμβάνουν ΦΠΑ')}
 document.getElementById('mtabs').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;menu()}};
 
 /* oracle */
 let last=-1,shown=null;
 const eye=document.getElementById('eye'),card=document.getElementById('card');
-function renderCard(i){const x=P[i];card.innerHTML=`<q>${lang==='en'?x.en:x.el}</q><div class="drink"><span><small>${lang==='en'?'The Prophet pours you':'Ο Προφήτης σού βάζει'}</small><b>${x.n}</b><small>${x.d}</small></span><span class="pr tab">${x.p}€</span></div><a class="btn ghost share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent((lang==='en'?'The Prophet told me: «'+x.en+'» My drink tonight: ':'Ο Προφήτης μου είπε: «'+x.el+'» Απόψε πίνω ')+x.n+' 🕯️\n'+location.origin+location.pathname+'#oracle')}">${lang==='en'?'Send the prophecy to friends':'Στείλε τον χρησμό στην παρέα'}</a>`}
+function renderCard(i){const x=P[i];card.innerHTML=`<q>${lang==='en'?x.en:x.el}</q><div class="drink"><span><small>${lang==='en'?'The Prophet pours you':'Ο Προφήτης σού βάζει'}</small><b>${L(x.n)}</b><small>${L(x.d)}</small></span><span class="pr tab">${x.p}€</span></div><a class="btn ghost share" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent((lang==='en'?'The Prophet told me: «'+x.en+'» My drink tonight: ':'Ο Προφήτης μου είπε: «'+x.el+'» Απόψε πίνω ')+L(x.n)+' 🕯️\n'+location.origin+location.pathname+'#oracle')}">${lang==='en'?'Send the prophecy to friends':'Στείλε τον χρησμό στην παρέα'}</a>`}
 eye.onclick=()=>{let i;do{i=Math.floor(Math.random()*P.length)}while(i===last&&P.length>1);last=i;
   eye.classList.add('blink');card.classList.remove('show');
   const pu=document.getElementById('pupil');pu.style.transform=`translate(${(Math.random()*30-15).toFixed(0)}px,${(Math.random()*10-5).toFixed(0)}px)`;
@@ -491,8 +496,10 @@ const CAPS='h1,h2,h3,h4,.kick,.navl,.btn,.brand b,.mtabs,.card b,.slot b,.mbar,.
 const deacc=t=>t.normalize('NFD').replace(/́/g,'').normalize('NFC');
 function capsFix(){document.querySelectorAll(CAPS).forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=deacc(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}})}
 new MutationObserver(()=>capsFix()).observe(document.body,{childList:true,subtree:true});
+const AT=[...document.querySelectorAll('[alt],[aria-label],[title]')].filter(e=>!e.closest('#intro')).flatMap(e=>['alt','aria-label','title'].filter(a=>e.hasAttribute(a)&&/[\u0370-\u03ff]/.test(e.getAttribute(a))).map(a=>[e,a,e.getAttribute(a)]));
 function apply(l){lang=l;document.documentElement.lang=l;
   tN.forEach(n=>{n.textContent=l==='en'&&EN[n._el]?EN[n._el]:n._el});
+  AT.forEach(([e,a,v])=>e.setAttribute(a,l==='en'&&EN[v]?EN[v]:v));
   document.title=l==='en'?'Profitis · Spritzeria in Pangrati, Athens':'Προφήτης · Spritzeria στο Παγκράτι';
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   try{localStorage.setItem('prLang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}

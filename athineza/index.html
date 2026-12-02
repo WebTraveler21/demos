@@ -65,7 +65,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:1.05rem;box-shadow:3px 3px 0 v
 .photo .frame img{width:100%;height:100%;object-fit:cover}
 .sticker{position:absolute;left:-48px;bottom:-36px;width:168px;height:168px;display:grid;place-items:center}
 .sticker .ring{position:absolute;inset:0;animation:spin 22s linear infinite}
-.sticker .face{width:118px;height:118px;border-radius:50%;background:var(--red);border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden}
+.sticker .face{position:relative;z-index:1;width:118px;height:118px;border-radius:50%;background:var(--red);border:2px solid var(--ink);display:grid;place-items:center;overflow:hidden}
 .sticker .face img{width:78%;margin-top:10px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .tag{position:absolute;right:-12px;top:28px;background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:8px 14px;font:800 1rem var(--disp);text-transform:uppercase;letter-spacing:.04em;transform:rotate(6deg);box-shadow:3px 3px 0 var(--ink)}
@@ -237,7 +237,7 @@ footer p{font-size:.9rem;opacity:.9}
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/girl-red.png" alt=""><span><b>ΑΘΗΝΕΖΑ</b><i>ΦΟΥΡΝΟΜΠΡΑΝΤΣΑΔΙΚΟ</i></span></a>
+    <a class="brand" href="#top"><img src="img/girl-red.png" alt=""><span><b data-t>ΑΘΗΝΕΖΑ</b><i data-t>ΦΟΥΡΝΟΜΠΡΑΝΤΣΑΔΙΚΟ</i></span></a>
     <div class="navl"><a href="#menu" data-t>Βιτρίνα</a><a href="#pinball" data-t>Φλιπεράκι</a><a href="#order" data-t>Παραγγελία</a><a href="#visit" data-t>Πού</a></div>
     <span class="lang" translate="no"><button type="button" data-l="el" aria-pressed="true">ΕΛ</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
     <a class="btn" href="https://www.e-food.gr/delivery/pagrati/athineza-8807743" target="_blank" rel="noopener" data-t>Παράγγειλε</a>
@@ -256,14 +256,14 @@ footer p{font-size:.9rem;opacity:.9}
       <div class="frame"><img src="img/hero.jpg" alt="Ο πάγκος της Αθηνέζας με τη βιτρίνα" fetchpriority="high"></div>
       <span class="tag" data-t>Από τις 7:00</span>
       <div class="sticker" aria-hidden="true">
-        <svg class="ring" viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><circle cx="100" cy="100" r="98" fill="#fbf6ec" stroke="#1c1b1a" stroke-width="3"/><text font-family="Sofia Sans Extra Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="21" letter-spacing="3.2" fill="#1c1b1a"><textPath href="#c">ΦΟΥΡΝΟΜΠΡΑΝΤΣΑΔΙΚΟ ✺ ΠΑΓΚΡΑΤΙ ✺ ΑΘΗΝΑ ✺</textPath></text></svg>
+        <svg class="ring" viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><circle cx="100" cy="100" r="98" fill="#fbf6ec" stroke="#1c1b1a" stroke-width="3"/><text font-family="Sofia Sans Extra Condensed,Arial Narrow,sans-serif" font-weight="900" font-size="21" letter-spacing="3.2" fill="#1c1b1a"><textPath href="#c" id="ringtx">ΦΟΥΡΝΟΜΠΡΑΝΤΣΑΔΙΚΟ ✺ ΠΑΓΚΡΑΤΙ ✺ ΑΘΗΝΑ ✺</textPath></text></svg>
         <div class="face"><img src="img/girl-cream.png" alt=""></div>
       </div>
     </div>
   </div>
 </header>
 
-<div class="marq" aria-hidden="true"><div><span>Focaccia</span><span>Cinnamon rolls</span><span>Freddo espresso</span><span>Brunch</span><span>Banana cake</span><span>Babka</span><span>Φλιπεράκι</span><span>Focaccia</span><span>Cinnamon rolls</span><span>Freddo espresso</span><span>Brunch</span><span>Banana cake</span><span>Babka</span><span>Φλιπεράκι</span></div></div>
+<div class="marq" aria-hidden="true"><div><span>Focaccia</span><span>Cinnamon rolls</span><span>Freddo espresso</span><span>Brunch</span><span>Banana cake</span><span>Babka</span><span data-t>Φλιπεράκι</span><span>Focaccia</span><span>Cinnamon rolls</span><span>Freddo espresso</span><span>Brunch</span><span>Banana cake</span><span>Babka</span><span data-t>Φλιπεράκι</span></div></div>
 
 <section id="menu" class="tiles">
   <div class="wrap">
@@ -343,8 +343,8 @@ footer p{font-size:.9rem;opacity:.9}
         <div class="score rv"><div><b class="tab">4,3★</b><span data-t>224 κριτικές στο Google</span></div><div><b class="tab">4,5★</b><span data-t>196 κριτικές στο efood</span></div></div>
       </div>
       <div>
-        <figure class="small rv"><span class="st">★★★★★</span><p>«THAT CINNAMON ROLL THO»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xGVFVsSm9URTFwWkd0R2VWQmlXRXcwUjI1R2QxRRAB!2m1!1s0x0:0x310676cd7cf43347">— Αλέξανδρος Κ., Google</a> ↗</cite></figure>
-        <figure class="small rv"><span class="st">★★★★★</span><p data-t>«Έλειπε πολύ κάτι τέτοιο από το Παγκράτι! Τρομερή χειροποίητη focaccia.»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChZDSUhNMG9nS0VJQ0FnTUNRbWJDY2JnEAE!2m1!1s0x0:0x310676cd7cf43347">— Αλέξανδρος Γ., Google</a> ↗</cite></figure>
+        <figure class="small rv"><span class="st">★★★★★</span><p>«THAT CINNAMON ROLL THO»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xGVFVsSm9URTFwWkd0R2VWQmlXRXcwUjI1R2QxRRAB!2m1!1s0x0:0x310676cd7cf43347" data-t>— Αλέξανδρος Κ., Google</a> ↗</cite></figure>
+        <figure class="small rv"><span class="st">★★★★★</span><p data-t>«Έλειπε πολύ κάτι τέτοιο από το Παγκράτι! Τρομερή χειροποίητη focaccia.»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChZDSUhNMG9nS0VJQ0FnTUNRbWJDY2JnEAE!2m1!1s0x0:0x310676cd7cf43347" data-t>— Αλέξανδρος Γ., Google</a> ↗</cite></figure>
         <figure class="small rv"><span class="st">★★★★★</span><p>«Brownie is to die for… Dogs are also welcome!»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2xSRVdFWjZVVFZ1Ym5KaVpFaGpURlZIYVZrMk5IYxAB!2m1!1s0x0:0x310676cd7cf43347">— Tonia F., Google</a> ↗</cite></figure>
         <figure class="small rv"><span class="st">★★★★★</span><p data-t>«Ποπ, μοντέρνα και νεανική.»</p><cite><a class="glink" target="_blank" rel="noopener" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sChdDSUhNMG9nS0VKRFR0b2F2NE91cGpnRRAB!2m1!1s0x0:0x310676cd7cf43347">— Antonis T., Google</a> ↗</cite></figure>
       </div>
@@ -388,7 +388,7 @@ footer p{font-size:.9rem;opacity:.9}
 
 <footer>
   <img src="img/logo-cream.png" alt="Αθηνέζα">
-  <p>Αθηνέζα · Πλ. Προφήτη Ηλία 5, 116 35 Αθήνα</p>
+  <p data-t>Αθηνέζα · Πλ. Προφήτη Ηλία 5, 116 35 Αθήνα</p>
   <p style="margin-top:8px;opacity:.75"><span data-t>Ιστοσελίδα από</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a></p>
 </footer>
 
@@ -451,7 +451,12 @@ const EN={
 "Πακέτο από τη βιτρίνα":"Takeaway from the counter","Πέρνα από την πλατεία ή πάρε τηλέφωνο να σου τα ετοιμάσουμε.":"Drop by the square, or call and we’ll have it ready.",
 "Το βράδυ, στην ίδια γωνία: Προφήτης":"In the evening, same corner: Profitis","Spritz, κρασιά, τυριά και αλλαντικά από τις 16:30, στην ίδια ακριβώς διεύθυνση.":"Spritz, wine, cheese and charcuterie from 4:30 pm, at the very same address.","Δες τον Προφήτη →":"See Profitis →",
 "Πού θα μας βρεις":"Find us","Πλατεία Προφήτη Ηλία 5":"5 Profitis Ilias Square","Παγκράτι, 116 35 Αθήνα":"Pangrati, 116 35 Athens","Οδηγίες με το Google Maps":"Directions on Google Maps","Η Αθηνέζα στο efood":"Athineza on efood",
-"Ιστοσελίδα από":"Website by","Κλήση":"Call","Οδηγίες":"Directions"
+"ΑΘΗΝΕΖΑ":"ATHINEZA","ΦΟΥΡΝΟΜΠΡΑΝΤΣΑΔΙΚΟ":"BAKERY · BRUNCH","Αθηνέζα · Πλ. Προφήτη Ηλία 5, 116 35 Αθήνα":"Athineza · 5 Profitis Ilias Square, 116 35 Athens",
+"Ο πάγκος της Αθηνέζας με τη βιτρίνα":"Athineza’s counter and display case","Αριστερό φλίπερ":"Left flipper","Δεξί φλίπερ":"Right flipper",
+"Cinnamon rolls στη βιτρίνα":"Cinnamon rolls in the display","Το φλιπεράκι του μαγαζιού":"The shop’s pinball machine","Καφές στο ποτήρι της Αθηνέζας":"Coffee in an Athineza cup",
+"Αυγά μάτια σε φοκάτσα":"Fried eggs on focaccia","Bowl με φρούτα και σοκολάτα":"Bowl with fruit and chocolate","Focaccia στη βιτρίνα":"Focaccia in the display",
+"Cinnamon rolls με φιστίκι":"Pistachio cinnamon rolls","Focaccia σάντουιτς με καφέ":"Focaccia sandwich with coffee","Προφήτης":"Profitis","Χάρτης":"Map","Αθηνέζα":"Athineza",
+"— Αλέξανδρος Κ., Google":"— Alexandros K., Google","— Αλέξανδρος Γ., Google":"— Alexandros G., Google","Ιστοσελίδα από":"Website by","Κλήση":"Call","Οδηγίες":"Directions"
 };
 const DAYS={el:['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
 const HRS=[[8,17],[7,16],[7,16],null,[7,16],[7,16],[8,17]];
@@ -557,8 +562,11 @@ const PB=(()=>{
  return{dmd,draw,relang}
 })();
 
+const AT=[...document.querySelectorAll('[alt],[aria-label],[title]')].flatMap(e=>['alt','aria-label','title'].filter(a=>e.hasAttribute(a)&&/[\u0370-\u03ff]/.test(e.getAttribute(a))).map(a=>[e,a,e.getAttribute(a)]));
 function apply(l){lang=l;document.documentElement.lang=l;
   tN.forEach(n=>{n.textContent=l==='en'&&EN[n._el]?EN[n._el]:n._el});
+  AT.forEach(([e,a,v])=>e.setAttribute(a,l==='en'&&EN[v]?EN[v]:v));
+  document.getElementById('ringtx').textContent=l==='en'?'BAKERY ✺ BRUNCH ✺ PANGRATI ✺ ATHENS ✺ ':'ΦΟΥΡΝΟΜΠΡΑΝΤΣΑΔΙΚΟ ✺ ΠΑΓΚΡΑΤΙ ✺ ΑΘΗΝΑ ✺';
   document.title=l==='en'?'Athineza · Bakery & brunch in Pangrati, Athens':'Αθηνέζα · Φουρνομπραντσάδικο στο Παγκράτι';
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   try{localStorage.setItem('atLang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
