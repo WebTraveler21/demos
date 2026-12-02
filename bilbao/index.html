@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bilbao · Πίτσα στον Νέο Κόσμο</title>
+<meta name="description" content="Bilbao Athens. Πίτσα, καλή παρέα και good vibes στη Σφιγγός 13Α, Νέος Κόσμος.">
+<meta name="theme-color" content="#f5c400">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f5c400'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-weight='900' font-size='44' text-anchor='middle' fill='%23d7262e'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@800;900&family=Roboto+Condensed:ital,wght@0,800;0,900;1,900&family=Commissioner:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--yel:#f5c400;--blue:#1d3f9a;--red:#d7262e;--green:#1f7a3a;--paper:#f3ead8;--ink:#141414;
+--slab:"Roboto Slab",Georgia,serif;--cond:"Roboto Condensed","Arial Narrow",sans-serif;--text:Commissioner,system-ui,sans-serif;--r1:10px;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:var(--text);background:var(--paper);color:var(--ink);line-height:1.6;padding-top:36px;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+p{text-wrap:pretty}
+.cond{font-family:var(--cond);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}
+/* wordmark like their mural: red slab, cream inline shadow, dark outline */
+.wm{font-family:var(--slab);font-weight:900;color:var(--red);letter-spacing:-.02em;line-height:.85;text-shadow:.04em .04em 0 var(--paper),.075em .075em 0 var(--ink);-webkit-text-stroke:.012em var(--ink)}
+.demobar{position:fixed;inset:0 0 auto 0;z-index:90;background:var(--ink);color:#fff;font:600 .8rem/1.4 var(--text);text-align:center;padding:8px 14px}
+.demobar a{font-weight:800;color:var(--yel)}
+nav{position:sticky;top:36px;z-index:60;background:var(--yel);border-bottom:3px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+nav .wm{font-size:2.1rem;text-decoration:none}
+.navl{display:flex;gap:24px;margin-left:auto;font:900 1.15rem var(--cond);text-transform:uppercase}
+.navl a{text-decoration:none}
+@media(hover:hover){.navl a:hover{color:var(--red)}}
+.lang{display:inline-flex;border:3px solid var(--ink);border-radius:999px;padding:2px;font:800 12px/1 var(--text);background:var(--paper)}
+.lang button{all:unset;cursor:pointer;padding:5px 10px;border-radius:999px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;font:900 1.2rem var(--cond);text-transform:uppercase;text-decoration:none;border:3px solid var(--ink);background:var(--red);color:#fff;box-shadow:5px 5px 0 var(--ink);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.y{background:var(--yel);color:var(--ink)}.btn.b{background:var(--blue)}
+@media(hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}}
+nav .btn{min-height:42px;padding:0 16px;font-size:1rem;box-shadow:3px 3px 0 var(--ink)}
+
+/* hero */
+.hero{position:relative;background:var(--blue);color:var(--paper);border-bottom:3px solid var(--ink);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:80px}
+.hero .wm{font-size:clamp(5rem,13vw,11rem);display:block}
+.stamp{display:inline-block;background:var(--yel);color:var(--ink);font:900 1rem var(--cond);text-transform:uppercase;letter-spacing:.04em;padding:6px 12px;border:3px solid var(--ink);transform:rotate(-3deg);margin-bottom:24px}
+.hero h1{font:900 clamp(2rem,3.6vw,3rem)/1 var(--cond);text-transform:uppercase;margin:28px 0 16px}
+.hero h1 b{color:var(--yel)}
+.hero p{font-size:1.12rem;max-width:42ch;color:#e3e6f3}
+.ctas{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.hpic{position:relative}
+.hpic .ph{border:3px solid var(--ink);box-shadow:12px 12px 0 var(--yel);transform:rotate(2deg);overflow:hidden;aspect-ratio:4/5}
+.hpic .ph img{width:100%;height:100%;object-fit:cover}
+.hpic .flyer{position:absolute;left:-56px;bottom:-40px;width:42%;border:3px solid var(--ink);transform:rotate(-8deg);box-shadow:6px 6px 0 var(--ink)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* marquee */
+.marq{background:var(--red);color:var(--paper);border-bottom:3px solid var(--ink);overflow:hidden;white-space:nowrap}
+.marq div{display:inline-flex;gap:28px;padding:14px 0;animation:marq 30s linear infinite;font:900 1.7rem var(--cond);text-transform:uppercase}
+.marq span::after{content:"●";margin-left:28px;color:var(--yel);font-size:.8em}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+section{padding:96px 0}
+.kick{font:900 .95rem var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.h2{font:900 clamp(2.8rem,6vw,5rem)/.9 var(--cond);text-transform:uppercase;margin:12px 0 16px;text-wrap:balance}
+.sub{max-width:56ch;font-size:1.08rem}
+
+/* poster wall — the wow */
+#wall{background:#2b2b2b url("img/posters.jpg") center/cover;position:relative;border-bottom:3px solid var(--ink)}
+#wall::before{content:"";position:absolute;inset:0;background:rgba(20,20,20,.82)}
+#wall .wrap{position:relative}
+#wall .h2{color:var(--yel)}#wall .sub{color:#ddd}#wall .kick{color:#ff8f95}
+.posters{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.slot{position:relative;aspect-ratio:4/5;border:3px solid var(--ink);overflow:hidden;background:#000}
+.slot>img{width:100%;height:100%;object-fit:cover}
+.slot .cap{position:absolute;left:12px;bottom:12px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:4px 10px;font:900 .95rem var(--cond);text-transform:uppercase;opacity:0;transition:opacity .4s .25s}
+.slot.torn .cap{opacity:1}
+.poster{all:unset;position:absolute;inset:0;cursor:grab;display:flex;flex-direction:column;justify-content:space-between;padding:24px;transform-origin:12% 0;transition:transform .7s var(--ease),opacity .5s .25s;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.poster:focus-visible{outline:4px solid var(--yel);outline-offset:-8px}
+.poster .t{font:900 clamp(2.2rem,3.6vw,3.2rem)/.88 var(--cond);text-transform:uppercase}
+.poster .d{font:800 .85rem var(--text);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.poster::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 8%,rgba(255,255,255,.25),transparent 40%),repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 2px,transparent 2px 4px);pointer-events:none}
+.p1{background:var(--yel);color:var(--red)}.p2{background:var(--red);color:var(--paper)}.p3{background:var(--blue);color:var(--yel)}
+.p4{background:var(--green);color:var(--paper)}.p5{background:var(--paper);color:var(--blue)}.p6{background:var(--ink);color:var(--yel)}
+.poster .peel{position:absolute;right:0;bottom:0;width:44px;height:44px;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.25) 50%,#e9e0cc 55%);transition:width .2s,height .2s}
+@media(hover:hover){.poster:hover .peel{width:64px;height:64px}}
+.slot.torn .poster{transform:rotate(-24deg) translate(-12%,120%);opacity:0;pointer-events:none}
+.walltools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:32px;color:#ddd;flex-wrap:wrap}
+.walltools button{all:unset;cursor:pointer;font:900 1rem var(--cond);text-transform:uppercase;color:var(--yel);border-bottom:2px solid var(--yel);min-height:44px;display:inline-flex;align-items:center}
+
+/* food */
+.food{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:48px}
+.food figure{position:relative;border:3px solid var(--ink);overflow:hidden;background:#ccc}
+.food img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+@media(hover:hover){.food figure:hover img{transform:scale(1.04)}}
+.food figcaption{position:absolute;left:12px;bottom:12px;right:12px;background:var(--yel);border:2px solid var(--ink);padding:6px 12px;font:900 1.05rem/1.1 var(--cond);text-transform:uppercase;width:fit-content}
+.f1{grid-column:span 7;aspect-ratio:7/5}.f2{grid-column:span 5;aspect-ratio:5/5}.f3{grid-column:span 4;aspect-ratio:4/5}.f4{grid-column:span 4;aspect-ratio:4/5}.f5{grid-column:span 4;aspect-ratio:4/5}
+.soon{margin-top:32px;display:flex;gap:16px;align-items:center;background:var(--paper);border:3px dashed var(--ink);padding:20px 24px;font-weight:600}
+.soon b{font:900 1.3rem var(--cond);text-transform:uppercase;color:var(--red);white-space:nowrap}
+
+/* people */
+#people{background:var(--yel);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.pp .ph{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--blue);overflow:hidden;aspect-ratio:1}
+.pp .ph img{width:100%;height:100%;object-fit:cover}
+.pp .h2{font-size:clamp(3.4rem,7vw,6rem)}
+.ig{display:flex;align-items:center;gap:16px;margin-top:24px;flex-wrap:wrap}
+.score{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);background:var(--paper);padding:8px 14px;font-weight:800}
+.score b{font:900 1.6rem var(--cond)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.map{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--red);overflow:hidden;min-height:420px}
+.map iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+.addr{font:900 clamp(2rem,3.4vw,2.8rem)/.95 var(--cond);text-transform:uppercase;margin:12px 0}
+.info{display:grid;gap:12px;margin-top:24px}
+.info div{border-bottom:3px solid var(--ink);padding-bottom:12px;display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.info div span:first-child{font:900 1.05rem var(--cond);text-transform:uppercase}
+.info a{font-weight:800}
+footer{background:var(--ink);color:var(--paper);text-align:center;padding:64px 0 120px}
+footer .wm{font-size:4.5rem;display:inline-block;text-shadow:.04em .04em 0 var(--paper),.075em .075em 0 var(--yel);-webkit-text-stroke:0}
+footer p{margin-top:16px;font-size:.9rem;opacity:.85}
+
+.mbar{display:none}
+@media(max-width:960px){
+  .navl{display:none}
+  .hero .wrap,.pp,.visit{grid-template-columns:1fr;gap:56px}
+  .hpic{max-width:420px;margin:0 auto;width:100%}
+  .hpic .flyer{left:-12px}
+  .posters{grid-template-columns:1fr 1fr;gap:16px}
+  .food{grid-template-columns:1fr 1fr}.food figure{grid-column:auto!important;aspect-ratio:1!important}.food .f1{grid-column:span 2!important;aspect-ratio:4/3!important}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:75;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--yel);border-top:3px solid var(--ink)}
+  .mbar a{min-height:48px;display:flex;align-items:center;justify-content:center;font:900 1.1rem var(--cond);text-transform:uppercase;text-decoration:none;border:3px solid var(--ink);background:var(--paper)}
+  .mbar a.p{background:var(--red);color:#fff}
+}
+@media(max-width:600px){
+  html{font-size:14.5px}
+  body{padding-top:42px}nav{top:42px}
+  .demobar{font-size:11px;padding:6px 10px;line-height:1.35}
+  .wrap{padding:0 16px}
+  section{padding:64px 0}
+  nav .wrap{height:58px;gap:12px}
+  nav .btn{display:none}
+  .lang{margin-left:auto}
+  nav .wm{font-size:1.8rem}
+  .hero .wrap{padding-top:40px;padding-bottom:72px}
+  .hero .wm{font-size:5.2rem}
+  .h2{font-size:2.9rem}
+  .posters{gap:12px}
+  .poster{padding:14px}.poster .t{font-size:1.65rem}.poster .d{font-size:.7rem}.poster .d:last-of-type>span:first-child{display:none}
+  .soon{flex-direction:column;align-items:flex-start}
+  .map,.map iframe{min-height:340px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demobar">✨ <span data-t>Πρόταση νέας ιστοσελίδας για το Bilbao από τη</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a>. <span data-t>Σας αρέσει;</span> <a href="https://wa.me/306988214186?text=%CE%93%CE%B5%CE%B9%CE%B1!%20%CE%95%CE%AF%CE%B4%CE%B1%20%CF%84%CE%BF%20site%20%CF%84%CE%BF%CF%85%20Bilbao" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<nav>
+  <div class="wrap">
+    <a class="wm" href="#top" aria-label="Bilbao">BILBAO</a>
+    <div class="navl"><a href="#wall" data-t>Ο τοίχος</a><a href="#food" data-t>Τι ψήνεται</a><a href="#visit" data-t>Πού</a></div>
+    <span class="lang" translate="no"><button type="button" data-l="el" aria-pressed="true">ΕΛ</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
+    <a class="btn" href="https://www.instagram.com/bilbao_athens/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="stamp rv" data-t>Νέος Κόσμος · 2026</span>
+      <span class="wm rv" aria-hidden="true">BILBAO</span>
+      <h1 class="rv"><span data-t>Πίτσα, παρέα</span> <b data-t>και good vibes.</b></h1>
+      <p class="rv" data-t>Καινούριο στέκι στη Σφιγγός 13Α. Ζύμη που φουσκώνει από νωρίς, πίτσα για μοίρασμα και ένας τοίχος γεμάτος αφίσες.</p>
+      <div class="ctas rv"><a class="btn y" href="#wall" data-t>Σκίσε μια αφίσα</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=37.9583658,23.7227405" target="_blank" rel="noopener" data-t>Οδηγίες</a></div>
+    </div>
+    <div class="hpic rv">
+      <div class="ph"><img src="img/pizza.jpg" alt="Πίτσα που μοιράζεται η παρέα" fetchpriority="high"></div>
+      <img class="flyer" src="img/flyer.jpg" alt="Το φυλλάδιο Bilbao coming soon">
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div><span>No such thing as enough</span><span>Gimme some more</span><span>Bring your people</span><span>Good things are better shared</span><span>Urban · Local · Love</span><span>No such thing as enough</span><span>Gimme some more</span><span>Bring your people</span><span>Good things are better shared</span><span>Urban · Local · Love</span></div></div>
+
+<section id="wall">
+  <div class="wrap">
+    <div class="kick rv" data-t>Ο τοίχος του Bilbao</div>
+    <h2 class="h2 rv" data-t>Σκίσε μια αφίσα</h2>
+    <p class="sub rv" data-t>Πριν ανοίξει, το Bilbao μιλούσε μόνο με αφίσες. Πάτα ή τράβα μια αφίσα για να δεις τι κρύβεται από πίσω.</p>
+    <div class="posters" id="posters"></div>
+    <div class="walltools rv"><span id="wallcount"></span><button type="button" id="wallreset" data-t>Κόλλα τις ξανά</button></div>
+  </div>
+</section>
+
+<section id="food">
+  <div class="wrap">
+    <div class="kick rv" data-t>Τι ψήνεται</div>
+    <h2 class="h2 rv">A few things are cooking.</h2>
+    <p class="sub rv" data-t>Ζύμη που ξεκουράζεται, πίτσα που μοιράζεται και dips για βούτηγμα.</p>
+    <div class="food">
+      <figure class="f1 rv"><img src="img/drip.jpg" alt="Κομμάτια πίτσας με dip" loading="lazy"><figcaption>You’ll want to save room for this.</figcaption></figure>
+      <figure class="f2 rv"><img src="img/dough.jpg" alt="Μπαλίτσες ζύμης που φουσκώνουν" loading="lazy"><figcaption>Things are heating up.</figcaption></figure>
+      <figure class="f3 rv"><img src="img/dip.jpg" alt="Πίτσα που βουτάει σε σάλτσα" loading="lazy"></figure>
+      <figure class="f4 rv"><img src="img/gimme.jpg" alt="Πιάτο με πίτσα" loading="lazy"></figure>
+      <figure class="f5 rv"><img src="img/mirrors.jpg" alt="Οι στρογγυλοί καθρέφτες στον μπλε τοίχο" loading="lazy"></figure>
+    </div>
+    <div class="soon rv"><b data-t>Ο κατάλογος</b><span data-t>έρχεται σύντομα στο site. Μέχρι τότε, τα νέα ανεβαίνουν πρώτα στο Instagram.</span></div>
+  </div>
+</section>
+
+<section id="people">
+  <div class="wrap pp">
+    <div class="ph rv"><img src="img/mural.jpg" alt="Η τοιχογραφία Bilbao: Urban, Local, Good vibes, Love" loading="lazy"></div>
+    <div>
+      <div class="kick rv" style="color:var(--blue)" data-t>Έλα με την παρέα</div>
+      <h2 class="h2 rv">Bring your people.</h2>
+      <p class="sub rv" data-t>Το Bilbao είναι φτιαγμένο για μοίρασμα: μια πίτσα στη μέση, όλοι γύρω της. Ακολούθησε στο Instagram για να μάθεις πρώτος τι ψήνεται.</p>
+      <div class="ig rv"><a class="btn b" href="https://www.instagram.com/bilbao_athens/" target="_blank" rel="noopener">@bilbao_athens</a><a class="score" href="https://www.google.com/maps/place/Bilbao+Athens/@37.9583658,23.7227405,17z/data=!4m6!3m5!1s0x14a1bd909c222175:0xe4411cc3809e7260!8m2!3d37.9583658!4d23.7227405!16s%2Fg%2F11zy3bf75q" target="_blank" rel="noopener" style="text-decoration:none"><b>5,0★</b><span data-t>στο Google</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap visit">
+    <div>
+      <div class="kick rv" data-t>Πού θα μας βρεις</div>
+      <p class="addr rv" data-t>Σφιγγός 13Α, Νέος Κόσμος</p>
+      <div class="info rv">
+        <div><span data-t>Διεύθυνση</span><span data-t>Σφιγγός 13Α, 117 45 Αθήνα</span></div>
+        <div><span data-t>Ωράριο</span><a href="https://www.instagram.com/bilbao_athens/" target="_blank" rel="noopener" data-t>Δες το Instagram</a></div>
+        <div><span data-t>Οδηγίες</span><a href="https://www.google.com/maps/dir/?api=1&destination=37.9583658,23.7227405" target="_blank" rel="noopener">Google Maps ↗</a></div>
+      </div>
+    </div>
+    <div class="map rv"><iframe title="Χάρτης" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Bilbao+Athens,+%CE%A3%CF%86%CE%B9%CE%B3%CE%B3%CF%8C%CF%82+13A,+%CE%91%CE%B8%CE%AE%CE%BD%CE%B1&z=17&output=embed"></iframe></div>
+  </div>
+</section>
+
+<footer>
+  <span class="wm">BILBAO</span>
+  <p data-t>Bilbao Athens · Σφιγγός 13Α, Νέος Κόσμος</p>
+  <p style="opacity:.6"><span data-t>Ιστοσελίδα από</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a></p>
+</footer>
+
+<div class="mbar">
+  <a href="https://www.instagram.com/bilbao_athens/" target="_blank" rel="noopener">Instagram</a>
+  <a class="p" href="https://www.google.com/maps/dir/?api=1&destination=37.9583658,23.7227405" target="_blank" rel="noopener" data-t>Οδηγίες</a>
+</div>
+
+<script>
+/* posters = their own real captions + the photo they were posted with */
+const POSTERS=[
+ {c:'p1',t:'No such thing as enough.',d:'17.10',img:'enough.jpg',alt:['Μπολ με σάλτσα σε κίτρινο τελάρο','A bowl of sauce on a yellow crate']},
+ {c:'p2',t:'Gimme some more.',d:'05.10',img:'gimme.jpg',alt:['Πιάτο με πίτσα','A plate of pizza']},
+ {c:'p3',t:'Good things are better shared.',d:'13.10',img:'pizza.jpg',alt:['Πίτσα που μοιράζεται η παρέα','Pizza being shared']},
+ {c:'p4',t:'You’re gonna like it here.',d:'25.09',img:'posters.jpg',alt:['Ο τοίχος με τις αφίσες','The poster wall']},
+ {c:'p5',t:'Looks good from here.',d:'25.10',img:'drip.jpg',alt:['Κομμάτια πίτσας με dip','Pizza slices with a dip']},
+ {c:'p6',t:'You’ll want to remember this name.',d:'22.09',img:'goodvibes.jpg',alt:['Η τοιχογραφία Good vibes','The Good vibes mural']}];
+const EN={
+"Πρόταση νέας ιστοσελίδας για το Bilbao από τη":"Website proposal for Bilbao by","Σας αρέσει;":"Like it?",
+"Ο τοίχος":"The wall","Τι ψήνεται":"What’s cooking","Πού":"Where","Νέος Κόσμος · 2026":"Neos Kosmos · 2026",
+"Πίτσα, παρέα":"Pizza, friends","και good vibes.":"and good vibes.",
+"Καινούριο στέκι στη Σφιγγός 13Α. Ζύμη που φουσκώνει από νωρίς, πίτσα για μοίρασμα και ένας τοίχος γεμάτος αφίσες.":"A new spot at 13A Sfiggos St. Dough that rises early, pizza made for sharing, and a wall full of posters.",
+"Σκίσε μια αφίσα":"Tear a poster","Οδηγίες":"Directions","Ο τοίχος του Bilbao":"The Bilbao wall",
+"Πριν ανοίξει, το Bilbao μιλούσε μόνο με αφίσες. Πάτα ή τράβα μια αφίσα για να δεις τι κρύβεται από πίσω.":"Before opening, Bilbao only spoke in posters. Tap or drag a poster to see what’s behind it.",
+"Κόλλα τις ξανά":"Stick them back",
+"Ζύμη που ξεκουράζεται, πίτσα που μοιράζεται και dips για βούτηγμα.":"Resting dough, pizza for sharing, and dips for dunking.",
+"Ο κατάλογος":"The menu","έρχεται σύντομα στο site. Μέχρι τότε, τα νέα ανεβαίνουν πρώτα στο Instagram.":"is coming to the site soon. Until then, news drops first on Instagram.",
+"Έλα με την παρέα":"Come with your crew",
+"Το Bilbao είναι φτιαγμένο για μοίρασμα: μια πίτσα στη μέση, όλοι γύρω της. Ακολούθησε στο Instagram για να μάθεις πρώτος τι ψήνεται.":"Bilbao is made for sharing: one pizza in the middle, everyone around it. Follow on Instagram to be the first to know what’s cooking.",
+"στο Google":"on Google","Πού θα μας βρεις":"Find us","Σφιγγός 13Α, Νέος Κόσμος":"13A Sfiggos St, Neos Kosmos",
+"Διεύθυνση":"Address","Σφιγγός 13Α, 117 45 Αθήνα":"13A Sfiggos St, 117 45 Athens","Ωράριο":"Hours","Δες το Instagram":"See Instagram",
+"Bilbao Athens · Σφιγγός 13Α, Νέος Κόσμος":"Bilbao Athens · 13A Sfiggos St, Neos Kosmos","Ιστοσελίδα από":"Website by",
+"Πίτσα που μοιράζεται η παρέα":"Pizza being shared","Το φυλλάδιο Bilbao coming soon":"The Bilbao coming soon flyer","Κομμάτια πίτσας με dip":"Pizza slices with a dip",
+"Μπαλίτσες ζύμης που φουσκώνουν":"Dough balls rising","Πίτσα που βουτάει σε σάλτσα":"Pizza dipped in sauce","Πιάτο με πίτσα":"A plate of pizza",
+"Οι στρογγυλοί καθρέφτες στον μπλε τοίχο":"Round mirrors on the blue wall","Η τοιχογραφία Bilbao: Urban, Local, Good vibes, Love":"The Bilbao mural: Urban, Local, Good vibes, Love","Χάρτης":"Map"
+};
+let lang='el';
+try{const q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('biLang');lang=(q==='el'||q==='en')?q:(s==='el'||s==='en')?s:(/^el/i.test(navigator.language||'')?'el':'en')}catch(e){}
+const tN=[...document.querySelectorAll('[data-t]')];tN.forEach(n=>n._el=n.textContent.trim());
+const AT=[...document.querySelectorAll('[alt],[title]')].flatMap(e=>['alt','title'].filter(a=>e.hasAttribute(a)&&/[Ͱ-Ͽ]/.test(e.getAttribute(a))).map(a=>[e,a,e.getAttribute(a)]));
+
+/* poster wall */
+const wall=document.getElementById('posters');
+let torn=new Set();
+function buildWall(){wall.innerHTML=POSTERS.map((p,i)=>`<div class="slot${torn.has(i)?' torn':''}" data-i="${i}"><img src="img/${p.img}" alt="${p.alt[lang==='en'?1:0]}" loading="lazy"><span class="cap">${p.t}</span>
+  <button class="poster ${p.c}" type="button" aria-label="${lang==='en'?'Tear poster':'Σκίσε την αφίσα'}"><span class="d"><span>Bilbao</span><span>${p.d}.2026</span></span><span class="t">${p.t}</span><span class="d"><span>#NeosKosmos</span><span>${lang==='en'?'tear here ↘':'σκίσε εδώ ↘'}</span></span><span class="peel"></span></button></div>`).join('');count()}
+function count(){document.getElementById('wallcount').textContent=lang==='en'?`${torn.size} / ${POSTERS.length} posters torn`:`${torn.size} / ${POSTERS.length} αφίσες σκισμένες`;
+  document.getElementById('wallreset').hidden=!torn.size}
+function tear(slot){const i=+slot.dataset.i;if(torn.has(i))return;torn.add(i);slot.classList.add('torn');count()}
+wall.addEventListener('click',e=>{const p=e.target.closest('.poster');if(p&&!p._dragged)tear(p.parentElement)});
+/* drag to peel */
+wall.addEventListener('pointerdown',e=>{const p=e.target.closest('.poster');if(!p)return;const x0=e.clientX,y0=e.clientY;p._dragged=false;
+  const mv=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;if(Math.hypot(dx,dy)>8){p._dragged=true;p.style.transition='none';p.style.transform=`rotate(${Math.max(-30,Math.min(30,dx/6))}deg) translate(${dx*.4}px,${Math.max(0,dy)*.6}px)`}};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);p.style.transition='';p.style.transform='';
+    if(p._dragged&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>70)tear(p.parentElement);setTimeout(()=>{p._dragged=false},0)};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+document.getElementById('wallreset').onclick=()=>{torn.clear();buildWall()};
+
+function apply(l){lang=l;document.documentElement.lang=l;
+  tN.forEach(n=>{n.textContent=l==='en'&&EN[n._el]?EN[n._el]:n._el});
+  AT.forEach(([e,a,v])=>e.setAttribute(a,l==='en'&&EN[v]?EN[v]:v));
+  document.title=l==='en'?'Bilbao · Pizza in Neos Kosmos, Athens':'Bilbao · Πίτσα στον Νέο Κόσμο';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  try{localStorage.setItem('biLang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+  buildWall()}
+document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(b)apply(b.dataset.l)};
+apply(lang);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%6)*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
