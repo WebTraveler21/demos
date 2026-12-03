@@ -326,7 +326,7 @@ const DISH=[
 const EXTRA=[
  {sv:'Tillägg',en:'Add-ons',rows:[['Fetaost & olivröra','Feta & olive spread',15],['Halloumi','Halloumi',20],['Grillad aubergine','Grilled aubergine',12],['Lök','Onion',5],['Toum (vitlökssås)','Toum (garlic sauce)',10],['Falafel 3 st','Falafel 3 pcs',20]]},
  {sv:'Sides',en:'Sides',rows:[["Ta'ameya 6 st","Ta'ameya 6 pcs",40],['Pommes frites','French fries',39],['Pitabröd','Pita bread',35],['Liten hummus med pita','Small hummus with pita',75],['Dippsås','Dip',18],['Mazarin med pistage','Pistachio mazarin',45]]},
- {sv:'Dryck',en:'Drinks',rows:[['Läsk','Soft drink',29],['Lemonad','Lemonade',39],['Öl','Beer',null,'beer']]}];
+ {sv:'Dryck',en:'Drinks',rows:[['Läsk','Soft drink',29],['Lemonad','Lemonade',39]]}];
 const EN={
 "Förslag på ny hemsida för Ta'ameya – version 2, gjord av":"Proposal for a new Ta'ameya website – version 2, made by","Se version 1":"See version 1",
 "Falafel & grill · Stockholm":"Falafel & grill · Stockholm","Egyptisk falafel":"Egyptian falafel","på favabönor.":"made from fava beans.",
@@ -374,7 +374,7 @@ function render(){const S=SHOPS.find(s=>s.k===shop),[o,t]=stat(S),L=en()?ING.en:
   <div class="prices"><div><small>Falafel</small>${d.f}</div><div class="k"><small>${en()?'Chicken':'Kyckling'}</small>${d.k}</div></div>
   <p class="ing">${d.ing.map(i=>L[i]).join(', ')}${d.pita?(en()?' · served with fresh pita':' · serveras med nybakad pita'):''}</p></div>`).join('');
  document.getElementById('lunch').innerHTML=`<b>${en()?'Lunch deal':'Lunchdeal'}</b><span>${en()?'Bowl with falafel 145 kr · with chicken 155 kr':'Bowl med falafel 145 kr · med kyckling 155 kr'}</span>`;
- document.getElementById('more').innerHTML=EXTRA.map(g=>`<div class="col"><h4>${en()?g.en:g.sv}</h4>${g.rows.filter(r=>!(r[3]==='beer'&&!S.beer)).map(r=>`<div class="row"><span>${en()?r[1]:r[0]}</span><b>${r[2]==null?(en()?'ask at the till':'fråga i kassan'):r[2]+' kr'}</b></div>`).join('')}${g.rows.some(r=>r[3]==='beer')&&!S.beer?`<div class="row" style="color:var(--mut)"><span>${en()?'No beer at Gallerian':'Ingen öl i Gallerian'}</span><b></b></div>`:''}</div>`).join('');
+ document.getElementById('more').innerHTML=EXTRA.map(g=>`<div class="col"><h4>${en()?g.en:g.sv}</h4>${g.rows.filter(r=>!(r[3]==='beer'&&!S.beer)).map(r=>`<div class="row"><span>${en()?r[1]:r[0]}</span><b>${r[2]==null?(en()?'ask at the till':'fråga i kassan'):r[2]+' kr'}</b></div>`).join('')}</div>`).join('');
  document.getElementById('shopgrid').innerHTML=SHOPS.map(s=>{const[so,st]=stat(s);return`<div class="shop${s.k===shop?' sel':''}"><h3>${s.name}</h3><div class="ad">${s.addr}</div><div class="st"><span class="dot${so?'':' off'}"></span>${st}</div><table>${rows(s.H)}</table>${s.x?`<div class="x">${s.x[en()?1:0]}</div>`:''}
   <div class="acts"><a class="btn o" href="${s.map}" target="_blank" rel="noopener">${en()?'Directions':'Vägbeskrivning'}</a>${s.tel?`<a class="btn o" href="tel:${s.tel[0]}">${en()?'Call':'Ring'}</a>`:''}</div></div>`}).join('')}
 document.getElementById('shops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shop=b.dataset.k;try{localStorage.setItem('taShop',shop)}catch(_){}render()});
