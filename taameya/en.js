@@ -1,4 +1,5 @@
 window.EN={
+"Priserna på menyn gäller när du beställer direkt i restaurangen.":"Menu prices apply when you order directly in the restaurant.","I Wolt, Foodora och Uber Eats sätter apparna egna priser, som kan vara högre.":"Wolt, Foodora and Uber Eats set their own prices, which may be higher.","Restaurangens priser – appar kan vara dyrare.":"Restaurant prices – apps may cost more.",
 "__title":"Ta'ameya – Egyptian falafel in Stockholm | Vasastan · City · Södermalm",
 "✨ Förslag på ny hemsida för Ta'ameya – gjord av":"✨ A proposal for a new Ta'ameya website – made by",
 ". Gillar ni den?":". Like it?",

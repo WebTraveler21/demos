@@ -286,6 +286,8 @@ footer .sis{grid-column:1/-1;border-top:1px solid #222;padding-top:20px;margin-t
 .glink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.glink:hover{opacity:.75}.ar{font-size:.85em;margin-left:4px;opacity:.7}
 .lc .dl{color:var(--ink);margin-top:14px}.lc .dl a:first-of-type{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.dl span{width:100%;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.dl a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:.85rem;font-weight:700;text-decoration:none}
+.pnote{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin:0 0 20px;padding:14px 18px;border-radius:12px;border:1px solid rgba(237,225,211,.35);background:rgba(237,225,211,.08);font-size:.95rem;line-height:1.45}.pnote b{color:var(--cream)}.pnote span{color:var(--mute2)}
+.dl small{width:100%;font-size:.78rem;opacity:.7;margin-top:2px}
 </style>
 </head>
 <body>
@@ -343,6 +345,7 @@ footer .sis{grid-column:1/-1;border-top:1px solid #222;padding-top:20px;margin-t
       <div class="seg" id="seg" role="group" aria-label="Välj protein"><span class="knob"></span><button type="button" data-p="f" aria-pressed="true">Falafel</button><button type="button" data-p="k" aria-pressed="false">Kyckling</button></div>
       <div class="where" id="where" data-notl><span>Restaurang:</span><button type="button" data-w="all" aria-pressed="true">Alla</button><button type="button" data-w="vs" aria-pressed="false">Vasastan</button><button type="button" data-w="ga" aria-pressed="false">Gallerian</button><button type="button" data-w="so" aria-pressed="false">Södermalm</button></div>
     </div>
+    <div class="pnote reveal"><b>Priserna på menyn gäller när du beställer direkt i restaurangen.</b> <span>I Wolt, Foodora och Uber Eats sätter apparna egna priser, som kan vara högre.</span></div>
     <div class="cards reveal" id="cards" data-notl></div>
     <div class="extras reveal" id="extras" data-notl></div>
     <div class="mfoot reveal"><div><b>Digitalt presentkort</b><br><span>Ge bort en riktigt god lunch – från 250 kr.</span></div><a href="https://taameya.qopla.com/" class="btn btn-cream" target="_blank" rel="noopener" style="min-height:44px;padding:10px 20px">Köp presentkort</a></div>
@@ -514,7 +517,7 @@ function stat(H){const[o,c]=H[wd],en=EN_();if(hr>=o&&hr<c)return[1,en?'Open now 
 function rows(H){const en=EN_(),D=en?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']:['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
  const g=[];[1,2,3,4,5,6,0].forEach((d,i)=>{const t=fmt(H[d][0])+'–'+fmt(H[d][1]);const L=g[g.length-1];if(L&&L.t===t){L.to=i;L.ds.push(d)}else g.push({from:i,to:i,t,ds:[d]})});
  return g.map(x=>`<tr${x.ds.includes(wd)?' class="today"':''}><td>${x.from===x.to?D[x.from]:D[x.from].slice(0,3)+'–'+D[x.to].slice(0,3)}</td><td>${x.t}</td></tr>`).join('')}
-const DLR=(d,en)=>d?`<div class="dl"><span>${en?'Pick up or delivery':'Hämta eller hemleverans'}</span><a href="https://taameya.qopla.com/" target="_blank" rel="noopener">${en?'Pre-order & pick up':'Förbeställ & hämta'}</a>${d.wolt?`<a href="${d.wolt}" target="_blank" rel="noopener">Wolt</a>`:''}${d.foodora?`<a href="${d.foodora}" target="_blank" rel="noopener">Foodora</a>`:''}${d.uber?`<a href="${d.uber}" target="_blank" rel="noopener">Uber Eats</a>`:''}</div>`:'';
+const DLR=(d,en)=>d?`<div class="dl"><span>${en?'Pick up or delivery':'Hämta eller hemleverans'}</span><a href="https://taameya.qopla.com/" target="_blank" rel="noopener">${en?'Pre-order & pick up':'Förbeställ & hämta'}</a>${d.wolt?`<a href="${d.wolt}" target="_blank" rel="noopener">Wolt</a>`:''}${d.foodora?`<a href="${d.foodora}" target="_blank" rel="noopener">Foodora</a>`:''}${d.uber?`<a href="${d.uber}" target="_blank" rel="noopener">Uber Eats</a>`:''}${d.wolt||d.foodora||d.uber?`<small>${en?'Restaurant prices – apps may cost more.':'Restaurangens priser – appar kan vara dyrare.'}</small>`:''}</div>`:'';
 function renderLoc(){const en=EN_();
  document.getElementById('chips').innerHTML=LOC.map(l=>{const[s,t]=stat(l.H);return`<a class="loc-chip" href="#hitta"><span class="dot${s?'':' closed'}"></span><b>${l.area}</b> ${t}</a>`}).join('');
  document.getElementById('lgrid').innerHTML=LOC.map(l=>{const[s,t]=stat(l.H);return`<div class="lc"><div class="area">${l.area}</div><div class="addr">${en?l.addr.replace('(Gallerian)','(Gallerian mall)'):l.addr}</div><div class="st"><span class="dot${s?'':' closed'}"></span>${t}</div>${l.room?`<div class="extra">${en?'+ Chambre Séparée for up to 20 guests':'+ Chambre Séparée för upp till 20 pers'}</div>`:''}<table>${rows(l.H)}</table><div class="acts"><a class="btn btn-ink" href="${l.map}" target="_blank" rel="noopener">${en?'Directions':'Vägbeskrivning'}</a>${l.tel?`<a class="btn btn-line" href="tel:${l.tel}">${en?'Call':'Ring'}</a>`:''}</div>${DLR(l.dl,en)}</div>`}).join('')}
