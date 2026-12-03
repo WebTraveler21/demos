@@ -25,6 +25,11 @@ p{text-wrap:pretty}
 .demobar{background:var(--ink);color:#f4efe6;font:500 .8rem/1.4 var(--text);text-align:center;padding:8px 14px}
 .demobar a{color:#cfe3a8;font-weight:700}
 
+.fam-strip{background:var(--card);border-bottom:1px solid var(--line);font-size:.82rem}
+.fam-strip .wrap{display:flex;gap:18px;align-items:center;min-height:38px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.fam-strip span{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:var(--mut)}
+.fam-strip a{text-decoration:none;color:var(--mut);font-weight:500}
+.fam-strip a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--herb)}
 /* sticky shop bar */
 .bar{position:sticky;top:0;z-index:60;background:rgba(244,239,230,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
@@ -190,11 +195,14 @@ footer img{height:28px;width:auto;margin-bottom:12px}
  .band{padding:0 16px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.dl span{width:100%;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.dl a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:.85rem;font-weight:700;text-decoration:none}.dl a:first-of-type{background:var(--ink);color:#f4efe6;border-color:var(--ink)}
+.today .dl span{display:none}
 </style>
 </head>
 <body>
 <div class="demobar">✨ <span data-t>Förslag på ny hemsida för Ta'ameya – version 2, gjord av</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a> · <a href="../taameya/" data-t>Se version 1</a></div>
 
+<nav class="fam-strip" aria-label="Familjen"><div class="wrap"><span data-t>Familjen</span><a href="../taameya-v2/" aria-current="page">Ta'ameya</a><a href="../cucina-povera-v2/">Cucina Povera</a><a href="../rolling-bagels-v2/">The Rolling Bagels</a><a href="../danderyds-saluhall-v2/">Danderyds Saluhall</a></div></nav>
 <div class="bar">
   <div class="wrap">
     <a href="#top" aria-label="Ta'ameya"><img class="logo" src="../taameya/img/logo-ink.svg" alt="Ta'ameya"></a>
@@ -291,9 +299,9 @@ footer img{height:28px;width:auto;margin-bottom:12px}
   <div class="wrap">
     <div class="head rv"><div><span class="kick" data-t>Från samma gäng</span><h2 data-t>Våra andra ställen.</h2></div></div>
     <div class="grid">
-      <a class="rv" href="../cucina-povera/"><b>Cucina Povera</b><span data-t>Romersk focaccia, färsk pasta och tunna, krispiga pizzor.</span></a>
-      <a class="rv" href="../rolling-bagels/"><b>The Rolling Bagels</b><span data-t>New York-bagels, juice och kaffe på Odengatan.</span></a>
-      <a class="rv" href="../danderyds-saluhall/"><b>Danderyds Saluhall & Bageri</b><span data-t>Bageri, saluhall och restaurang under samma tak.</span></a>
+      <a class="rv" href="../cucina-povera-v2/"><b>Cucina Povera</b><span data-t>Romersk focaccia, färsk pasta och tunna, krispiga pizzor.</span></a>
+      <a class="rv" href="../rolling-bagels-v2/"><b>The Rolling Bagels</b><span data-t>New York-bagels, juice och kaffe på Odengatan.</span></a>
+      <a class="rv" href="../danderyds-saluhall-v2/"><b>Danderyds Saluhall & Bageri</b><span data-t>Bageri, saluhall och restaurang under samma tak.</span></a>
     </div>
   </div>
 </section>
@@ -312,9 +320,9 @@ footer img{height:28px;width:auto;margin-bottom:12px}
 <script>
 const VS={1:[11,20.5],2:[11,20.5],3:[11,21],4:[11,21],5:[11,21],6:[11,21],0:[11,16.5]};
 const SHOPS=[
- {k:'vs',name:'Vasastan',addr:'Tegnérgatan 18, 113 58 Stockholm',map:'https://g.co/kgs/o3By7F6',H:VS,tel:['+46709658123','070-965 81 23'],beer:1},
- {k:'ga',name:'Gallerian',addr:'Hamngatan 37 (Gallerian), 111 53 Stockholm',map:'https://g.co/kgs/5zu83z3',H:{1:[11,19.5],2:[11,19.5],3:[11,19.5],4:[11,19.5],5:[11,19.5],6:[11,18.5],0:[11,18.5]},beer:0,x:['Inne i Gallerian – vi stänger när gallerian stänger.','Inside the Gallerian mall – we close when the mall closes.']},
- {k:'so',name:'Södermalm',addr:'Folkungagatan 63, 116 22 Stockholm',map:'https://www.google.com/maps/search/?api=1&query=Ta%27ameya+Falafel+Folkungagatan+63+Stockholm',H:VS,beer:1,x:['+ Chambre Séparée för upp till 20 gäster','+ Chambre Séparée for up to 20 guests']}];
+ {k:'vs',name:'Vasastan',addr:'Tegnérgatan 18, 113 58 Stockholm',map:'https://g.co/kgs/o3By7F6',H:VS,tel:['+46709658123','070-965 81 23'],beer:1,dl:{wolt:'https://wolt.com/sv/swe/stockholm/restaurant/taameya-falafel-tegnergatan',foodora:'https://www.foodora.se/restaurant/mgs0/taameya-tegnergatan',uber:'https://www.ubereats.com/se/store/taameya-vasastan/5sUHd6NqRC-cnQhKCfGLPA'}},
+ {k:'ga',name:'Gallerian',addr:'Hamngatan 37 (Gallerian), 111 53 Stockholm',map:'https://g.co/kgs/5zu83z3',H:{1:[11,19.5],2:[11,19.5],3:[11,19.5],4:[11,19.5],5:[11,19.5],6:[11,18.5],0:[11,18.5]},beer:0,dl:{wolt:'https://wolt.com/sv/swe/stockholm/restaurant/taameya-gallerian',foodora:'https://www.foodora.se/restaurant/p76q/taameya-gallerian',uber:'https://www.ubereats.com/se/store/taameya-gallerian/m2YBdAbKU7-yg5DT91RRDg'},x:['Inne i Gallerian – vi stänger när gallerian stänger.','Inside the Gallerian mall – we close when the mall closes.']},
+ {k:'so',name:'Södermalm',addr:'Folkungagatan 63, 116 22 Stockholm',map:'https://www.google.com/maps/search/?api=1&query=Ta%27ameya+Falafel+Folkungagatan+63+Stockholm',H:VS,beer:1,dl:{wolt:'https://wolt.com/sv/swe/stockholm/restaurant/taameya-folkungagatan',foodora:'https://www.foodora.se/restaurant/yueb/taameya-folkungagatan',uber:'https://www.ubereats.com/se/store/taameya-sodermalm/SOtIh6iTU0K5U8pGbcELFg'},x:['+ Chambre Séparée för upp till 20 gäster','+ Chambre Séparée for up to 20 guests']}];
 const ING={sv:{hummus:'hummus',tahini:'tahini',sallad:'sallad',vitkal:'vitkål',gurka:'gurka',rodkal:'syrad rödkål',saltgurka:'saltgurka',lok:'lök',muh:'muhammara',shatta:'shatta',ris:'ris',pommes:'pommes',tomat:'tomat',yog:'yoghurtsås',rp:'ris eller pommes'},en:{hummus:'hummus',tahini:'tahini',sallad:'salad',vitkal:'white cabbage',gurka:'cucumber',rodkal:'pickled red cabbage',saltgurka:'pickles',lok:'onion',muh:'muhammara',shatta:'shatta',ris:'rice',pommes:'fries',tomat:'tomato',yog:'yoghurt sauce',rp:'rice or fries'}};
 const PLATE=['sallad','vitkal','gurka','tomat','lok','saltgurka','yog','muh','shatta'];
 const DISH=[
@@ -328,7 +336,7 @@ const EXTRA=[
  {sv:'Sides',en:'Sides',rows:[["Ta'ameya 6 st","Ta'ameya 6 pcs",40],['Pommes frites','French fries',39],['Pitabröd','Pita bread',35],['Liten hummus med pita','Small hummus with pita',75],['Dippsås','Dip',18],['Mazarin med pistage','Pistachio mazarin',45]]},
  {sv:'Dryck',en:'Drinks',rows:[['Läsk','Soft drink',29],['Lemonad','Lemonade',39]]}];
 const EN={
-"Förslag på ny hemsida för Ta'ameya – version 2, gjord av":"Proposal for a new Ta'ameya website – version 2, made by","Se version 1":"See version 1",
+"Förslag på ny hemsida för Ta'ameya – version 2, gjord av":"Proposal for a new Ta'ameya website – version 2, made by","Se version 1":"See version 1","Familjen":"The family",
 "Falafel & grill · Stockholm":"Falafel & grill · Stockholm","Egyptisk falafel":"Egyptian falafel","på favabönor.":"made from fava beans.",
 "Ta'ameya är Egyptens egen falafel – krispig utanpå, mjuk inuti. Med nybakad pita, hummus och grillad kyckling.":"Ta'ameya is Egypt's own falafel – crispy outside, soft inside. With freshly baked pita, hummus and grilled chicken.",
 "Beställ online":"Order online","Se menyn":"See the menu","Favabönor, inte kikärtor":"Fava beans, not chickpeas","Den klassiska egyptiska sorten – som i Kairo.":"The classic Egyptian kind – just like in Cairo.",
@@ -364,10 +372,11 @@ function stat(S){const t=S.H[wd];if(t&&hr>=t[0]&&hr<t[1])return[1,(en()?'Open no
 function rows(H){const D=en()?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']:['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
  const g=[];[1,2,3,4,5,6,0].forEach((d,i)=>{const t=fmt(H[d][0])+'–'+fmt(H[d][1]);const L=g[g.length-1];if(L&&L.t===t){L.to=i;L.ds.push(d)}else g.push({from:i,to:i,t,ds:[d]})});
  return g.map(x=>`<tr${x.ds.includes(wd)?' class="now"':''}><td>${x.from===x.to?D[x.from]:D[x.from].slice(0,3)+'–'+D[x.to].slice(0,3)}</td><td>${x.t}</td></tr>`).join('')}
+const DLR=(d,en)=>d?`<div class="dl"><span>${en?'Pick up or delivery':'Hämta eller hemleverans'}</span><a href="https://taameya.qopla.com/" target="_blank" rel="noopener">${en?'Pre-order & pick up':'Förbeställ & hämta'}</a>${d.wolt?`<a href="${d.wolt}" target="_blank" rel="noopener">Wolt</a>`:''}${d.foodora?`<a href="${d.foodora}" target="_blank" rel="noopener">Foodora</a>`:''}${d.uber?`<a href="${d.uber}" target="_blank" rel="noopener">Uber Eats</a>`:''}</div>`:'';
 function render(){const S=SHOPS.find(s=>s.k===shop),[o,t]=stat(S),L=en()?ING.en:ING.sv;
  document.getElementById('shops').innerHTML=SHOPS.map(s=>{const[so]=stat(s);return`<button type="button" data-k="${s.k}" aria-pressed="${s.k===shop}"><span class="dot${so?'':' off'}"></span>${s.name}</button>`}).join('');
  document.getElementById('status').innerHTML=`<b>${S.name}</b> · ${t}`;
- document.getElementById('today').innerHTML=`<span class="dot${o?'':' off'}" style="width:12px;height:12px"></span><div><span class="big">${S.name}</span><small>${t} · ${S.addr.split(',')[0]}</small></div>`;
+ document.getElementById('today').innerHTML=`<span class="dot${o?'':' off'}" style="width:12px;height:12px"></span><div><span class="big">${S.name}</span><small>${t} · ${S.addr.split(',')[0]}</small>${DLR(S.dl,en())}</div>`;
  document.getElementById('menunote').textContent=en()?`Showing the menu for ${S.name}. Falafel or grilled chicken – pick your thing.`:`Visar menyn för ${S.name}. Falafel eller grillad kyckling – välj din grej.`;
  document.getElementById('board').innerHTML=DISH.map(d=>`<div class="dish${d.img?' ph':''} rv in">${d.img?`<div class="im"><img src="../taameya/img/${d.img}" alt="${en()?d.en:d.sv}" loading="lazy"></div>`:''}
   <h3>${en()?d.en:d.sv}${d.from13?`<span class="tag">${en()?'From 1 pm':'Från kl 13'}</span>`:''}</h3>
@@ -376,7 +385,7 @@ function render(){const S=SHOPS.find(s=>s.k===shop),[o,t]=stat(S),L=en()?ING.en:
  document.getElementById('lunch').innerHTML=`<b>${en()?'Lunch deal':'Lunchdeal'}</b><span>${en()?'Bowl with falafel 145 kr · with chicken 155 kr':'Bowl med falafel 145 kr · med kyckling 155 kr'}</span>`;
  document.getElementById('more').innerHTML=EXTRA.map(g=>`<div class="col"><h4>${en()?g.en:g.sv}</h4>${g.rows.filter(r=>!(r[3]==='beer'&&!S.beer)).map(r=>`<div class="row"><span>${en()?r[1]:r[0]}</span><b>${r[2]==null?(en()?'ask at the till':'fråga i kassan'):r[2]+' kr'}</b></div>`).join('')}</div>`).join('');
  document.getElementById('shopgrid').innerHTML=SHOPS.map(s=>{const[so,st]=stat(s);return`<div class="shop${s.k===shop?' sel':''}"><h3>${s.name}</h3><div class="ad">${s.addr}</div><div class="st"><span class="dot${so?'':' off'}"></span>${st}</div><table>${rows(s.H)}</table>${s.x?`<div class="x">${s.x[en()?1:0]}</div>`:''}
-  <div class="acts"><a class="btn o" href="${s.map}" target="_blank" rel="noopener">${en()?'Directions':'Vägbeskrivning'}</a>${s.tel?`<a class="btn o" href="tel:${s.tel[0]}">${en()?'Call':'Ring'}</a>`:''}</div></div>`}).join('')}
+  <div class="acts"><a class="btn o" href="${s.map}" target="_blank" rel="noopener">${en()?'Directions':'Vägbeskrivning'}</a>${s.tel?`<a class="btn o" href="tel:${s.tel[0]}">${en()?'Call':'Ring'}</a>`:''}</div>${DLR(s.dl,en())}</div>`}).join('')}
 document.getElementById('shops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shop=b.dataset.k;try{localStorage.setItem('taShop',shop)}catch(_){}render()});
 function apply(l){lang=l;document.documentElement.lang=l;
  tN.forEach(n=>{n.textContent=l==='en'&&EN[n._sv]?EN[n._sv]:n._sv});AT.forEach(([i,a])=>i.alt=l==='en'&&EN[a]?EN[a]:a);

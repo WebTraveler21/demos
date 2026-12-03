@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cucina Povera – Pasta, pizza &amp; focaccia i Stockholm</title>
+<meta name="description" content="Cucina Povera – det italienska fattigmansköket. Färsk egengjord pasta, tunna romerska pizzor och nybakat bröd i Hornstull och Danderyd.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f4a33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2ebdf;--ink:#1d1b17;--muted:#6d6559;--line:#e0d5c3;--acc:#1f4a33;--accInk:#f2ebdf;--hl:#e4b44c;--hlInk:#1d1b17;--dark:#16231b;--darkInk:#efe7d8;--darkMuted:#a9b5a6;--navBg:rgba(242,235,223,.92);--navInk:#1d1b17;--segBg:#1f2f25;--segLine:#33473a;--tabOn:#efe7d8;--tabOnInk:#16231b;--df:'Instrument Serif',Georgia,serif;--dw:400;--ds:normal;--dt:none;--dl:-.01em;--dx:100%;--dh:1;--emst:italic;--lgh:34px;--lga:303/62;--lgc:#1f4a33;--hlh:84px;--flh:70px;--r1:12px;--r2:26px;--card:color-mix(in srgb,var(--bg) 40%,#fff);--logo:url(../cucina-povera/img/logo.svg);--ease:cubic-bezier(.23,1,.32,1)}
+.dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.dl span{width:100%;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.dl a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:.85rem;font-weight:700;text-decoration:none}
+.dl a:first-of-type{background:var(--ink);color:var(--bg);border-color:var(--ink)}.today .dl span{display:none}
+
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:"DM Sans",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.disp{font-family:var(--df);font-weight:var(--dw);font-style:var(--ds);text-transform:var(--dt);letter-spacing:var(--dl);line-height:1.02;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:var(--emst);color:var(--acc)}
+p{text-wrap:pretty}
+.demobar{background:var(--ink);color:var(--bg);font:500 .8rem/1.4 "DM Sans",sans-serif;text-align:center;padding:8px 14px}
+.demobar a{color:var(--hl);font-weight:700}
+.fam-strip{background:var(--card);border-bottom:1px solid var(--line);font-size:.82rem}
+.fam-strip .wrap{display:flex;gap:18px;align-items:center;min-height:38px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.fam-strip span{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem;color:var(--muted)}
+.fam-strip a{text-decoration:none;color:var(--muted);font-weight:500}
+.fam-strip a[aria-current]{color:var(--ink);font-weight:700;border-bottom:2px solid var(--acc)}
+.bar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.lg{display:block;height:var(--lgh);aspect-ratio:var(--lga);background:var(--lgc);-webkit-mask:var(--logo) left center/contain no-repeat;mask:var(--logo) left center/contain no-repeat}
+.status{font-size:.85rem;color:var(--muted);white-space:nowrap}.status b{color:var(--ink)}
+.shops{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-left:auto}
+.shops button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-weight:700;font-size:.85rem;display:flex;align-items:center;gap:7px;transition:background .2s,color .2s}
+.shops button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.navr{margin-left:auto;display:flex;align-items:center;gap:12px}.shops+.navr{margin-left:0}
+.dot{width:8px;height:8px;border-radius:50%;background:#4caf50;flex:none;display:inline-block}.dot.off{background:#c9bfb1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--ink);transition:transform .15s var(--ease),background .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn-acc,.btn.k{background:var(--acc);border-color:var(--acc);color:var(--accInk)}.btn-line,.btn.o{background:transparent;color:var(--ink)}
+.btn-ink{background:var(--ink);color:var(--bg)}
+@media(hover:hover){.btn-acc:hover,.btn.k:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn-line:hover,.btn.o:hover{background:var(--ink);color:var(--bg)}}
+.kicker,.kick{display:block;font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.hero{padding:56px 0 96px}
+.hgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6vw,5.2rem);margin:16px 0 24px}
+.hero .lead{font-size:1.15rem;color:var(--muted);max-width:46ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.today{margin-top:32px;display:flex;gap:16px;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r1);max-width:460px}
+.today .big{font:700 1.35rem/1.1 var(--df)}.today small{display:block;color:var(--muted);font-size:.85rem}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stack figure{border-radius:var(--r2);overflow:hidden;background:var(--line)}
+.stack img{width:100%;height:100%;object-fit:cover}
+.stack .a{grid-row:span 2;aspect-ratio:3/4.4}.stack .b,.stack .c{aspect-ratio:4/3.6}
+.facts{background:var(--dark);color:var(--darkInk)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.facts div{padding:32px 24px;border-left:1px solid color-mix(in srgb,var(--darkInk) 20%,transparent)}.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:700 1.3rem/1.15 var(--df);margin-bottom:6px}.facts span{font-size:.95rem;color:var(--darkMuted)}
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:32px;flex-wrap:wrap}
+.head h2{font-size:clamp(2.3rem,4.4vw,3.6rem)}.head p{max-width:44ch;color:var(--muted)}
+.modes{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:14px}
+.modes button{all:unset;cursor:pointer;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tabs button{all:unset;cursor:pointer;padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.9rem;min-height:24px}
+.tabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--r1);padding:20px 22px;display:grid;grid-template-columns:1fr auto;gap:4px 16px}
+.item .nm{font:700 1.2rem/1.2 var(--df);text-transform:var(--dt)}
+.item .pr{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:1.05rem}
+.item p{grid-column:1/-1;color:var(--muted);font-size:.92rem}
+.tg{display:inline-block;margin-left:6px;transform:translateY(-.15em);background:var(--hl);color:var(--hlInk);font:700 .66rem "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.tg.o{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.mnote{margin-top:16px;color:var(--muted);font-size:.9rem}
+.band{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;padding:0 24px;max-width:1400px;margin:0 auto}
+.band figure{border-radius:var(--r2);overflow:hidden;aspect-ratio:4/3.2;position:relative}
+.band img{width:100%;height:100%;object-fit:cover}
+.band figcaption{position:absolute;left:12px;bottom:12px;background:var(--card);border-radius:999px;padding:5px 12px;font-weight:700;font-size:.78rem}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo2 .c{border-radius:var(--r2);overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.duo2 img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.duo2 .in{padding:28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.duo2 h3{font-size:1.9rem}.duo2 p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700}
+.duo2 .btn{align-self:flex-start;margin-top:auto}
+.shopgrid{display:grid;grid-template-columns:repeat(var(--lcols,3),1fr);gap:16px}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:28px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,box-shadow .2s}
+.shop.sel{border-color:var(--ink);box-shadow:0 18px 40px -26px rgba(0,0,0,.45)}
+.shop h3{font-size:1.7rem}.shop .ad{color:var(--muted)}.shop .st{display:flex;align-items:center;gap:8px;font-weight:700}
+.shop table{width:100%;border-collapse:collapse;font-size:.92rem}.shop td{padding:6px 0;border-bottom:1px dashed var(--line)}.shop td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.shop tr.now td{font-weight:700;color:var(--acc)}.shop .x{font-size:.85rem;color:var(--muted)}
+.shop .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}.shop .acts .btn{min-height:44px;padding:0 18px;font-size:.9rem}
+.lnote{margin-top:16px;color:var(--muted);font-size:.9rem}
+.final{background:var(--dark);color:var(--darkInk);text-align:center}
+.final h2{font-size:clamp(2.4rem,5vw,4rem);max-width:18ch;margin:0 auto 14px}.final h2 em{color:var(--hl)}
+.final p{color:var(--darkMuted);max-width:46ch;margin:0 auto}
+.final .ctas{justify-content:center}.final .btn-line{color:var(--darkInk);border-color:var(--darkInk)}
+.famc .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.famc a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:28px;transition:border-color .2s}
+@media(hover:hover){.famc a:hover{border-color:var(--ink)}}
+.famc a b{display:block;font-size:1.3rem;margin-bottom:6px}.famc a span{color:var(--muted);font-size:.93rem}
+footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:.92rem;color:var(--muted)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+footer b{display:block;color:var(--ink);margin-bottom:6px}
+.big{font-size:1.1rem;color:var(--muted)}
+.reveal,.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in,.rv.in{opacity:1;transform:none}
+.mbar{display:none}
+@media(max-width:960px){
+ .hgrid,.duo2{grid-template-columns:1fr}.items,.famc .grid{grid-template-columns:1fr}.shopgrid{grid-template-columns:1fr}
+ .band{grid-template-columns:1fr 1fr}.band figure:first-child{grid-column:span 2}
+ .bar .status{display:none}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 96%,transparent);border-top:1px solid var(--line)}
+ .mbar .btn{min-height:48px}
+}
+@media(max-width:600px){
+ html{font-size:14.5px;scroll-padding-top:170px}.demobar{font-size:11px;padding:6px 10px}.wrap{padding:0 16px}section{padding:64px 0}
+ .bar .wrap{flex-wrap:wrap;gap:8px 12px;padding-top:10px;padding-bottom:10px}
+ .shops{order:3;width:100%;margin-left:0;justify-content:space-between}.shops button{flex:1;justify-content:center;padding:8px 6px;font-size:.8rem}
+ .navr{margin-left:auto}.navr .btn{display:none}
+ .hero{padding:32px 0 64px}.hero h1{font-size:2.6rem}
+ .facts .wrap{grid-template-columns:1fr}.facts div{border-left:0;border-top:1px solid color-mix(in srgb,var(--darkInk) 20%,transparent);padding:20px 0}.facts div:first-child{border-top:0}
+ .band{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal,.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+.mlist .row .nm{font-family:"Instrument Serif",serif;font-weight:400;font-size:1.5rem;line-height:1.1}.mlist .row small{font-family:Inter,sans-serif}.fact .n{font-style:italic}.lc .area{font-style:italic}
+</style>
+</head>
+<body>
+<div class="demobar">✨ <span>Förslag på ny hemsida för</span> <span data-notl>Cucina Povera</span> <span>– version 2, gjord av</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a> · <a href="../cucina-povera/">Se version 1</a></div>
+<nav class="fam-strip" aria-label="Familjen"><div class="wrap"><span>Familjen</span><a href="../taameya-v2/" data-notl>Ta&#x27;ameya</a><a href="../cucina-povera-v2/" aria-current="page" data-notl>Cucina Povera</a><a href="../rolling-bagels-v2/" data-notl>The Rolling Bagels</a><a href="../danderyds-saluhall-v2/" data-notl>Danderyds Saluhall</a></div></nav>
+<div class="bar"><div class="wrap">
+  <a href="#top" aria-label="Cucina Povera"><span class="lg" role="img" aria-label="Cucina Povera"></span></a>
+  <span class="status" id="status" data-notl></span>
+  <div class="shops" id="shops" role="group" data-notl></div>
+  <span class="navr"><span data-lsw></span><a href="#hitta" class="btn btn-acc">Boka bord</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap hgrid">
+  <div>
+    <span class="kicker rv">Det italienska fattigmansköket</span>
+    <h1 class="rv">Pasta, pizza &amp; focaccia <em>som i Rom.</em></h1>
+    <p class="lead rv">Färsk egengjord pasta, tunna krispiga romerska pizzor och bröd ur vår 500-gradiga ugn. Enkelt – och riktigt gott.</p>
+    <div class="ctas rv"><a href="#hitta" class="btn btn-acc">Boka bord</a><a href="#meny" class="btn btn-line">Se menyn</a></div>
+    <div class="today rv" id="today" data-notl></div>
+  </div>
+  <div class="stack rv"><figure class="a"><img src="../cucina-povera/img/neon.jpg" alt="Cucina Poveras neonskylt i fönstret" fetchpriority="high"></figure><figure class="b"><img src="../cucina-povera/img/burrata.jpg" alt="Rigatoni pomodoro med burrata och basilika" loading="lazy"></figure><figure class="c"><img src="../cucina-povera/img/sal.jpg" alt="Matsalen på Odengatan med det höga välvda fönstret" loading="lazy"></figure></div>
+</div></header>
+
+<div class="facts"><div class="wrap"><div><b>Egen pasta varje dag</b><span>Syditaliensk tradition på 100 % durumvete.</span></div><div><b>Tunn romersk pizza</b><span>Tonda romana ”scrocchiarella” med fior di latte från Agerola.</span></div><div><b>Glutenfritt finns</b><span>Glutenfri pasta – och pizza för +25 kr.</span></div></div></div>
+
+<section id="om"><div class="wrap" style="max-width:860px;text-align:center">
+  <span class="kicker rv">Om oss</span>
+  <h2 class="rv" style="font-size:clamp(2.2rem,4.4vw,3.4rem);margin-bottom:20px">Enkla råvaror. <em>Stora smaker.</em></h2>
+  <p class="big rv">Cucina povera betyder fattigmansköket – Italiens konst att göra något fantastiskt av det enkla. Vi har en särskild plats i hjärtat för Rom.</p>
+</div></section>
+
+
+
+<section id="meny" style="padding-top:0"><div class="wrap">
+  <div class="head rv"><div><span class="kicker">Meny</span><h2>Mangia <em>bene.</em></h2></div><p>Välj kväll eller lunch – lunchen serveras vardagar 11.30–16.</p></div>
+  <div class="modes" id="modes" hidden data-notl></div>
+  <div class="tabs" id="tabs" data-notl></div>
+  <div class="items" id="items" data-notl></div>
+  <p class="mnote">Fråga gärna personalen om allergener. Glutenfri pasta finns.</p>
+</div></section>
+
+<div class="band"><figure class="rv"><img src="../cucina-povera/img/pizza-burrata.jpg" alt="Pizza med burrata och basilika" loading="lazy"><figcaption>Pizza</figcaption></figure><figure class="rv"><img src="../cucina-povera/img/tiramisu.jpg" alt="Tiramisù med kakao" loading="lazy"></figure><figure class="rv"><img src="../cucina-povera/img/pesto.jpg" alt="Pasta med pesto och rostade nötter" loading="lazy"></figure></div>
+
+<section><div class="wrap duo2"><div class="c rv"><img src="../cucina-povera/img/hero.jpg" alt="Matsalen med gröna flaskor och stenbord" loading="lazy"><div class="in"><span class="kicker">Upp till 50–60 personer</span><h3>Chambre séparée</h3><p>Vi har flera rum i olika storlekar – från intima middagar och möten till fester för 50–60 personer.</p><div class="chips"><span>Middagar</span><span>Möten</span><span>Fest</span></div><a href="mailto:hello@cucinapovera.se?subject=Chambre%20s%C3%A9par%C3%A9e" class="btn btn-acc">Fråga om chambre</a></div></div><div class="c rv"><img src="../cucina-povera/img/pizzor.jpg" alt="Två pizzor på stenbord" loading="lazy"><div class="in"><span class="kicker">Hemma hos dig</span><h3>Beställ hem</h3><p>Beställ via Uber Eats, Foodora eller Wolt – eller hämta själv hos oss.</p><div class="chips"><span>Uber Eats</span><span>Foodora</span><span>Wolt</span></div><a href="https://cucinapovera.qopla.com/" class="btn btn-acc" target="_blank" rel="noopener">Beställ online</a></div></div></div></section>
+
+<span id="chambre"></span>
+
+<section id="hitta"><div class="wrap">
+  <div class="head rv"><div><span class="kicker">Hitta hit</span><h2>Välj din <em>Cucina.</em></h2></div></div>
+  <div class="shopgrid" id="shopgrid" data-notl style="--lcols:2"></div>
+  <p class="lnote">Köket stänger en timme innan restaurangen. Finns inte tiden ni vill ha? Det finns alltid platser för drop in.</p>
+</div></section>
+
+<section class="final"><div class="wrap rv">
+  <h2>Vi ses vid <em>bordet.</em></h2><p>Boka bord, kom förbi på drop in eller beställ hem.</p>
+  <div class="ctas"><a href="#hitta" class="btn btn-acc">Boka bord</a><a href="https://www.instagram.com/cucinapovera.se/" class="btn btn-line" target="_blank" rel="noopener">Instagram</a></div>
+</div></section>
+
+<section class="famc"><div class="wrap">
+  <div class="head rv"><div><span class="kicker">Från samma gäng</span><h2>Våra andra ställen.</h2></div></div>
+  <div class="grid"><a class="rv" href="../taameya-v2/"><b class="disp" data-notl>Ta&#x27;ameya</b><span>Egyptisk falafel på favabönor – Vasastan, Gallerian och Södermalm.</span></a><a class="rv" href="../rolling-bagels-v2/"><b class="disp" data-notl>The Rolling Bagels</b><span>New York-bagels, juice och kaffe på Odengatan.</span></a><a class="rv" href="../danderyds-saluhall-v2/"><b class="disp" data-notl>Danderyds Saluhall</b><span>Bageri, saluhall och restaurang under samma tak.</span></a></div>
+</div></section>
+
+<footer><div class="wrap"><div><b>Vasastan</b>Odengatan 43<br>113 51 Stockholm</div><div><b>Hornstull</b>Långholmsgatan 34<br>117 33 Stockholm</div><div><b>Danderyd</b>Sunnanängsvägen 1<br>182 36 Danderyd</div><div><b>Kontakt</b><a href="mailto:hello@cucinapovera.se">hello@cucinapovera.se</a><br><a href="tel:+46704782474">070 478 24 74</a></div><div data-notl>© 2026 Cucina Povera</div></div></footer>
+<div class="mbar"><a href="#meny" class="btn btn-line">Se menyn</a><a href="#hitta" class="btn btn-acc">Boka bord</a></div>
+
+<script>window.SITE={"menu": [{"sv": "Kväll", "en": "Dinner", "tabs": [{"sv": "Före", "en": "Starters", "items": [["Ostar, chark, oliver & bröd", "Salame, soppressa, piccante, felino, taleggio, bondost 12 mån, parmesan, marmelad, nybakat bröd, oliver, saltgurka, färskost, honung", "Salame, soppressa, piccante, felino, taleggio, 12-month bondost, parmesan, marmalade, fresh bread, olives, pickles, cream cheese, honey", 295, "two"], ["Nybakat bröd med olivolja & flingsalt", "Bakas på beställning i vår 500-gradiga ugn", "Baked to order in our 500-degree oven", 55, ""], ["Bruschetta grande", "Nybakat bröd, vitlök, olivolja, basilika, konfiterad tomat, stracciatella", "Fresh bread, garlic, olive oil, basil, confit tomato, stracciatella", 155, ""], ["Gamberi diavola", "Argentinska rödräkor, olivolja, peperoncino, persilja, citron, nybakat bröd", "Argentinian red prawns, olive oil, peperoncino, parsley, lemon, fresh bread", 165, ""], ["Ostar med nybakat bröd", "Taleggio, parmesan & bondost 12 månader, marmelad", "Taleggio, parmesan & 12-month bondost, marmalade", 175, ""], ["Italienska charkuterier", "Salame, soppressa, piccante, felino, saltgurka", "Salame, soppressa, piccante, felino, pickles", 175, ""], ["Grönsallad", "Romansallat, tomat, rödlök, vinägrett, parmesan", "Romaine, tomato, red onion, vinaigrette, parmesan", 75, ""], ["Saltgurka med färskost & honung", "", "Pickles with cream cheese & honey", 85, ""], ["Marconamandlar", "", "Marcona almonds", 75, ""], ["Oliver", "", "Olives", 65, ""]]}, {"sv": "Pasta", "en": "Pasta", "items": [["Pomodoro \"16h\" con burrata", "Rigatoni, tomatsås kokt i 16 timmar, konfiterad vitlök, stracciatella, basilika, parmesan", "Rigatoni, tomato sauce cooked for 16 hours, confit garlic, stracciatella, basil, parmesan", 185, "veg"], ["Cacio e pepe", "Spaghetti, smör, parmesan, svartpeppar", "Spaghetti, butter, parmesan, black pepper", 185, ""], ["Aglio e olio e peperoncino", "Spaghetti, vitlök, peperoncino, persilja, parmesan", "Spaghetti, garlic, peperoncino, parsley, parmesan", 185, "stark veg"], ["Funghi", "Rigatoni, grädde, kycklingfond, citron, svamp, svartpeppar, persilja, parmesan", "Rigatoni, cream, chicken stock, lemon, mushrooms, black pepper, parsley, parmesan", 185, ""], ["Spicy vodka con burrata", "Rigatoni, 16h-tomatsås, konfiterad vitlök, grädde, peperoncino, stracciatella, parmesan", "Rigatoni, 16-hour tomato sauce, confit garlic, cream, peperoncino, stracciatella, parmesan", 195, "stark"], ["Polpette al sugo", "Rigatoni, 16h-tomatsås, italienska köttbullar på nötkött, basilika, parmesan", "Rigatoni, 16-hour tomato sauce, Italian beef meatballs, basil, parmesan", 205, ""], ["Salsiccia e ’nduja", "Spaghetti, tomat, soffritto, vitt vin, salsiccia, örter, ’nduja, basilika, parmesan", "Spaghetti, tomato, soffritto, white wine, salsiccia, herbs, ’nduja, basil, parmesan", 205, "stark"], ["Pollo e funghi", "Rigatoni, grillad kyckling, grädde, kycklingfond, citron, svamp, parmesan", "Rigatoni, grilled chicken, cream, chicken stock, lemon, mushrooms, parmesan", 205, ""], ["Carbonara", "Spaghetti, äggula, guanciale, svartpeppar, parmesan", "Spaghetti, egg yolk, guanciale, black pepper, parmesan", 215, ""], ["Gamberi aglio e peperoncino", "Spaghetti, vildfångade rödräkor, vitlök, peperoncino, citron, persilja, pangrattato", "Spaghetti, wild red prawns, garlic, peperoncino, lemon, parsley, pangrattato", 225, ""], ["Pesto ligure e gamberi", "Rigatoni, vildfångade rödräkor, basilika, cashew- & pinjenötter, parmesan, pangrattato", "Rigatoni, wild red prawns, basil, cashews & pine nuts, parmesan, pangrattato", 230, ""]]}, {"sv": "Pizza", "en": "Pizza", "items": [["Margherita", "San Marzano-tomat, fior di latte di Agerola, basilika, parmesan", "San Marzano tomato, fior di latte di Agerola, basil, parmesan", 185, ""], ["Olive e carciofo", "Tomat, fior di latte, kronärtskocka, oliver, rödlök, basilika, parmesan", "Tomato, fior di latte, artichoke, olives, red onion, basil, parmesan", 195, ""], ["Salame", "Tomat, fior di latte, salame piccante, oregano, basilika, parmesan", "Tomato, fior di latte, salame piccante, oregano, basil, parmesan", 195, ""], ["Tricolore di salame e olive", "Tomat, fior di latte, piccante, soppressa, felino, oliver, rödlök, parmesan", "Tomato, fior di latte, piccante, soppressa, felino, olives, red onion, parmesan", 195, ""], ["Burrata", "Tomat, vitlök, oregano, parmesan, stracciatella, basilika", "Tomato, garlic, oregano, parmesan, stracciatella, basil", 195, ""], ["Gamberi", "Tomat, fior di latte, räkor, vitlök, persilja, citron", "Tomato, fior di latte, prawns, garlic, parsley, lemon", 225, ""]]}, {"sv": "Sallad & gryta", "en": "Salads & stew", "items": [["Mozzarella", "Fior di latte, avokado, oliver, kronärtskocka, romansallat, tomat, rödlök, parmesan, krutonger", "Fior di latte, avocado, olives, artichoke, romaine, tomato, red onion, parmesan, croutons", 205, ""], ["Pollo", "Grillad kyckling, romansallat, avokado, tomat, rödlök, parmesan, krutonger", "Grilled chicken, romaine, avocado, tomato, red onion, parmesan, croutons", 215, ""], ["Gamberi", "Rödräkor, romansallat, avokado, tomat, rödlök, parmesan, krutonger", "Red prawns, romaine, avocado, tomato, red onion, parmesan, croutons", 225, ""], ["Nonnas gryta – cacciatore con pane", "Grillad kyckling, San Marzano-tomat, svamp, oliver, vita bönor, örter, nybakat bröd", "Grilled chicken, San Marzano tomato, mushrooms, olives, white beans, herbs, fresh bread", 215, ""]]}, {"sv": "Efter", "en": "Dessert", "items": [["Tiramisù", "", "", 115, ""], ["Torta al limone siciliana", "Mandel- och citronkaka", "Almond and lemon cake", 95, "gf"], ["Panna cotta", "Med säsongens frukt", "With seasonal fruit", 85, ""], ["Affogato", "Krämig vaniljglass med espresso", "Creamy vanilla ice cream with espresso", 85, ""], ["Mazarin katalan", "Mazarin med hallonkräm", "Mazarin with raspberry cream", 65, ""]]}, {"sv": "Dryck", "en": "Drinks", "items": [["Aperol spritz", "Prosecco, Aperol, apelsin", "Prosecco, Aperol, orange", 155, ""], ["Limoncello spritz", "Prosecco, limoncello, citron", "Prosecco, limoncello, lemon", 155, ""], ["Hugo spritz", "Prosecco, fläderlikör, citron, mynta", "Prosecco, elderflower liqueur, lemon, mint", 155, ""], ["Negroni / Sbagliato", "Prosecco eller gin, vermouth, Campari", "Prosecco or gin, vermouth, Campari", 165, ""], ["Espresso martini", "", "", 165, ""], ["Prosecco", "Glas / flaska", "Glass / bottle", "135/675", ""], ["Menabrea 40 cl", "", "", 79, ""], ["Hemgjord lemonad med mynta", "", "Homemade lemonade with mint", 65, ""], ["Kallbryggt iste", "Oolong & persika från Lykke", "Oolong & peach from Lykke", 65, ""], ["Cappuccino", "", "", 53, ""]]}]}, {"sv": "Lunch · vardagar", "en": "Lunch · weekdays", "tabs": [{"sv": "Pasta", "en": "Pasta", "items": [["Pomodoro \"16h\" con burrata", "Rigatoni, 16h-tomatsås, stracciatella, basilika, parmesan", "Rigatoni, 16-hour tomato sauce, stracciatella, basil, parmesan", 155, "veg"], ["Aglio e olio e peperoncino", "Spaghetti, vitlök, chili, persilja, parmesan", "Spaghetti, garlic, chilli, parsley, parmesan", 155, "stark veg"], ["Spicy vodka con burrata", "Rigatoni, 16h-tomatsås, grädde, peperoncino, stracciatella", "Rigatoni, 16-hour tomato sauce, cream, peperoncino, stracciatella", 155, "stark"], ["Funghi", "Rigatoni, grädde, svamp, citron, parmesan", "Rigatoni, cream, mushrooms, lemon, parmesan", 155, ""], ["Pesto liguria", "Rigatoni, basilika, vitlök, cashew- & pinjenötter, parmesan", "Rigatoni, basil, garlic, cashews & pine nuts, parmesan", 155, ""], ["Ragù splinga", "Spaghetti, salsiccia, ’nduja, soffritto, basilika, parmesan", "Spaghetti, salsiccia, ’nduja, soffritto, basil, parmesan", 160, "stark"], ["Polpette al sugo", "Rigatoni, San Marzano, köttbullar på nötkött, parmesan", "Rigatoni, San Marzano, beef meatballs, parmesan", 165, ""], ["Carbonara", "Spaghetti, äggula, guanciale, svartpeppar, parmesan", "Spaghetti, egg yolk, guanciale, black pepper, parmesan", 185, ""], ["Gamberi aglio e peperoncino", "Spaghetti, vildfångade rödräkor, vitlök, chili, citron", "Spaghetti, wild red prawns, garlic, chilli, lemon", 185, ""]]}, {"sv": "Sallad & ragù", "en": "Salads & ragù", "items": [["Mozzarella", "Fior di latte, oliver, kronärtskockor, avokado, romansallad, parmesan", "Fior di latte, olives, artichokes, avocado, romaine, parmesan", 165, ""], ["Kyckling", "Grillad kyckling, avokado, romansallad, tomat, parmesan", "Grilled chicken, avocado, romaine, tomato, parmesan", 165, ""], ["Gamberi", "Vildfångade rödräkor, romansallad, avokado, tomat", "Wild red prawns, romaine, avocado, tomato", 175, ""], ["Pollo alla cacciatora con pane", "Kyckling, San Marzano-tomat, svamp, oliver, vita bönor, nybakat bröd", "Chicken, San Marzano tomato, mushrooms, olives, white beans, fresh bread", 165, ""], ["Nybakat bröd med olivolja", "Extra", "Extra", 30, ""], ["Grönsallad", "Extra", "Extra", 30, ""]]}, {"sv": "Efter", "en": "Dessert", "items": [["Tiramisù", "", "", 95, ""], ["Torta al limone siciliana", "Mandel- och citronkaka", "Almond and lemon cake", 85, "gf"], ["Panna cotta", "Med säsongens frukt", "With seasonal fruit", 75, ""], ["Mazarin katalan", "", "", 55, ""]]}]}], "locs": [{"name": "Vasastan", "addr": "Odengatan 43, 113 51 Stockholm", "H": {"1": [[11, 14], [17, 21]], "2": [11, 22], "3": [11, 22], "4": [11, 22], "5": [11, 22], "6": [12, 22], "0": [12, 21]}, "map": "https://www.google.com/maps/search/?api=1&query=Cucina+Povera+Odengatan+43+Stockholm", "dl": {"pre": "https://cucinapovera.qopla.com/", "wolt": "https://wolt.com/sv/swe/stockholm/restaurant/cucina-poveras", "uber": "https://www.ubereats.com/se/store/cucina-povera-odengatan/uAOaRlAIWWiQr_AzWYiHRg"}, "book": ["https://widget.thefork.com/c6f14177-3473-4daa-bab6-b93b460fe605", "Boka bord", "Book a table"]}, {"name": "Hornstull", "addr": "Långholmsgatan 34, 117 33 Stockholm", "H": {"1": null, "2": [11, 22], "3": [11, 22], "4": [11, 22], "5": [11, 22], "6": [12, 22], "0": [12, 21]}, "map": "https://www.google.com/maps/search/?api=1&query=Cucina+Povera+Långholmsgatan+34+Stockholm", "book": ["https://widget.thefork.com/sv/c8e02b9d-6cee-4752-958f-409567cf1c87", "Boka bord", "Book a table"]}, {"name": "Danderyd", "addr": "Sunnanängsvägen 1, 182 36 Danderyd", "H": {"1": [11, 16], "2": [11, 21], "3": [11, 21], "4": [11, 21], "5": [11, 22], "6": [11, 22], "0": [11, 16]}, "note": ["I Danderyds Bageri & Saluhall. Mån & sön: lunch.", "Inside Danderyds Bageri & Saluhall. Mon & Sun: lunch."], "map": "https://www.google.com/maps/search/?api=1&query=Danderyds+Bageri+Saluhall+Sunnanängsvägen+1A", "book": ["../danderyds-saluhall/", "Till saluhallen", "To the food hall"]}, {"name": "Södermalm", "addr": "Folkungagatan 112, Stockholm", "H": null, "unk": ["Nyöppnat – öppettider kommer", "Just opened – hours coming soon"], "note": ["Vårt nyaste ställe har smygöppnat!", "Our newest place has soft-opened!"], "map": "https://www.google.com/maps/search/?api=1&query=Folkungagatan+112+Stockholm", "book": ["https://www.instagram.com/cucinapovera.se/", "Följ på Instagram", "Follow on Instagram"]}]};</script>
+<script>
+const EN_=()=>window.getLang&&getLang()==='en';
+const tx=v=>Array.isArray(v)?v[EN_()?1:0]:v;
+const TAG={stark:['Stark','Spicy'],veg:['Kan fås vegansk','Vegan option'],gf:['Glutenfri','Gluten-free'],v:['Vegetarisk','Vegetarian'],ny:['Nytt','New'],two:['För 2','For 2']};
+const fmt=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+const now=new Date(),wd=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
+const segs=v=>v==null?[]:(Array.isArray(v[0])?v:[v]);
+function stat(L){const en=EN_();if(!L.H)return[0,tx(L.unk)||''];const s=segs(L.H[wd]);for(const[o,c]of s){if(hr>=o&&hr<c)return[1,(en?'Open now · until ':'Öppet nu · till ')+fmt(c)]}
+ const nx=s.find(([o])=>hr<o);if(nx)return[0,(en?'Opens today ':'Öppnar idag ')+fmt(nx[0])];
+ for(let i=1;i<=7;i++){const d=(wd+i)%7,t=segs(L.H[d]);if(t.length){const D=en?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['söndag','måndag','tisdag','onsdag','torsdag','fredag','lördag'];
+  return[0,(en?'Closed · opens ':'Stängt · öppnar ')+(i===1?(en?'tomorrow ':'imorgon '):D[d]+' ')+fmt(t[0][0])]}}return[0,'']}
+function rows(Hh){const en=EN_(),D=en?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']:['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
+ const g=[];[1,2,3,4,5,6,0].forEach((d,i)=>{const t=segs(Hh[d]).map(([o,c])=>fmt(o)+'–'+fmt(c)).join(' & ')||(en?'Closed':'Stängt');const L=g[g.length-1];if(L&&L.t===t){L.to=i;L.ds.push(d)}else g.push({from:i,to:i,t,ds:[d]})});
+ return g.map(x=>`<tr${x.ds.includes(wd)?' class="now"':''}><td>${x.from===x.to?D[x.from]:D[x.from].slice(0,3)+'–'+D[x.to].slice(0,3)}</td><td>${x.t}</td></tr>`).join('')}
+let SHOP=0,MODE=0,TAB=0;try{const q=+new URLSearchParams(location.search).get('shop');if(q>=0&&q<SITE.locs.length)SHOP=q}catch(e){}
+const price=p=>p==null||p==='–'?'':(/^[0-9/ ]+$/.test(String(p))?p+' kr':p);
+const DLR=(d,en)=>d?`<div class="dl"><span>${en?'Pick up or delivery':'Hämta eller hemleverans'}</span>${d.pre?`<a href="${d.pre}" target="_blank" rel="noopener">${en?'Pre-order & pick up':'Förbeställ & hämta'}</a>`:''}${d.wolt?`<a href="${d.wolt}" target="_blank" rel="noopener">Wolt</a>`:''}${d.foodora?`<a href="${d.foodora}" target="_blank" rel="noopener">Foodora</a>`:''}${d.uber?`<a href="${d.uber}" target="_blank" rel="noopener">Uber Eats</a>`:''}</div>`:'';
+function render(){const en=EN_(),L=SITE.locs[SHOP],[o,t]=stat(L);
+ const sh=document.getElementById('shops');if(sh)sh.innerHTML=SITE.locs.map((l,i)=>{const[so]=stat(l);return`<button type="button" data-i="${i}" aria-pressed="${i===SHOP}"><span class="dot${so?'':' off'}"></span>${tx(l.name)}</button>`}).join('');
+ document.getElementById('status').innerHTML=`<b>${tx(L.name)}</b> · ${t}`;
+ document.getElementById('today').innerHTML=`<span class="dot${o?'':' off'}" style="width:12px;height:12px"></span><div><span class="big">${tx(L.name)}</span><small>${t} · ${tx(L.addr).split(',')[0]}</small>${DLR(L.dl,en)}</div>`;
+ const M=SITE.menu;const md=document.getElementById('modes');
+ if(M.length>1){md.hidden=false;md.innerHTML=M.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===MODE}">${en?m.en:m.sv}</button>`).join('')}
+ const tabs=M[MODE].tabs;if(TAB>=tabs.length)TAB=0;
+ document.getElementById('tabs').innerHTML=tabs.length>1?tabs.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===TAB}">${en?t.en:t.sv}</button>`).join(''):'';
+ document.getElementById('items').innerHTML=tabs[TAB].items.map(([n,ds,de,p,tg])=>{const d=en?(de||ds):ds;const tags=(tg||'').split(' ').filter(Boolean).map(x=>TAG[x]?`<span class="tg${x==='stark'||x==='ny'?'':' o'}">${TAG[x][en?1:0]}</span>`:'').join('');
+  return`<div class="item"><span class="nm">${n}${tags}</span><span class="pr">${price(p)}</span>${d?`<p>${d}</p>`:''}</div>`}).join('');
+ document.getElementById('shopgrid').innerHTML=SITE.locs.map((l,i)=>{const[so,st]=stat(l);return`<div class="shop${i===SHOP?' sel':''}"><h3>${tx(l.name)}</h3><div class="ad">${tx(l.addr)}</div><div class="st"><span class="dot${so?'':' off'}"></span>${st}</div>${l.H?`<table>${rows(l.H)}</table>`:''}${l.note?`<div class="x">${tx(l.note)}</div>`:''}
+  <div class="acts">${l.map?`<a class="btn o" href="${l.map}" target="_blank" rel="noopener">${en?'Directions':'Vägbeskrivning'}</a>`:''}${l.book?`<a class="btn k" href="${l.book[0]}"${/^http/.test(l.book[0])?' target="_blank" rel="noopener"':''}>${en?l.book[2]:l.book[1]}</a>`:''}</div>${DLR(l.dl,en)}</div>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('#shops button,#modes button,#tabs button');if(!b)return;const i=+b.dataset.i,p=b.parentElement.id;
+ if(p==='shops')SHOP=i;else if(p==='modes'){MODE=i;TAB=0}else TAB=i;render()});
+function all(){render();if(window.extra)extra()}
+window.onLang=all;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal,.rv').forEach(el=>io.observe(el));
+
+
+all();</script>
+<script>window.EN={"Enkla råvaror.": "Simple ingredients.", "Stora smaker.": "Big flavours.", "Mangia": "Mangia", "bene.": "bene.", "Mat att": "Food to", "dela.": "share.", "Välj din": "Pick your", "Cucina.": "Cucina.", "Vi ses vid": "See you at the", "bordet.": "table.", "Pasta, pizza & focaccia": "Pasta, pizza & focaccia", "som i Rom.": "like in Rome.", "Egen pasta varje dag": "Our own pasta every day", "Syditaliensk tradition på 100 % durumvete.": "Southern Italian tradition, 100% durum wheat.", "Tunn romersk pizza": "Thin Roman pizza", "Tonda romana ”scrocchiarella” med fior di latte från Agerola.": "Tonda romana “scrocchiarella” with fior di latte from Agerola.", "Glutenfritt finns": "Gluten-free options", "Glutenfri pasta – och pizza för +25 kr.": "Gluten-free pasta – and pizza for +25 kr.", "Cucina Poveras neonskylt i fönstret": "Cucina Povera’s neon sign in the window", "Rigatoni pomodoro med burrata och basilika": "Rigatoni pomodoro with burrata and basil", "Matsalen på Odengatan med det höga välvda fönstret": "The Odengatan dining room with its tall arched window", "Pizza med burrata och basilika": "Pizza with burrata and basil", "Pizza": "Pizza", "Tiramisù med kakao": "Tiramisù with cocoa", "Pasta med pesto och rostade nötter": "Pasta with pesto and toasted nuts", "Matsalen med gröna flaskor och stenbord": "The dining room with green bottles and stone tables", "Upp till 50–60 personer": "Up to 50–60 guests", "Chambre séparée": "Private rooms", "Vi har flera rum i olika storlekar – från intima middagar och möten till fester för 50–60 personer.": "We have several rooms in different sizes – from intimate dinners and meetings to parties for 50–60 guests.", "Middagar": "Dinners", "Möten": "Meetings", "Fest": "Parties", "Fråga om chambre": "Ask about a room", "Två pizzor på stenbord": "Two pizzas on a stone table", "Hemma hos dig": "At your place", "Beställ hem": "Order in", "Beställ via Uber Eats, Foodora eller Wolt – eller hämta själv hos oss.": "Order via Uber Eats, Foodora or Wolt – or pick up yourself.", "Uber Eats": "Uber Eats", "Foodora": "Foodora", "Wolt": "Wolt", "Beställ online": "Order online", "Vasastan": "Vasastan", "Hornstull": "Hornstull", "Danderyd": "Danderyd", "Kontakt": "Contact", "Egyptisk falafel på favabönor – Vasastan, Gallerian och Södermalm.": "Egyptian fava bean falafel – Vasastan, Gallerian and Södermalm.", "New York-bagels, juice och kaffe på Odengatan.": "New York bagels, juice and coffee on Odengatan.", "Bageri, saluhall och restaurang under samma tak.": "Bakery, food hall and restaurant under one roof.", "Förslag på ny hemsida för": "A proposal for a new website for", "– version 2, gjord av": "– version 2, made by", "Se version 1": "See version 1", "Från samma gäng": "From the same crew", "Våra andra ställen.": "Our other places.", "Restaurang": "Restaurant", "Cucina Povera – Pasta, pizza & focaccia i Stockholm": "Cucina Povera – Pasta, pizza & focaccia in Stockholm", "Familjen": "The family", "Boka bord": "Book", "Det italienska fattigmansköket": "Italy’s cucina povera", "Färsk egengjord pasta, tunna krispiga romerska pizzor och bröd ur vår 500-gradiga ugn. Enkelt – och riktigt gott.": "Fresh homemade pasta, thin crispy Roman pizzas and bread from our 500-degree oven. Simple – and really good.", "Se menyn": "Menu", "Om oss": "About us", "Cucina povera betyder fattigmansköket – Italiens konst att göra något fantastiskt av det enkla. Vi har en särskild plats i hjärtat för Rom.": "Cucina povera means “poor kitchen” – Italy’s art of making something wonderful from simple things. Rome has a special place in our hearts.", "Meny": "Menu", "Välj kväll eller lunch – lunchen serveras vardagar 11.30–16.": "Pick dinner or lunch – lunch is served weekdays 11.30–16.", "Fråga gärna personalen om allergener. Glutenfri pasta finns.": "Please ask our staff about allergens. Gluten-free pasta available.", "Hitta hit": "Find us", "Köket stänger en timme innan restaurangen. Finns inte tiden ni vill ha? Det finns alltid platser för drop in.": "The kitchen closes an hour before the restaurant. No table at your time? There are always drop-in seats.", "Boka bord, kom förbi på drop in eller beställ hem.": "Book a table, drop in or order in.", "Instagram": "Instagram"};</script><script src="../sv-en.js"></script>
+</body>
+</html>

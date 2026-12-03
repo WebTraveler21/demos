@@ -284,6 +284,8 @@ footer .sis{grid-column:1/-1;border-top:1px solid #222;padding-top:20px;margin-t
 @media(max-width:1000px){.fam .fgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.fam .fgrid{grid-template-columns:1fr}.fc{min-height:0}}
 .glink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.glink:hover{opacity:.75}.ar{font-size:.85em;margin-left:4px;opacity:.7}
+.lc .dl{color:var(--ink);margin-top:14px}.lc .dl a:first-of-type{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.dl span{width:100%;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.dl a{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:.85rem;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -502,9 +504,9 @@ document.querySelectorAll('#where button').forEach(b=>b.onclick=()=>{where=b.dat
 /* locations: hours from taameya.se */
 const VS={1:[11,20.5],2:[11,20.5],3:[11,21],4:[11,21],5:[11,21],6:[11,21],0:[11,16.5]};
 const LOC=[
- {area:"Vasastan",addr:"Tegnérgatan 18, 113 58 Stockholm",map:"https://g.co/kgs/o3By7F6",H:VS,tel:"+46709658123",telT:"070-965 81 23"},
- {area:"City",areaEn:"City",addr:"Hamngatan 37 (Gallerian), 111 53 Stockholm",map:"https://g.co/kgs/5zu83z3",H:{1:[11,19.5],2:[11,19.5],3:[11,19.5],4:[11,19.5],5:[11,19.5],6:[11,18.5],0:[11,18.5]}},
- {area:"Södermalm",addr:"Folkungagatan 63, 116 22 Stockholm",map:"https://www.google.com/maps/search/?api=1&query=Ta%27ameya+Falafel+Folkungagatan+63+Stockholm",H:VS,room:true}
+ {area:"Vasastan",addr:"Tegnérgatan 18, 113 58 Stockholm",map:"https://g.co/kgs/o3By7F6",H:VS,tel:"+46709658123",telT:"070-965 81 23",dl:{wolt:'https://wolt.com/sv/swe/stockholm/restaurant/taameya-falafel-tegnergatan',foodora:'https://www.foodora.se/restaurant/mgs0/taameya-tegnergatan',uber:'https://www.ubereats.com/se/store/taameya-vasastan/5sUHd6NqRC-cnQhKCfGLPA'}},
+ {area:"City",areaEn:"City",addr:"Hamngatan 37 (Gallerian), 111 53 Stockholm",map:"https://g.co/kgs/5zu83z3",H:{1:[11,19.5],2:[11,19.5],3:[11,19.5],4:[11,19.5],5:[11,19.5],6:[11,18.5],0:[11,18.5]},dl:{wolt:'https://wolt.com/sv/swe/stockholm/restaurant/taameya-gallerian',foodora:'https://www.foodora.se/restaurant/p76q/taameya-gallerian',uber:'https://www.ubereats.com/se/store/taameya-gallerian/m2YBdAbKU7-yg5DT91RRDg'}},
+ {area:"Södermalm",addr:"Folkungagatan 63, 116 22 Stockholm",map:"https://www.google.com/maps/search/?api=1&query=Ta%27ameya+Falafel+Folkungagatan+63+Stockholm",H:VS,room:true,dl:{wolt:'https://wolt.com/sv/swe/stockholm/restaurant/taameya-folkungagatan',foodora:'https://www.foodora.se/restaurant/yueb/taameya-folkungagatan',uber:'https://www.ubereats.com/se/store/taameya-sodermalm/SOtIh6iTU0K5U8pGbcELFg'}}
 ];
 const fmt=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return h+(m?':'+String(m).padStart(2,'0'):':00')};
 const now=new Date(),wd=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
@@ -512,9 +514,10 @@ function stat(H){const[o,c]=H[wd],en=EN_();if(hr>=o&&hr<c)return[1,en?'Open now 
 function rows(H){const en=EN_(),D=en?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']:['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
  const g=[];[1,2,3,4,5,6,0].forEach((d,i)=>{const t=fmt(H[d][0])+'–'+fmt(H[d][1]);const L=g[g.length-1];if(L&&L.t===t){L.to=i;L.ds.push(d)}else g.push({from:i,to:i,t,ds:[d]})});
  return g.map(x=>`<tr${x.ds.includes(wd)?' class="today"':''}><td>${x.from===x.to?D[x.from]:D[x.from].slice(0,3)+'–'+D[x.to].slice(0,3)}</td><td>${x.t}</td></tr>`).join('')}
+const DLR=(d,en)=>d?`<div class="dl"><span>${en?'Pick up or delivery':'Hämta eller hemleverans'}</span><a href="https://taameya.qopla.com/" target="_blank" rel="noopener">${en?'Pre-order & pick up':'Förbeställ & hämta'}</a>${d.wolt?`<a href="${d.wolt}" target="_blank" rel="noopener">Wolt</a>`:''}${d.foodora?`<a href="${d.foodora}" target="_blank" rel="noopener">Foodora</a>`:''}${d.uber?`<a href="${d.uber}" target="_blank" rel="noopener">Uber Eats</a>`:''}</div>`:'';
 function renderLoc(){const en=EN_();
  document.getElementById('chips').innerHTML=LOC.map(l=>{const[s,t]=stat(l.H);return`<a class="loc-chip" href="#hitta"><span class="dot${s?'':' closed'}"></span><b>${l.area}</b> ${t}</a>`}).join('');
- document.getElementById('lgrid').innerHTML=LOC.map(l=>{const[s,t]=stat(l.H);return`<div class="lc"><div class="area">${l.area}</div><div class="addr">${en?l.addr.replace('(Gallerian)','(Gallerian mall)'):l.addr}</div><div class="st"><span class="dot${s?'':' closed'}"></span>${t}</div>${l.room?`<div class="extra">${en?'+ Chambre Séparée for up to 20 guests':'+ Chambre Séparée för upp till 20 pers'}</div>`:''}<table>${rows(l.H)}</table><div class="acts"><a class="btn btn-ink" href="${l.map}" target="_blank" rel="noopener">${en?'Directions':'Vägbeskrivning'}</a>${l.tel?`<a class="btn btn-line" href="tel:${l.tel}">${en?'Call':'Ring'}</a>`:''}</div></div>`}).join('')}
+ document.getElementById('lgrid').innerHTML=LOC.map(l=>{const[s,t]=stat(l.H);return`<div class="lc"><div class="area">${l.area}</div><div class="addr">${en?l.addr.replace('(Gallerian)','(Gallerian mall)'):l.addr}</div><div class="st"><span class="dot${s?'':' closed'}"></span>${t}</div>${l.room?`<div class="extra">${en?'+ Chambre Séparée for up to 20 guests':'+ Chambre Séparée för upp till 20 pers'}</div>`:''}<table>${rows(l.H)}</table><div class="acts"><a class="btn btn-ink" href="${l.map}" target="_blank" rel="noopener">${en?'Directions':'Vägbeskrivning'}</a>${l.tel?`<a class="btn btn-line" href="tel:${l.tel}">${en?'Call':'Ring'}</a>`:''}</div>${DLR(l.dl,en)}</div>`}).join('')}
 document.getElementById('chips').setAttribute('data-notl','');document.getElementById('lgrid').setAttribute('data-notl','');
 show();renderLoc();
 window.onLang=()=>{show();renderLoc()};
