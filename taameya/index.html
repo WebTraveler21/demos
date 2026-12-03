@@ -500,10 +500,10 @@ seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{prot=b.dataset.p;show()
 document.querySelectorAll('#where button').forEach(b=>b.onclick=()=>{where=b.dataset.w;whereR()});
 
 /* locations: hours from taameya.se */
-const VS={1:[11,20.5],2:[11,20.5],3:[11,21],4:[11,21],5:[11,21],6:[12,21],0:[12,16.5]};
+const VS={1:[11,20.5],2:[11,20.5],3:[11,21],4:[11,21],5:[11,21],6:[11,21],0:[11,16.5]};
 const LOC=[
  {area:"Vasastan",addr:"Tegnérgatan 18, 113 58 Stockholm",map:"https://g.co/kgs/o3By7F6",H:VS,tel:"+46709658123",telT:"070-965 81 23"},
- {area:"City",areaEn:"City",addr:"Hamngatan 37 (Gallerian), 111 53 Stockholm",map:"https://g.co/kgs/5zu83z3",H:{1:[11,20],2:[11,20],3:[11,20],4:[11,20],5:[11,20],6:[12,18.5],0:[12,18.5]}},
+ {area:"City",areaEn:"City",addr:"Hamngatan 37 (Gallerian), 111 53 Stockholm",map:"https://g.co/kgs/5zu83z3",H:{1:[11,20],2:[11,20],3:[11,20],4:[11,20],5:[11,20],6:[11,18.5],0:[11,18.5]}},
  {area:"Södermalm",addr:"Folkungagatan 63, 116 22 Stockholm",map:"https://www.google.com/maps/search/?api=1&query=Ta%27ameya+Falafel+Folkungagatan+63+Stockholm",H:VS,room:true}
 ];
 const fmt=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return h+(m?':'+String(m).padStart(2,'0'):':00')};
