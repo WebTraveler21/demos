@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ta'ameya – Egyptisk falafel på favabönor | Vasastan · Gallerian · Södermalm</title>
+<meta name="description" content="Ta'ameya – egyptisk falafel på favabönor, pita, bowls och grillad kyckling. Tegnérgatan 18, Gallerian och Folkungagatan 63 i Stockholm.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="../taameya/img/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--card:#fffdf8;--ink:#141210;--mut:#6b645b;--line:#e3dbcd;--herb:#3d6b29;--herbL:#dfe8cf;--chili:#e0602a;--cab:#9d2457;--r1:14px;--r2:28px;--ease:cubic-bezier(.23,1,.32,1);
+--disp:"Bricolage Grotesque",system-ui,sans-serif;--text:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:150px}
+body{font-family:var(--text);background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
+.demobar{background:var(--ink);color:#f4efe6;font:500 .8rem/1.4 var(--text);text-align:center;padding:8px 14px}
+.demobar a{color:#cfe3a8;font-weight:700}
+
+/* sticky shop bar */
+.bar{position:sticky;top:0;z-index:60;background:rgba(244,239,230,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.bar .logo{height:30px;width:auto}
+.shops{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-left:auto}
+.shops button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font:700 .85rem var(--text);display:flex;align-items:center;gap:7px;min-height:28px;transition:background .2s,color .2s}
+.shops button[aria-pressed=true]{background:var(--ink);color:#f4efe6}
+.dot{width:8px;height:8px;border-radius:50%;background:#4caf50;flex:none}.dot.off{background:#c9bfb1}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;font:700 12px/1 var(--text)}
+.lang button{all:unset;cursor:pointer;padding:6px 9px;border-radius:999px}.lang button[aria-pressed=true]{background:var(--herb);color:#fff}
+.status{font:500 .85rem var(--text);color:var(--mut);white-space:nowrap}
+.status b{color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:700 1rem var(--text);text-decoration:none;border:2px solid var(--ink);transition:transform .15s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn.k{background:var(--ink);color:#f4efe6}.btn.o{background:transparent}
+@media(hover:hover){.btn.k:hover{background:var(--herb);border-color:var(--herb)}.btn.o:hover{background:var(--ink);color:#f4efe6}}
+
+/* hero */
+.hero{padding:56px 0 96px}
+.hgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:700 .78rem var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--herb)}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(3rem,6.6vw,5.6rem);margin:20px 0 24px}
+.hero h1 .g{color:var(--herb)}
+.hero h1 .ar{font-family:"Geeza Pro","Noto Naskh Arabic",serif;font-weight:700;color:var(--chili);font-size:.62em;letter-spacing:0;display:inline-block;transform:translateY(-.08em)}
+.hero .lead{font-size:1.15rem;color:var(--mut);max-width:44ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.today{margin-top:32px;display:flex;gap:16px;align-items:center;padding:16px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r1);max-width:440px}
+.today .big{font:800 1.5rem/1 var(--disp)}
+.today small{display:block;color:var(--mut);font-size:.85rem}
+.stack{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:14px}
+.stack figure{border-radius:var(--r2);overflow:hidden;position:relative;background:#ddd}
+.stack img{width:100%;height:100%;object-fit:cover}
+.stack .a{grid-row:span 2;aspect-ratio:3/4.4}
+.stack .b,.stack .c{aspect-ratio:4/3.6}
+.stack figcaption{position:absolute;left:12px;bottom:12px;background:var(--card);border-radius:999px;padding:5px 12px;font:700 .78rem var(--text)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.in{opacity:1;transform:none}
+
+/* strip of three facts */
+.facts{background:var(--herb);color:#f4efe6}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.facts div{padding:32px 24px;border-left:1px solid rgba(255,255,255,.18)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:800 1.35rem/1.1 var(--disp);margin-bottom:6px}
+.facts span{font-size:.95rem;opacity:.85}
+
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:40px;flex-wrap:wrap}
+.head h2{font-size:clamp(2.4rem,4.6vw,3.8rem)}
+.head p{max-width:42ch;color:var(--mut)}
+.kick{font:700 .78rem var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--chili);display:block;margin-bottom:12px}
+
+/* menu board */
+.board{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);display:grid;grid-template-columns:1fr auto;gap:8px 20px;padding:28px;position:relative}
+.dish.ph{grid-template-columns:132px 1fr auto}
+.dish .im{grid-row:span 2;width:132px;height:132px;border-radius:18px;overflow:hidden}
+.dish .im img{width:100%;height:100%;object-fit:cover}
+.dish h3{font-size:1.9rem}
+.dish .tag{display:inline-block;margin-left:8px;transform:translateY(-.3em);background:var(--herbL);color:var(--herb);font:700 .7rem var(--text);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.dish .ing{grid-column:1/-1;color:var(--mut);font-size:.93rem}
+.dish.ph .ing{grid-column:2/-1}
+.prices{display:flex;gap:18px;text-align:right}
+.prices div{font:800 1.5rem/1 var(--disp);font-variant-numeric:tabular-nums}
+.prices small{display:block;font:700 .66rem var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.prices .k{color:var(--chili)}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:24px 28px}
+.col h4{font:800 1.2rem var(--disp);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.row:last-child{border-bottom:0}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin-top:16px;color:var(--mut);font-size:.9rem}
+.lunch{display:flex;gap:12px;align-items:center;margin-top:16px;padding:18px 24px;border-radius:var(--r2);background:var(--chili);color:#fff;font-weight:500}
+.lunch b{font:800 1.3rem var(--disp)}
+
+/* photo band */
+.band{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;padding:0 24px;max-width:1400px;margin:0 auto}
+.band figure{border-radius:var(--r2);overflow:hidden;aspect-ratio:4/3.2}
+.band img{width:100%;height:100%;object-fit:cover}
+
+/* shops */
+.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.shop{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:28px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s,box-shadow .2s}
+.shop.sel{border-color:var(--ink);box-shadow:0 18px 40px -26px rgba(20,18,16,.5)}
+.shop h3{font-size:1.8rem}
+.shop .ad{color:var(--mut)}
+.shop .st{display:flex;align-items:center;gap:8px;font-weight:700}
+.shop table{width:100%;border-collapse:collapse;font-size:.92rem}
+.shop td{padding:6px 0;border-bottom:1px dashed var(--line)}.shop td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.shop tr.now td{font-weight:700;color:var(--herb)}
+.shop .x{font-size:.85rem;color:var(--mut)}
+.shop .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.shop .acts .btn{min-height:44px;padding:0 18px;font-size:.9rem}
+.kn{margin-top:16px;color:var(--mut);font-size:.9rem}
+
+/* reviews */
+.rev{background:var(--ink);color:#f4efe6}
+.rev .big{font:800 clamp(2.6rem,6vw,5rem)/1 var(--disp);letter-spacing:-.03em;max-width:16ch}
+.rev .big a{text-decoration:none}
+.rev .who{margin-top:16px;color:#b9b0a3}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.q{border-top:1px solid #3a3530;padding-top:18px;font-size:.95rem;color:#ddd5c9}
+.q a{display:block;margin-top:10px;color:#cfe3a8;font-weight:700;text-decoration:none;font-size:.85rem}
+.scores{display:flex;gap:40px;margin-top:56px;flex-wrap:wrap}
+.scores b{display:block;font:800 2.6rem/1 var(--disp);color:#cfe3a8}
+.scores span{color:#b9b0a3;font-size:.9rem}
+
+/* two cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two .c{border-radius:var(--r2);padding:40px;display:flex;flex-direction:column;gap:16px;min-height:320px}
+.two .c1{background:var(--cab);color:#fff}.two .c2{background:var(--herbL);color:var(--ink)}
+.two h3{font-size:2.2rem}
+.two .chips{display:flex;flex-wrap:wrap;gap:8px}
+.two .chips span{border:1px solid currentColor;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;opacity:.9}
+.two .btn{align-self:flex-start;margin-top:auto}
+.two .c1 .btn{border-color:#fff;color:#fff}
+@media(hover:hover){.two .c1 .btn:hover{background:#fff;color:var(--cab)}}
+
+/* family */
+.fam .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fam a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:28px;transition:border-color .2s}
+@media(hover:hover){.fam a:hover{border-color:var(--ink)}}
+.fam a b{display:block;font:800 1.4rem var(--disp);margin-bottom:6px}
+.fam a span{color:var(--mut);font-size:.93rem}
+footer{border-top:1px solid var(--line);padding:56px 0 120px;font-size:.92rem;color:var(--mut)}
+footer .wrap{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:24px}
+footer b{display:block;color:var(--ink);margin-bottom:6px}
+footer img{height:28px;width:auto;margin-bottom:12px}
+.mbar{display:none}
+
+@media(max-width:960px){
+ .hgrid,.two{grid-template-columns:1fr}
+ .board,.shopgrid,.more,.fam .grid{grid-template-columns:1fr}
+ .qs{grid-template-columns:1fr 1fr}
+ .band{grid-template-columns:1fr 1fr}.band figure:first-child{grid-column:span 2}
+ .bar .status{display:none}
+ footer .wrap{grid-template-columns:1fr 1fr}
+ .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,239,230,.96);border-top:1px solid var(--line)}
+ .mbar .btn{min-height:48px}
+}
+@media(max-width:600px){
+ html{font-size:14.5px;scroll-padding-top:170px}
+ .demobar{font-size:11px;padding:6px 10px}
+ .wrap{padding:0 16px}
+ section{padding:64px 0}
+ .bar .wrap{flex-wrap:wrap;gap:8px 12px;padding-top:10px;padding-bottom:10px}
+ .bar .logo{height:24px}
+ .shops{order:3;width:100%;margin-left:0;justify-content:space-between}
+ .shops button{flex:1;justify-content:center;padding:8px 6px;font-size:.8rem}
+ .lang{margin-left:auto}
+ .hero{padding:32px 0 64px}
+ .hero h1{font-size:2.9rem}
+ .facts .wrap{grid-template-columns:1fr}.facts div{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:20px 0}.facts div:first-child{border-top:0}
+ .dish,.dish.ph{grid-template-columns:1fr auto;padding:20px}
+ .dish .im{grid-column:1/-1;grid-row:auto;width:100%;height:180px}
+ .dish.ph .ing{grid-column:1/-1}
+ .dish h3{font-size:1.6rem}
+ .prices div{font-size:1.25rem}
+ .qs{grid-template-columns:1fr}
+ .two .c{padding:28px}
+ .band{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="demobar">✨ <span data-t>Förslag på ny hemsida för Ta'ameya – version 2, gjord av</span> <a href="https://thenordlights.com" target="_blank" rel="noopener">Nordlights</a> · <a href="../taameya/" data-t>Se version 1</a></div>
+
+<div class="bar">
+  <div class="wrap">
+    <a href="#top" aria-label="Ta'ameya"><img class="logo" src="../taameya/img/logo-ink.svg" alt="Ta'ameya"></a>
+    <span class="status" id="status" data-notl></span>
+    <div class="shops" id="shops" role="group" aria-label="Restaurang" data-notl></div>
+    <span class="lang" translate="no"><button type="button" data-l="sv" aria-pressed="true">SV</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <span class="eyebrow rv" data-t>Falafel & grill · Stockholm</span>
+      <h1 class="rv"><span data-t>Egyptisk falafel</span> <span class="g" data-t>på favabönor.</span> <span class="ar" lang="ar" aria-hidden="true">طعمية</span></h1>
+      <p class="lead rv" data-t>Ta'ameya är Egyptens egen falafel – krispig utanpå, mjuk inuti. Med nybakad pita, hummus och grillad kyckling.</p>
+      <div class="ctas rv"><a class="btn k" href="https://taameya.qopla.com/" target="_blank" rel="noopener" data-t>Beställ online</a><a class="btn o" href="#meny" data-t>Se menyn</a></div>
+      <div class="today rv" id="today" data-notl></div>
+    </div>
+    <div class="stack rv">
+      <figure class="a"><img src="../taameya/img/bowl.jpg" alt="Bowl med ta'ameya, muhammara, hummus och syrad rödkål" fetchpriority="high"><figcaption>Bowl</figcaption></figure>
+      <figure class="b"><img src="../taameya/img/pita2.jpg" alt="Pita med ta'ameya och örter"><figcaption>Pita</figcaption></figure>
+      <figure class="c"><img src="../taameya/img/hummus.jpg" alt="Hummus med nybakad pita"><figcaption>Hummus</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div><b data-t>Favabönor, inte kikärtor</b><span data-t>Den klassiska egyptiska sorten – som i Kairo.</span></div>
+    <div><b data-t>Pita i toppklass</b><span data-t>”Brödet är toppklass”, skriver våra gäster.</span></div>
+    <div><b data-t>Nästan alla kan äta</b><span data-t>Bowlen är vegansk utan ost och glutenfri utan bröd.</span></div>
+  </div>
+</div>
+
+<section id="meny">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kick" data-t>Menyn</span><h2 data-t>Samma meny. Rätt priser.</h2></div><p id="menunote" data-notl></p></div>
+    <div class="board" id="board" data-notl></div>
+    <div class="lunch rv" data-notl id="lunch"></div>
+    <div class="more" id="more" data-notl></div>
+    <p class="note" data-t>Priserna gäller i restaurangen. Beställer du via app kan priserna skilja sig.</p>
+  </div>
+</section>
+
+<div class="band">
+  <figure class="rv"><img src="../taameya/img/bowl2.jpg" alt="Bowl med ta'ameya, tomat, gurka och hummus" loading="lazy"></figure>
+  <figure class="rv"><img src="../taameya/img/bread.jpg" alt="Nybakat pitabröd" loading="lazy"></figure>
+  <figure class="rv"><img src="../taameya/img/inside.jpg" alt="Restaurangen inifrån" loading="lazy"></figure>
+</div>
+
+<section id="hitta">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kick" data-t>Hitta hit</span><h2 data-t>Tre ställen. Samma falafel.</h2></div><p data-t>Öppettiderna nedan är de som gäller just nu – dagens rad är markerad.</p></div>
+    <div class="shopgrid" id="shopgrid" data-notl></div>
+    <p class="kn" data-t>Köket stänger 30 minuter före stängning.</p>
+  </div>
+</section>
+
+<section class="rev">
+  <div class="wrap">
+    <span class="kick" style="color:#cfe3a8" data-t>Omdömen</span>
+    <p class="big rv"><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21veGRWZzFlSE5xTFhGME5ESmZURTV4UW1aUWQzYxAB!2m1!1s0x0:0xe8ba8a4d813c0f49" target="_blank" rel="noopener" data-t>”Sveriges godaste falafel.”</a></p>
+    <p class="who" data-t>— Anton, Google</p>
+    <div class="qs">
+      <div class="q rv"><span data-t>”Falafel är nästan alltid en besvikelse i Europa – men inte här! Smakrik, aromatisk och inte torr.”</span><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2twcFMyZExNUzF2V2tOS2JEQjJPV1pLY1hGMmJIYxAB!2m1!1s0x0:0xe8ba8a4d813c0f49" target="_blank" rel="noopener" data-t>Manuel, Google (översatt) ↗</a></div>
+      <div class="q rv"><span data-t>”Krispig utanpå och mjuk inuti. En av mina favoritfalaflar – med toum, vitlökssåsen.”</span><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2pacVlraHZaSFZHVEROcVgzQlFVVk42TkdGR2JYYxAB!2m1!1s0x0:0xe8ba8a4d813c0f49" target="_blank" rel="noopener" data-t>Tayeb, Google (översatt) ↗</a></div>
+      <div class="q rv"><span data-t>”Har aldrig ätit så god falafel! Utmärkt mat, fantastisk service och härlig stämning.”</span><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tGME0xSk9aV0ZVTldaWlJuRkhjREZpVkVFNVVXYxAB!2m1!1s0x0:0xe8ba8a4d813c0f49" target="_blank" rel="noopener" data-t>Lisen, Google ↗</a></div>
+      <div class="q rv"><span data-t>”Supergott! Otrolig kyckling och riktigt bra mat. Brödet är toppklass.”</span><a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21ZMGVsSnJhMUoyTVdFd2IwNTJSVnA2V1ZsaGNuYxAB!2m1!1s0x0:0xe8ba8a4d813c0f49" target="_blank" rel="noopener" data-t>Hantverkarn, Google ↗</a></div>
+    </div>
+    <div class="scores"><div><b>4,7</b><span data-t>Södermalm · 174 omdömen</span></div><div><b>4,5</b><span data-t>Vasastan · 512 omdömen</span></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div class="c c1 rv">
+      <span class="kick" style="color:#ffd3e3" data-t>Södermalm · upp till 20 gäster</span>
+      <h3>Chambre Séparée</h3>
+      <p data-t>Vår mysiga källarlokal på Folkungagatan – perfekt för middag med vänner eller familj. Vegetarisk meze att dela, småplock, snacks och en god efterrätt.</p>
+      <div class="chips"><span data-t>Öl & vin</span><span data-t>Cocktails & bubbel</span><span data-t>Egen högtalare</span><span data-t>Dekorera som ni vill</span></div>
+      <a class="btn" href="mailto:hello@taameya.se?subject=Chambre%20S%C3%A9par%C3%A9e" data-t>Boka lokalen</a>
+    </div>
+    <div class="c c2 rv">
+      <span class="kick" style="color:var(--herb)" data-t>Event & kontorslunch</span>
+      <h3>Catering</h3>
+      <p data-t>Från stora evenemang till lunchen inför mötet. Det fina med vår mat är att nästan alla kan äta den – nyttig, vegansk och riktigt god.</p>
+      <div class="chips"><span data-t>Veganskt</span><span data-t>Glutenfritt utan bröd</span><span data-t>Stora & små grupper</span></div>
+      <a class="btn k" href="mailto:hello@taameya.se?subject=Catering" data-t>Fråga om catering</a>
+    </div>
+  </div>
+</section>
+
+<section class="fam" style="padding-top:0">
+  <div class="wrap">
+    <div class="head rv"><div><span class="kick" data-t>Från samma gäng</span><h2 data-t>Våra andra ställen.</h2></div></div>
+    <div class="grid">
+      <a class="rv" href="../cucina-povera/"><b>Cucina Povera</b><span data-t>Romersk focaccia, färsk pasta och tunna, krispiga pizzor.</span></a>
+      <a class="rv" href="../rolling-bagels/"><b>The Rolling Bagels</b><span data-t>New York-bagels, juice och kaffe på Odengatan.</span></a>
+      <a class="rv" href="../danderyds-saluhall/"><b>Danderyds Saluhall & Bageri</b><span data-t>Bageri, saluhall och restaurang under samma tak.</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img src="../taameya/img/logo-ink.svg" alt="Ta'ameya"><br><a href="https://www.instagram.com/taameyafalafel" target="_blank" rel="noopener">@taameyafalafel</a><br><a href="mailto:hello@taameya.se">hello@taameya.se</a></div>
+    <div><b>Vasastan</b>Tegnérgatan 18<br>113 58 Stockholm<br><a href="tel:+46709658123">070-965 81 23</a></div>
+    <div><b>City (Gallerian)</b>Hamngatan 37<br>111 53 Stockholm</div>
+    <div><b>Södermalm</b>Folkungagatan 63<br>116 22 Stockholm</div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn o" href="#hitta" data-t>Hitta hit</a><a class="btn k" href="https://taameya.qopla.com/" target="_blank" rel="noopener" data-t>Beställ online</a></div>
+
+<script>
+const VS={1:[11,20.5],2:[11,20.5],3:[11,21],4:[11,21],5:[11,21],6:[11,21],0:[11,16.5]};
+const SHOPS=[
+ {k:'vs',name:'Vasastan',addr:'Tegnérgatan 18, 113 58 Stockholm',map:'https://g.co/kgs/o3By7F6',H:VS,tel:['+46709658123','070-965 81 23'],beer:1},
+ {k:'ga',name:'Gallerian',addr:'Hamngatan 37 (Gallerian), 111 53 Stockholm',map:'https://g.co/kgs/5zu83z3',H:{1:[11,20],2:[11,20],3:[11,20],4:[11,20],5:[11,20],6:[11,18.5],0:[11,18.5]},beer:0,x:['Inne i Gallerian – vi stänger när gallerian stänger.','Inside the Gallerian mall – we close when the mall closes.']},
+ {k:'so',name:'Södermalm',addr:'Folkungagatan 63, 116 22 Stockholm',map:'https://www.google.com/maps/search/?api=1&query=Ta%27ameya+Falafel+Folkungagatan+63+Stockholm',H:VS,beer:1,x:['+ Chambre Séparée för upp till 20 gäster','+ Chambre Séparée for up to 20 guests']}];
+const ING={sv:{hummus:'hummus',tahini:'tahini',sallad:'sallad',vitkal:'vitkål',gurka:'gurka',rodkal:'syrad rödkål',saltgurka:'saltgurka',lok:'lök',muh:'muhammara',shatta:'shatta',ris:'ris',pommes:'pommes',tomat:'tomat',yog:'yoghurtsås',rp:'ris eller pommes'},en:{hummus:'hummus',tahini:'tahini',sallad:'salad',vitkal:'white cabbage',gurka:'cucumber',rodkal:'pickled red cabbage',saltgurka:'pickles',lok:'onion',muh:'muhammara',shatta:'shatta',ris:'rice',pommes:'fries',tomat:'tomato',yog:'yoghurt sauce',rp:'rice or fries'}};
+const PLATE=['sallad','vitkal','gurka','tomat','lok','saltgurka','yog','muh','shatta'];
+const DISH=[
+ {sv:'Pita',en:'Pita',f:145,k:160,img:'pita2.jpg',ing:['hummus','tahini','sallad','vitkal','gurka','rodkal','saltgurka','muh','shatta']},
+ {sv:'Bowl',en:'Bowl',f:155,k:165,img:'bowl.jpg',pita:1,ing:['hummus','sallad','vitkal','gurka','rodkal','saltgurka','lok','muh','shatta']},
+ {sv:'Ristallrik',en:'Rice plate',f:155,k:155,pita:1,ing:['ris',...PLATE]},
+ {sv:'Pommestallrik',en:'Fries plate',f:155,k:165,pita:1,from13:1,ing:['pommes',...PLATE]},
+ {sv:'Kids-tallrik',en:'Kids plate',f:85,k:95,ing:['rp','yog','sallad']}];
+const EXTRA=[
+ {sv:'Tillägg',en:'Add-ons',rows:[['Fetaost & olivröra','Feta & olive spread',15],['Halloumi','Halloumi',20],['Grillad aubergine','Grilled aubergine',12],['Lök','Onion',5],['Toum (vitlökssås)','Toum (garlic sauce)',10],['Falafel 3 st','Falafel 3 pcs',20]]},
+ {sv:'Sides',en:'Sides',rows:[["Ta'ameya 6 st","Ta'ameya 6 pcs",40],['Pommes frites','French fries',39],['Pitabröd','Pita bread',35],['Liten hummus med pita','Small hummus with pita',75],['Dippsås','Dip',18],['Mazarin med pistage','Pistachio mazarin',45]]},
+ {sv:'Dryck',en:'Drinks',rows:[['Läsk','Soft drink',29],['Lemonad','Lemonade',39],['Öl','Beer',null,'beer']]}];
+const EN={
+"Förslag på ny hemsida för Ta'ameya – version 2, gjord av":"Proposal for a new Ta'ameya website – version 2, made by","Se version 1":"See version 1",
+"Falafel & grill · Stockholm":"Falafel & grill · Stockholm","Egyptisk falafel":"Egyptian falafel","på favabönor.":"made from fava beans.",
+"Ta'ameya är Egyptens egen falafel – krispig utanpå, mjuk inuti. Med nybakad pita, hummus och grillad kyckling.":"Ta'ameya is Egypt's own falafel – crispy outside, soft inside. With freshly baked pita, hummus and grilled chicken.",
+"Beställ online":"Order online","Se menyn":"See the menu","Favabönor, inte kikärtor":"Fava beans, not chickpeas","Den klassiska egyptiska sorten – som i Kairo.":"The classic Egyptian kind – just like in Cairo.",
+"Pita i toppklass":"Top-class pita","”Brödet är toppklass”, skriver våra gäster.":"“The bread is top class,” our guests write.","Nästan alla kan äta":"Almost everyone can eat it","Bowlen är vegansk utan ost och glutenfri utan bröd.":"The bowl is vegan without cheese and gluten-free without bread.",
+"Menyn":"The menu","Samma meny. Rätt priser.":"One menu. The right prices.","Priserna gäller i restaurangen. Beställer du via app kan priserna skilja sig.":"Prices apply in the restaurant. Ordering through an app, prices may differ.",
+"Hitta hit":"Find us","Tre ställen. Samma falafel.":"Three places. Same falafel.","Öppettiderna nedan är de som gäller just nu – dagens rad är markerad.":"These are the current opening hours – today's row is highlighted.","Köket stänger 30 minuter före stängning.":"The kitchen closes 30 minutes before closing time.",
+"Omdömen":"Reviews","”Sveriges godaste falafel.”":"“Sweden's tastiest falafel.”","— Anton, Google":"— Anton, Google (translated)",
+"”Falafel är nästan alltid en besvikelse i Europa – men inte här! Smakrik, aromatisk och inte torr.”":"“I feel like falafel is nearly always a disappointment in Europe – but not here! Delicious, flavourful, aromatic and not dry.”",
+"”Krispig utanpå och mjuk inuti. En av mina favoritfalaflar – med toum, vitlökssåsen.”":"“Crisp on the outside and soft inside. One of my favourite falafels – with toum, the garlic sauce.”",
+"”Har aldrig ätit så god falafel! Utmärkt mat, fantastisk service och härlig stämning.”":"“I've never had falafel this good! Excellent food, fantastic service and a lovely atmosphere.”",
+"”Supergott! Otrolig kyckling och riktigt bra mat. Brödet är toppklass.”":"“Super tasty! Incredible chicken and really good food. The bread is top class.”",
+"Manuel, Google (översatt) ↗":"Manuel, Google ↗","Tayeb, Google (översatt) ↗":"Tayeb, Google ↗","Lisen, Google ↗":"Lisen, Google (translated) ↗","Hantverkarn, Google ↗":"Hantverkarn, Google (translated) ↗",
+"Södermalm · 174 omdömen":"Södermalm · 174 reviews","Vasastan · 512 omdömen":"Vasastan · 512 reviews",
+"Södermalm · upp till 20 gäster":"Södermalm · up to 20 guests","Vår mysiga källarlokal på Folkungagatan – perfekt för middag med vänner eller familj. Vegetarisk meze att dela, småplock, snacks och en god efterrätt.":"Our cosy cellar room on Folkungagatan – perfect for dinner with friends or family. Vegetarian meze to share, small bites, snacks and a lovely dessert.",
+"Öl & vin":"Beer & wine","Cocktails & bubbel":"Cocktails & bubbles","Egen högtalare":"Your own speaker","Dekorera som ni vill":"Decorate as you like","Boka lokalen":"Book the room",
+"Event & kontorslunch":"Events & office lunch","Från stora evenemang till lunchen inför mötet. Det fina med vår mat är att nästan alla kan äta den – nyttig, vegansk och riktigt god.":"From big events to lunch before the meeting. The great thing about our food is that almost everyone can eat it – healthy, vegan and really tasty.",
+"Veganskt":"Vegan","Glutenfritt utan bröd":"Gluten-free without bread","Stora & små grupper":"Big & small groups","Fråga om catering":"Ask about catering",
+"Från samma gäng":"From the same crew","Våra andra ställen.":"Our other places.","Romersk focaccia, färsk pasta och tunna, krispiga pizzor.":"Roman focaccia, fresh pasta and thin, crispy pizzas.",
+"New York-bagels, juice och kaffe på Odengatan.":"New York bagels, juice and coffee on Odengatan.","Bageri, saluhall och restaurang under samma tak.":"Bakery, food hall and restaurant under one roof.",
+"Bowl med ta'ameya, muhammara, hummus och syrad rödkål":"Bowl with ta'ameya, muhammara, hummus and pickled red cabbage","Pita med ta'ameya och örter":"Pita with ta'ameya and herbs","Hummus med nybakad pita":"Hummus with freshly baked pita",
+"Bowl med ta'ameya, tomat, gurka och hummus":"Bowl with ta'ameya, tomato, cucumber and hummus","Nybakat pitabröd":"Freshly baked pita bread","Restaurangen inifrån":"Inside the restaurant"};
+let lang='sv',shop='vs';
+try{const q=new URLSearchParams(location.search);const l=q.get('lang'),s=localStorage.getItem('nlLang');lang=(l==='sv'||l==='en')?l:(s==='sv'||s==='en')?s:(/^sv/i.test(navigator.language||'')?'sv':'en');
+ const sp=q.get('shop')||localStorage.getItem('taShop');if(['vs','ga','so'].includes(sp))shop=sp}catch(e){}
+const en=()=>lang==='en';
+const tN=[...document.querySelectorAll('[data-t]')];tN.forEach(n=>n._sv=n.textContent.trim());
+const AT=[...document.querySelectorAll('img[alt]')].map(i=>[i,i.alt]);
+const fmt=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')};
+const now=new Date(),wd=now.getDay(),hr=now.getHours()+now.getMinutes()/60;
+function stat(S){const t=S.H[wd];if(t&&hr>=t[0]&&hr<t[1])return[1,(en()?'Open now · until ':'Öppet nu · till ')+fmt(t[1])];
+ if(t&&hr<t[0])return[0,(en()?'Opens today ':'Öppnar idag ')+fmt(t[0])];
+ const n=S.H[(wd+1)%7];return[0,(en()?'Closed · opens tomorrow ':'Stängt · öppnar imorgon ')+fmt(n[0])]}
+function rows(H){const D=en()?['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']:['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
+ const g=[];[1,2,3,4,5,6,0].forEach((d,i)=>{const t=fmt(H[d][0])+'–'+fmt(H[d][1]);const L=g[g.length-1];if(L&&L.t===t){L.to=i;L.ds.push(d)}else g.push({from:i,to:i,t,ds:[d]})});
+ return g.map(x=>`<tr${x.ds.includes(wd)?' class="now"':''}><td>${x.from===x.to?D[x.from]:D[x.from].slice(0,3)+'–'+D[x.to].slice(0,3)}</td><td>${x.t}</td></tr>`).join('')}
+function render(){const S=SHOPS.find(s=>s.k===shop),[o,t]=stat(S),L=en()?ING.en:ING.sv;
+ document.getElementById('shops').innerHTML=SHOPS.map(s=>{const[so]=stat(s);return`<button type="button" data-k="${s.k}" aria-pressed="${s.k===shop}"><span class="dot${so?'':' off'}"></span>${s.name}</button>`}).join('');
+ document.getElementById('status').innerHTML=`<b>${S.name}</b> · ${t}`;
+ document.getElementById('today').innerHTML=`<span class="dot${o?'':' off'}" style="width:12px;height:12px"></span><div><span class="big">${S.name}</span><small>${t} · ${S.addr.split(',')[0]}</small></div>`;
+ document.getElementById('menunote').textContent=en()?`Showing the menu for ${S.name}. Falafel or grilled chicken – pick your thing.`:`Visar menyn för ${S.name}. Falafel eller grillad kyckling – välj din grej.`;
+ document.getElementById('board').innerHTML=DISH.map(d=>`<div class="dish${d.img?' ph':''} rv in">${d.img?`<div class="im"><img src="../taameya/img/${d.img}" alt="${en()?d.en:d.sv}" loading="lazy"></div>`:''}
+  <h3>${en()?d.en:d.sv}${d.from13?`<span class="tag">${en()?'From 1 pm':'Från kl 13'}</span>`:''}</h3>
+  <div class="prices"><div><small>Falafel</small>${d.f}</div><div class="k"><small>${en()?'Chicken':'Kyckling'}</small>${d.k}</div></div>
+  <p class="ing">${d.ing.map(i=>L[i]).join(', ')}${d.pita?(en()?' · served with fresh pita':' · serveras med nybakad pita'):''}</p></div>`).join('');
+ document.getElementById('lunch').innerHTML=`<b>${en()?'Lunch deal':'Lunchdeal'}</b><span>${en()?'Bowl with falafel 145 kr · with chicken 155 kr':'Bowl med falafel 145 kr · med kyckling 155 kr'}</span>`;
+ document.getElementById('more').innerHTML=EXTRA.map(g=>`<div class="col"><h4>${en()?g.en:g.sv}</h4>${g.rows.filter(r=>!(r[3]==='beer'&&!S.beer)).map(r=>`<div class="row"><span>${en()?r[1]:r[0]}</span><b>${r[2]==null?(en()?'ask at the till':'fråga i kassan'):r[2]+' kr'}</b></div>`).join('')}${g.rows.some(r=>r[3]==='beer')&&!S.beer?`<div class="row" style="color:var(--mut)"><span>${en()?'No beer at Gallerian':'Ingen öl i Gallerian'}</span><b></b></div>`:''}</div>`).join('');
+ document.getElementById('shopgrid').innerHTML=SHOPS.map(s=>{const[so,st]=stat(s);return`<div class="shop${s.k===shop?' sel':''}"><h3>${s.name}</h3><div class="ad">${s.addr}</div><div class="st"><span class="dot${so?'':' off'}"></span>${st}</div><table>${rows(s.H)}</table>${s.x?`<div class="x">${s.x[en()?1:0]}</div>`:''}
+  <div class="acts"><a class="btn o" href="${s.map}" target="_blank" rel="noopener">${en()?'Directions':'Vägbeskrivning'}</a>${s.tel?`<a class="btn o" href="tel:${s.tel[0]}">${en()?'Call':'Ring'}</a>`:''}</div></div>`}).join('')}
+document.getElementById('shops').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shop=b.dataset.k;try{localStorage.setItem('taShop',shop)}catch(_){}render()});
+function apply(l){lang=l;document.documentElement.lang=l;
+ tN.forEach(n=>{n.textContent=l==='en'&&EN[n._sv]?EN[n._sv]:n._sv});AT.forEach(([i,a])=>i.alt=l==='en'&&EN[a]?EN[a]:a);
+ document.title=l==='en'?"Ta'ameya – Egyptian fava bean falafel | Vasastan · Gallerian · Södermalm":"Ta'ameya – Egyptisk falafel på favabönor | Vasastan · Gallerian · Södermalm";
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ try{localStorage.setItem('nlLang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+ render()}
+document.querySelector('.lang').onclick=e=>{const b=e.target.closest('button');if(b)apply(b.dataset.l)};
+apply(lang);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%5)*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
