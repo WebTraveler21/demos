@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2ebdf;--ink:#1d1b17;--muted:#6d6559;--line:#e0d5c3;--acc:#1f4a33;--accInk:#f2ebdf;--hl:#e4b44c;--hlInk:#1d1b17;--dark:#16231b;--darkInk:#efe7d8;--darkMuted:#a9b5a6;--navBg:rgba(242,235,223,.92);--navInk:#1d1b17;--segBg:#1f2f25;--segLine:#33473a;--tabOn:#efe7d8;--tabOnInk:#16231b;--df:'Instrument Serif',Georgia,serif;--dw:400;--ds:normal;--dt:none;--dl:-.01em;--dx:100%;--dh:1;--emst:italic;--lgh:34px;--lga:303/62;--lgc:#1f4a33;--hlh:84px;--flh:70px;--r1:12px;--r2:26px;--ease:cubic-bezier(.23,1,.32,1)}
-.dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.dl span{width:100%;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.dl a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:.85rem;font-weight:700;text-decoration:none}
+.dl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.dl span{width:100%;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.dl small{width:100%;font-size:.78rem;opacity:.7;margin-top:2px}.dl a{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:.85rem;font-weight:700;text-decoration:none}
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
@@ -196,7 +196,7 @@ footer a{color:#f2ece2}
 <section class="dark menu" id="meny">
   <div class="wrap">
     <div class="mhead reveal"><div><span class="kicker">Meny</span><h2>Mangia <em>bene.</em></h2></div><p>Välj kväll eller lunch – lunchen serveras vardagar 11.30–16.</p></div>
-    <div class="reveal"><div class="seg" id="seg" role="group"><span class="knob"></span><button type="button">Kväll</button><button type="button">Lunch</button></div><br><div class="tabs" id="tabs" role="tablist" data-notl></div><div class="mlist" id="mlist" data-notl></div><p class="mnote">Fråga gärna personalen om allergener. Glutenfri pasta finns.</p></div>
+    <div class="reveal"><div class="seg" id="seg" role="group"><span class="knob"></span><button type="button">Kväll</button><button type="button">Lunch</button></div><br><div class="tabs" id="tabs" role="tablist" data-notl></div><div class="mlist" id="mlist" data-notl></div><p class="mnote">Priserna på menyn gäller när du beställer direkt i restaurangen – i Wolt och Uber Eats kan priserna vara högre. Fråga gärna personalen om allergener. Glutenfri pasta finns.</p></div>
   </div>
 </section>
 
@@ -257,7 +257,7 @@ function rows(Hh){const en=EN_(),D=en?['Monday','Tuesday','Wednesday','Thursday'
  const g=[];[1,2,3,4,5,6,0].forEach((d,i)=>{const t=segs(Hh[d]).map(([o,c])=>fmt(o)+'–'+fmt(c)).join(' & ')||(en?'Closed':'Stängt');const L=g[g.length-1];if(L&&L.t===t){L.to=i;L.ds.push(d)}else g.push({from:i,to:i,t,ds:[d]})});
  return g.map(x=>`<tr${x.ds.includes(wd)?' class="today"':''}><td>${x.from===x.to?D[x.from]:D[x.from].slice(0,3)+'–'+D[x.to].slice(0,3)}</td><td>${x.t}</td></tr>`).join('')}
 const tx=v=>Array.isArray(v)?v[EN_()?1:0]:v;
-const DLR=(d,en)=>d?`<div class="dl"><span>${en?'Pick up or delivery':'Hämta eller hemleverans'}</span>${d.pre?`<a href="${d.pre}" target="_blank" rel="noopener">${en?'Pre-order & pick up':'Förbeställ & hämta'}</a>`:''}${d.wolt?`<a href="${d.wolt}" target="_blank" rel="noopener">Wolt</a>`:''}${d.foodora?`<a href="${d.foodora}" target="_blank" rel="noopener">Foodora</a>`:''}${d.uber?`<a href="${d.uber}" target="_blank" rel="noopener">Uber Eats</a>`:''}</div>`:'';
+const DLR=(d,en)=>d?`<div class="dl"><span>${en?'Pick up or delivery':'Hämta eller hemleverans'}</span>${d.pre?`<a href="${d.pre}" target="_blank" rel="noopener">${en?'Pre-order & pick up':'Förbeställ & hämta'}</a>`:''}${d.wolt?`<a href="${d.wolt}" target="_blank" rel="noopener">Wolt</a>`:''}${d.foodora?`<a href="${d.foodora}" target="_blank" rel="noopener">Foodora</a>`:''}${d.uber?`<a href="${d.uber}" target="_blank" rel="noopener">Uber Eats</a>`:''}${d.wolt||d.foodora||d.uber?`<small>${en?'Restaurant prices – apps may cost more.':'Restaurangens priser – appar kan vara dyrare.'}</small>`:''}</div>`:'';
 function locs(){const en=EN_();
  const ch=document.getElementById('chips');if(ch)ch.innerHTML=SITE.locs.map(l=>{const[s,t]=stat(l);return`<a class="chip" href="#hitta"><span class="dot${s?'':' closed'}"></span><b>${tx(l.name)}</b> ${t}</a>`}).join('');
  document.getElementById('lgrid').innerHTML=SITE.locs.map(l=>{const[s,t]=stat(l);return`<div class="lc"><div class="area">${tx(l.name)}</div><div class="addr">${tx(l.addr)}</div><div class="st"><span class="dot${s?'':' closed'}"></span>${t}</div>${l.note?`<div class="note">${en?l.note[1]:l.note[0]}</div>`:''}${l.H?`<table>${rows(l.H)}</table>`:''}<div class="acts">${l.book?`<a class="btn btn-ink" href="${l.book[0]}" target="_blank" rel="noopener">${en?l.book[2]:l.book[1]}</a>`:''}<a class="btn btn-line" href="${l.map}" target="_blank" rel="noopener">${en?'Directions':'Vägbeskrivning'}</a></div>${DLR(l.dl,en)}</div>`}).join('')}

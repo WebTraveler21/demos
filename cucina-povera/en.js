@@ -66,7 +66,7 @@ window.EN={
 "Om oss": "About us",
 "Cucina povera betyder fattigmansköket – Italiens konst att göra något fantastiskt av det enkla. Vi har en särskild plats i hjärtat för Rom.": "Cucina povera means “poor kitchen” – Italy’s art of making something wonderful from simple things. Rome has a special place in our hearts.",
 "Välj kväll eller lunch – lunchen serveras vardagar 11.30–16.": "Pick dinner or lunch – lunch is served weekdays 11.30–16.",
-"Fråga gärna personalen om allergener. Glutenfri pasta finns.": "Please ask our staff about allergens. Gluten-free pasta available.",
+"Priserna på menyn gäller när du beställer direkt i restaurangen – i Wolt och Uber Eats kan priserna vara högre. Fråga gärna personalen om allergener. Glutenfri pasta finns.": "Menu prices apply when you order directly in the restaurant – on Wolt and Uber Eats prices may be higher. Please ask our staff about allergens. Gluten-free pasta available.",
 "Från köket": "From the kitchen",
 "Pasta, pizza och ett glas vin – vid Odenplan, i Hornstull eller i saluhallen i Danderyd.": "Pasta, pizza and a glass of wine – at Odenplan, in Hornstull or in the Danderyd food hall.",
 "Hitta hit": "Find us",
