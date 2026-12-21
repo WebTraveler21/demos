@@ -297,6 +297,33 @@ footer{background:var(--deep);padding:72px 0 120px;border-top:3px solid var(--in
   .mbox .im{border-right:0;border-bottom:5px solid var(--ink);min-height:0;aspect-ratio:4/3}
 }
 @media (max-width:600px){.lang{margin-left:auto}}
+
+/* shop layer */
+:root{--s-card:#f6efe2;--s-fg:#0a0a0c;--s-mut:rgba(10,10,12,.66);--s-acc:#ff6a1a;--s-acc-fg:#0a0a0c;--s-line:4px solid #0a0a0c;--s-bd:2.5px solid #0a0a0c;--s-rad:14px;--s-shadow:10px 10px 0 #ff6a1a;--s-font:"Fira Sans Extra Condensed",Impact,sans-serif}
+.cartbtn{color:var(--moon);border:2px solid rgba(255,233,176,.35)}
+.trust{background:var(--deep);border-bottom:3px solid var(--ink)}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-block:26px 22px}
+.trust-in div{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:3px solid var(--or)}
+.trust-in b{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:1.05rem;color:#fff}
+.trust-in span{font-size:.8rem;color:var(--mut)}
+.prod{position:relative;display:flex;flex-direction:column;background:#fff;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .25s var(--out),box-shadow .25s var(--out)}
+.prod.hide{display:none}
+.prod .pim{position:relative;display:block;width:100%;aspect-ratio:1;border-bottom:4px solid var(--ink);overflow:hidden;background:var(--ink);padding:0;cursor:pointer}
+.prod .pim img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--out)}
+.prod .pim em{position:absolute;left:8px;top:8px;font-style:normal;font-family:var(--sfx);font-size:.9rem;letter-spacing:.06em;background:var(--or);color:var(--ink);padding:2px 8px 0;border:2px solid var(--ink)}
+.prod .pim .say{top:auto;bottom:10px;right:10px}
+.prod .pb{padding:12px 12px 12px;display:flex;flex-direction:column;flex:1;gap:10px}
+.prod h3{font-family:var(--disp);font-weight:900;font-size:1.2rem;text-transform:uppercase;line-height:1.05;color:var(--ink)}
+.prod .buy{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.prod .buy span{font-size:.8rem;font-weight:700;color:rgba(10,10,12,.6)}
+.prod .add{width:44px;height:44px;border-radius:10px;background:var(--or);border:2.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:1.3rem;font-weight:900;color:var(--ink);flex:none;transition:transform .12s,box-shadow .12s}
+.prod .add:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+@media (hover:hover){.prod:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}.prod:hover .pim img{transform:scale(1.05)}}
+.mbar .btn{gap:6px}
+.mcount{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:var(--ink);color:var(--moon);font-size:.75rem;padding:0 6px}
+@media (max-width:900px){.trust-in{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.panels{grid-template-columns:1fr 1fr}.prod{box-shadow:4px 4px 0 var(--ink);border-width:3px}.prod .pim{border-bottom-width:3px}.prod h3{font-size:1rem}.prod .buy span{font-size:.7rem}.prod .add{width:40px;height:40px}.prod .pim .say{display:none}}
+@media (max-width:600px){.nav{gap:10px}.lang{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -305,9 +332,10 @@ footer{background:var(--deep);padding:72px 0 120px;border-top:3px solid var(--in
 <nav>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="LootBox"><img src="img/logo.webp" alt=""><b>LOOT<i>BOX</i></b></a>
-    <div class="links"><a href="#loot" data-k="n1">Συλλογή</a><a href="#how" data-k="n2">Πώς δουλεύει</a><a href="#paint" data-k="n3">Print &amp; Paint</a><a href="#order" data-k="n4">Παραγγελία</a></div>
+    <div class="links"><a href="#loot" data-k="n1">Προϊόντα</a><a href="#order" data-k="n4">Custom</a><a href="#how" data-k="n2">Πώς παραγγέλνω</a><a href="#paint" data-k="n3">Print &amp; Paint</a></div>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="el" aria-pressed="true">EL</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
-    <a class="btn b-or" href="#order" data-k="cta">Στείλε ιδέα</a>
+    <button class="cartbtn" type="button" data-cart aria-label="Καλάθι"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><i>0</i></button>
+    <a class="btn b-or" href="#loot" data-k="cta">Δες τα προϊόντα</a>
   </div>
 </nav>
 
@@ -325,17 +353,22 @@ footer{background:var(--deep);padding:72px 0 120px;border-top:3px solid var(--in
       <div class="ep in1"><span class="tag">EPISODE 01</span><small>3D PRINTING · MADE IN GREECE</small></div>
       <h1 class="in2">Your ideas.<span>Our creations.</span></h1>
       <div class="bubble in3" data-k="hP">Φιγούρες, βάσεις για χειριστήρια, μπρελόκ και δώρα. Εσύ μας λες την ιδέα, εμείς την τυπώνουμε σε 3D.</div>
-      <div class="acts in4"><a class="btn b-or" href="#order" data-k="h1b">Στείλε την ιδέα σου</a><a class="btn b-moon" href="#loot" data-k="h2b">Δες τη συλλογή</a></div>
+      <div class="acts in4"><a class="btn b-or" href="#loot" data-k="cta">Δες τα προϊόντα</a><a class="btn b-moon" href="#order" data-k="h2b">Custom παραγγελία</a></div>
     </div>
   </div>
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+<div class="trust"><div class="wrap trust-in">
+  <div><b data-k="tr1">Κατά παραγγελία</b><span data-k="tr1p">Κάθε κομμάτι τυπώνεται για σένα</span></div>
+  <div><b data-k="tr2">Custom σχέδια</b><span data-k="tr2p">Από το αρχείο σου ή απλώς μια ιδέα</span></div>
+  <div><b data-k="tr3">Χωρίς πληρωμή τώρα</b><span data-k="tr3p">Τιμή και τρόπος πληρωμής στο DM</span></div>
+  <div><b data-k="tr4">Made in Greece</b><span data-k="tr4p">Απαντάμε προσωπικά στο Instagram</span></div>
+</div></div>
 
 <section class="page" id="loot">
   <div class="wrap">
     <div class="sh rv"><div><span class="tag" data-k="lTag">ΣΥΛΛΟΓΗ</span><h2 class="gk" data-k="lH">Κάθε κομμάτι,<br>ένα επεισόδιο.</h2></div><p data-k="lP">Λίγα από όσα έχουν βγει από τον εκτυπωτή μας. Όλα φτιάχνονται κατά παραγγελία και αλλάζουν σε χρώμα, μέγεθος ή σχέδιο. Πάτα ένα για να το δεις από κοντά.</p></div>
-    <div class="legend rv"><span style="--rk:#f5b700"><i>S</i>Legendary</span><span style="--rk:#c48bff"><i>A</i>Epic</span><span style="--rk:#6fc0ff"><i>B</i>Rare</span><span style="--rk:#d9d9d9"><i>C</i>Common</span><span style="--rk:#ff5a4d"><i>★</i>Seasonal</span></div>
     <div class="chips" id="chips" role="group" aria-label="Filter"></div>
     <div class="panels" id="panels"></div>
     <div class="note rv"><b>?!</b><p data-k="pn"><strong>Πόσο κάνει;</strong> Εξαρτάται από μέγεθος, σχέδιο και υλικό. Στείλε μας την ιδέα σου και η τιμή με τον τρόπο πληρωμής σού έρχονται στο DM.</p></div>
@@ -411,7 +444,7 @@ footer{background:var(--deep);padding:72px 0 120px;border-top:3px solid var(--in
   </div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn b-or" href="#order" data-k="h1b">Στείλε την ιδέα σου</a></div>
+<div class="mbar" id="mbar"><button class="btn b-moon" type="button" data-cart><span data-k="cartL">Καλάθι</span> <i class="mcount">0</i></button><a class="btn b-or" href="#order">Custom</a></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal" aria-hidden="true">
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -426,22 +459,22 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 requestAnimationFrame(()=>$('.op').classList.add('go'));
 const T={
-el:{demo:"Demo ιστοσελίδας για το LootBox · Nordlights",sw:"Δες και την 3D εκδοχή →",n1:"Συλλογή",n2:"Πώς δουλεύει",n3:"Print & Paint",n4:"Παραγγελία",cta:"Στείλε ιδέα",
-hP:"Φιγούρες, βάσεις για χειριστήρια, μπρελόκ και δώρα. Εσύ μας λες την ιδέα, εμείς την τυπώνουμε σε 3D.",h1b:"Στείλε την ιδέα σου",h2b:"Δες τη συλλογή",
-lTag:"ΣΥΛΛΟΓΗ",lH:"Κάθε κομμάτι,<br>ένα επεισόδιο.",lP:"Λίγα από όσα έχουν βγει από τον εκτυπωτή μας. Όλα φτιάχνονται κατά παραγγελία και αλλάζουν σε χρώμα, μέγεθος ή σχέδιο. Πάτα ένα για να το δεις από κοντά.",
+el:{demo:"Demo ιστοσελίδας για το LootBox · Nordlights",sw:"Δες και την 3D εκδοχή →",n1:"Προϊόντα",n2:"Πώς παραγγέλνω",n3:"Print & Paint",n4:"Custom",cta:"Δες τα προϊόντα",ask:"Τιμή: ρώτα μας",addA:"Στο καλάθι",cartL:"Καλάθι",tr1:"Κατά παραγγελία",tr1p:"Κάθε κομμάτι τυπώνεται για σένα",tr2:"Custom σχέδια",tr2p:"Από το αρχείο σου ή απλώς μια ιδέα",tr3:"Χωρίς πληρωμή τώρα",tr3p:"Τιμή και τρόπος πληρωμής στο DM",tr4:"Made in Greece",tr4p:"Απαντάμε προσωπικά στο Instagram",
+hP:"Φιγούρες, βάσεις για χειριστήρια, μπρελόκ και δώρα. Εσύ μας λες την ιδέα, εμείς την τυπώνουμε σε 3D.",h1b:"Στείλε την ιδέα σου",h2b:"Custom παραγγελία",
+lTag:"ΠΡΟΪΟΝΤΑ",lH:"Διάλεξε<br>το loot σου.",lP:"Βάλε στο καλάθι ό,τι σου αρέσει και στείλε μας την παραγγελία στο Instagram. Όλα φτιάχνονται κατά παραγγελία και αλλάζουν σε χρώμα, μέγεθος ή σχέδιο.",
 pn:"<strong>Πόσο κάνει;</strong> Εξαρτάται από μέγεθος, σχέδιο και υλικό. Στείλε μας την ιδέα σου και η τιμή με τον τρόπο πληρωμής σού έρχονται στο DM.",
-pTag:"ΠΩΣ ΔΟΥΛΕΥΕΙ",pH:"Layer<br>by layer.",s1:"Στείλε μήνυμα",s1p:"Στο Instagram ή από τη φόρμα πιο κάτω.",s2:"Αρχείο ή ιδέα",s2p:"Έχεις αρχείο 3D (STL/OBJ); Στείλ’ το. Δεν έχεις; Πες μας την ιδέα και φτιάχνουμε εμείς το μοντέλο.",s3:"Τιμή στο DM",s3p:"Σου στέλνουμε τιμή, χρόνο και τρόπο πληρωμής.",s4:"Τυπώνεται",s4p:"Στρώση-στρώση, μόνο για σένα. Σαν αυτόν εδώ.",s5:"Το loot σου ζωντανεύει",s5p:"Το παραλαμβάνεις και πάει κατευθείαν στο ράφι σου.",
+pTag:"ΠΩΣ ΠΑΡΑΓΓΕΛΝΩ",pH:"Layer<br>by layer.",s1:"Στείλε μήνυμα",s1p:"Στο Instagram ή από τη φόρμα πιο κάτω.",s2:"Αρχείο ή ιδέα",s2p:"Έχεις αρχείο 3D (STL/OBJ); Στείλ’ το. Δεν έχεις; Πες μας την ιδέα και φτιάχνουμε εμείς το μοντέλο.",s3:"Τιμή στο DM",s3p:"Σου στέλνουμε τιμή, χρόνο και τρόπο πληρωμής.",s4:"Τυπώνεται",s4p:"Στρώση-στρώση, μόνο για σένα. Σαν αυτόν εδώ.",s5:"Το loot σου ζωντανεύει",s5p:"Το παραλαμβάνεις και πάει κατευθείαν στο ράφι σου.",
 ppP:"Τυπώνουμε την αγαπημένη σου φιγούρα άβαφη, και τα χρώματα τα αφήνουμε σε σένα. Προτομές έως 25 cm.",ppB:"Θέλω φιγούρα για βάψιμο",xP:"Gaming στολίδια και κορυφές για το δέντρο. Level up your Christmas.",xB:"Θέλω στολίδια",gP:"Κάνουμε giveaways στο Instagram. Κάνε follow για να μη χάσεις το επόμενο. Οι νικητές ανακοινώνονται στα stories μας.",
 oH:"Φτιάξε το<br>δικό σου loot.",oP:"Διάλεξε τι θέλεις και γράψε την ιδέα σου. Ετοιμάζουμε το μήνυμα, το στέλνεις στο Instagram μας και σου απαντάμε με τιμή.",
 q1:"ΤΙ ΘΕΛΕΙΣ;",q2:"ΜΕΓΕΘΟΣ",q3:"ΦΙΝΙΡΙΣΜΑ",q4:"ΧΡΩΜΑΤΑ (ΟΣΑ ΘΕΛΕΙΣ)",q5:"Η ΙΔΕΑ ΣΟΥ",q5ph:"π.χ. βάση χειριστηρίου με το logo της ομάδας μου",q6:"ΤΟ ΟΝΟΜΑ ΣΟΥ",q6ph:"Όνομα",q7:"ΑΡΧΕΙΟ 3D Ή ΦΩΤΟ (ΠΡΟΑΙΡΕΤΙΚΟ)",q7ph:"STL, OBJ, 3MF ή φωτογραφία",
 tTag:"ΤΟ ΜΗΝΥΜΑ ΣΟΥ",send:"Στείλε στο Instagram",copy:"Αντιγραφή μηνύματος",tNote:"Πατώντας «Στείλε», το μήνυμα αντιγράφεται και ανοίγει η συνομιλία μας. Κάνε επικόλληση, επισύναψε το αρχείο ή τη φωτογραφία, και σου απαντάμε με τιμή και τρόπο πληρωμής.",
 copied:"Το μήνυμα αντιγράφηκε ✓ Κάνε επικόλληση στο DM μας.",want:"Θέλω κάτι παρόμοιο",foot:"© 2026 LootBox · 3D Printing · Ελλάδα. Οι φωτογραφίες είναι από το Instagram του LootBox. Demo από Nordlights, δεν είναι ακόμα δημόσιο.",
 mHi:"Γεια σας! Θέλω μια custom 3D εκτύπωση:",mType:"Τύπος",mSize:"Μέγεθος",mFin:"Φινίρισμα",mCol:"Χρώματα",mIdea:"Ιδέα",mFile:"Αρχείο",mFileN:"(θα το επισυνάψω εδώ)",mName:"Όνομα",like:"Κάτι σαν: ",paintIdea:"Φιγούρα άβαφη, για βάψιμο"},
-en:{demo:"Website demo for LootBox · Nordlights",sw:"See the 3D version →",n1:"Collection",n2:"How it works",n3:"Print & Paint",n4:"Order",cta:"Send an idea",
-hP:"Figures, controller stands, keychains and gifts. You bring the idea, we 3D print it.",h1b:"Send us your idea",h2b:"See the collection",
-lTag:"COLLECTION",lH:"Every piece,<br>an episode.",lP:"A few things that came off our printer. Everything is made to order and can change in colour, size or design. Tap one for a closer look.",
+en:{demo:"Website demo for LootBox · Nordlights",sw:"See the 3D version →",n1:"Products",n2:"How to order",n3:"Print & Paint",n4:"Custom",cta:"See the products",ask:"Price: ask us",addA:"Add to cart",cartL:"Cart",tr1:"Made to order",tr1p:"Every piece is printed for you",tr2:"Custom designs",tr2p:"From your file or just an idea",tr3:"No payment now",tr3p:"Price and how to pay in your DMs",tr4:"Made in Greece",tr4p:"We reply personally on Instagram",
+hP:"Figures, controller stands, keychains and gifts. You bring the idea, we 3D print it.",h1b:"Send us your idea",h2b:"Custom order",
+lTag:"PRODUCTS",lH:"Pick<br>your loot.",lP:"Add what you like to the cart and send us the order on Instagram. Everything is made to order and can change in colour, size or design.",
 pn:"<strong>How much?</strong> It depends on size, design and material. Send us your idea and the price and how to pay come to your DMs.",
-pTag:"HOW IT WORKS",pH:"Layer<br>by layer.",s1:"Send us a DM",s1p:"On Instagram, or with the form below.",s2:"File or idea",s2p:"Got a 3D file (STL/OBJ)? Send it. No file? Tell us the idea and we'll model it.",s3:"Price in your DMs",s3p:"We send you the price, timing and how to pay.",s4:"It prints",s4p:"Layer by layer, just for you. Like this one.",s5:"Your loot comes to life",s5p:"It arrives and goes straight to your shelf.",
+pTag:"HOW TO ORDER",pH:"Layer<br>by layer.",s1:"Send us a DM",s1p:"On Instagram, or with the form below.",s2:"File or idea",s2p:"Got a 3D file (STL/OBJ)? Send it. No file? Tell us the idea and we'll model it.",s3:"Price in your DMs",s3p:"We send you the price, timing and how to pay.",s4:"It prints",s4p:"Layer by layer, just for you. Like this one.",s5:"Your loot comes to life",s5p:"It arrives and goes straight to your shelf.",
 ppP:"We print your favourite figure unpainted and leave the colours to you. Busts up to 25 cm.",ppB:"I want a figure to paint",xP:"Gaming ornaments and tree toppers. Level up your Christmas.",xB:"I want ornaments",gP:"We run giveaways on Instagram. Follow us so you don't miss the next one. Winners are announced in our stories.",
 oH:"Craft your<br>own loot.",oP:"Pick what you want and describe your idea. We write the message, you send it to our Instagram and we reply with a price.",
 q1:"WHAT DO YOU WANT?",q2:"SIZE",q3:"FINISH",q4:"COLOURS (PICK ANY)",q5:"YOUR IDEA",q5ph:"e.g. a controller stand with my team's logo",q6:"YOUR NAME",q6ph:"Name",q7:"3D FILE OR PHOTO (OPTIONAL)",q7ph:"STL, OBJ, 3MF or a photo",
@@ -478,14 +511,14 @@ const W=["Custom keychains","Collectible figures","Gaming accessories","Personal
 $('#tk').innerHTML=[...W,...W,...W,...W].map(x=>`<span>${x}</span>`).join('');
 const catName=c=>(CATS.find(x=>x[0]===c)||[0,{el:c,en:c}])[1][L];
 function renderChips(){$('#chips').innerHTML=CATS.map(([k,n])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${st.cat===k}">${n[L]}</button>`).join('')}
-function renderPanels(){$('#panels').innerHTML=ITEMS.map((it,i)=>`<button class="pn rv ${it.cls||''}${st.cat!=='all'&&st.cat!==it.c?' hide':''}" type="button" data-i="${i}" data-r="${it.r}"><img src="img/${it.img}.webp" alt="${it.n[L]}" loading="lazy"><span class="rank">${RANK[it.r]}-RANK</span>${it.say?`<span class="say">${it.say[L]}</span>`:''}<span class="cap"><em>${catName(it.c)}</em><b>${it.n[L]}</b></span></button>`).join('');observe()}
+function renderPanels(){$('#panels').innerHTML=ITEMS.map((it,i)=>`<article class="prod rv${st.cat!=='all'&&st.cat!==it.c?' hide':''}" data-i="${i}"><button class="pim" type="button" aria-label="${it.n[L]}"><img src="img/${it.img}.webp" alt="${it.n[L]}" loading="lazy"><em>${catName(it.c)}</em>${it.say?`<span class="say">${it.say[L]}</span>`:''}</button><div class="pb"><h3>${it.n[L]}</h3><div class="buy"><span>${T[L].ask}</span><button class="add" type="button" data-add="${i}" aria-label="${T[L].addA}">＋</button></div></div></article>`).join('');observe()}
 function renderOpts(){const mk=(id,key)=>{$(id).innerHTML=OPT[key].map(([v,n])=>key==='col'?`<button class="sw" type="button" data-v="${v}" style="background:${v}" aria-pressed="${st.col.has(v)}" aria-label="${n[L]}" title="${n[L]}"></button>`:`<button class="opt" type="button" data-v="${v}" aria-pressed="${st[key]===v}">${n[L]}</button>`).join('')};mk('#oType','type');mk('#oSize','size');mk('#oFin','fin');mk('#oCol','col')}
 const nameOf=(k,v)=>{const f=OPT[k].find(o=>o[0]===v);return f?f[1][L]:'—'};
 function msg(){const t=T[L],l=[t.mHi];if(st.type)l.push(`• ${t.mType}: ${nameOf('type',st.type)}`);if(st.size)l.push(`• ${t.mSize}: ${nameOf('size',st.size)}`);if(st.fin)l.push(`• ${t.mFin}: ${nameOf('fin',st.fin)}`);if(st.col.size)l.push(`• ${t.mCol}: ${[...st.col].map(c=>nameOf('col',c)).join(', ')}`);const i=$('#oIdea').value.trim();if(i)l.push(`• ${t.mIdea}: ${i}`);const f=$('#oFile').files[0];if(f)l.push(`• ${t.mFile}: ${f.name} ${t.mFileN}`);const n=$('#oName').value.trim();if(n)l.push(`• ${t.mName}: ${n}`);return l.join('\n')}
 function renderPrev(){$('#preview').textContent=msg();const f=$('#oFile').files[0];$('#oFileName').textContent=f?f.name:T[L].q7ph}
 function applyLang(){document.documentElement.lang=L;const t=T[L];$$('[data-k]').forEach(e=>{const v=t[e.dataset.k];if(v==null)return;if(/<(br|strong)>/.test(v))e.innerHTML=v;else e.textContent=v});$$('[data-ph]').forEach(e=>e.placeholder=t[e.dataset.ph]);$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));renderChips();renderPanels();renderOpts();renderPrev()}
 $('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;localStorage.setItem('lb-lang',L);applyLang()});
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.c;$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$$('#panels .pn').forEach(p=>{const it=ITEMS[p.dataset.i];p.classList.toggle('hide',st.cat!=='all'&&st.cat!==it.c)})});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.c;$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$$('#panels .prod').forEach(p=>{const it=ITEMS[p.dataset.i];p.classList.toggle('hide',st.cat!=='all'&&st.cat!==it.c)})});
 ['type','size','fin'].forEach(k=>{const id={type:'#oType',size:'#oSize',fin:'#oFin'}[k];$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=st[k]===b.dataset.v?null:b.dataset.v;$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',st[k]===x.dataset.v));renderPrev()})});
 $('#oCol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;st.col.has(v)?st.col.delete(v):st.col.add(v);b.setAttribute('aria-pressed',st.col.has(v));renderPrev()});
 ['#oIdea','#oName'].forEach(s=>$(s).addEventListener('input',renderPrev));$('#oFile').addEventListener('change',renderPrev);
@@ -495,7 +528,7 @@ $('#copyMsg').addEventListener('click',copy);$('#sendIg').addEventListener('clic
 $$('[data-pre]').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.pre==='paint'){st.type='fig';st.fin='raw';$('#oIdea').value=T[L].paintIdea}if(a.dataset.pre==='xmas')st.type='xmas';renderOpts();renderPrev()}));
 /* modal */
 let cur=null;
-$('#panels').addEventListener('click',e=>{const p=e.target.closest('.pn');if(!p)return;cur=ITEMS[p.dataset.i];const m=$('#modal');$('#mImg').src=`img/${cur.img}.webp`;$('#mImg').alt=cur.n[L];const rk=$('#mRank');rk.textContent=RANK[cur.r]+'-RANK';rk.style.setProperty('--rk',getComputedStyle(p).getPropertyValue('--rk'));$('#mCat').textContent=catName(cur.c);$('#mTitle').textContent=cur.n[L];$('#mDesc').textContent=cur.d[L];m.classList.add('on');m.setAttribute('aria-hidden','false');$('#mClose').focus()});
+$('#panels').addEventListener('click',e=>{const ad=e.target.closest('[data-add]');if(ad){SHOP.quickAdd(+ad.dataset.add);updM();return}const p=e.target.closest('.prod');if(!p)return;SHOP.open(+p.dataset.i);return;cur=ITEMS[p.dataset.i];const m=$('#modal');$('#mImg').src=`img/${cur.img}.webp`;$('#mImg').alt=cur.n[L];const rk=$('#mRank');rk.textContent=RANK[cur.r]+'-RANK';rk.style.setProperty('--rk',getComputedStyle(p).getPropertyValue('--rk'));$('#mCat').textContent=catName(cur.c);$('#mTitle').textContent=cur.n[L];$('#mDesc').textContent=cur.d[L];m.classList.add('on');m.setAttribute('aria-hidden','false');$('#mClose').focus()});
 function closeM(){$('#modal').classList.remove('on');$('#modal').setAttribute('aria-hidden','true')}
 $('#mClose').addEventListener('click',closeM);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 $('#mWant').addEventListener('click',()=>{if(cur){const map={setup:'stand',fig:'fig',key:'key',custom:'gift',home:'gift',xmas:'xmas'};st.type=map[cur.c]||'other';$('#oIdea').value=T[L].like+cur.n[L];renderOpts();renderPrev()}closeM()});
@@ -509,9 +542,13 @@ function tick(ts){raf=0;const r=pr.getBoundingClientRect(),total=r.height-innerH
 let visible=false;new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(tick)}).observe(pr);
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
-function observe(){$$('.rv:not(.in)').forEach((el,i)=>{if(el.classList.contains('pn'))el.style.transitionDelay=`${(i%4)*60}ms`;io.observe(el)})}
+function observe(){$$('.rv:not(.in)').forEach((el,i)=>{if(el.classList.contains('prod'))el.style.transitionDelay=`${(i%4)*60}ms`;io.observe(el)})}
 const mb=$('#mbar');addEventListener('scroll',()=>{const o=$('#order').getBoundingClientRect();mb.classList.toggle('on',scrollY>innerHeight*.6&&o.top>innerHeight*.9)},{passive:true});
-$('#tk');applyLang();observe();
+applyLang();observe();
+function updM(){const n=JSON.parse(localStorage.getItem('lb-cart')||'[]').reduce((a,b)=>a+b.q,0);$$('.mcount').forEach(e=>e.textContent=n)}
+$('.lang').addEventListener('click',()=>setTimeout(()=>{SHOP.refresh();updM()},0));
 </script>
+<script src="shop.js?v=2"></script>
+<script>SHOP.init({items:ITEMS,opt:OPT,lang:()=>L,cat:catName});updM();addEventListener('click',()=>setTimeout(updM,50));</script>
 </body>
 </html>
