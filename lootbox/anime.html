@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>LootBox · 3D Printing | Anime edition</title>
+<meta name="description" content="LootBox: 3D printed collectibles, controller stands, keychains and custom gifts, made to order in Greece.">
+<meta name="theme-color" content="#0c1633">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fira+Sans+Extra+Condensed:ital,wght@0,800;0,900;1,900&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  BRIEF (anime edition)
+  Mood: anime opening, night city, manga page.  Colours from his stories: night blue #0c1633, moon cream #ffe9b0, hoodie orange #ff6a1a, logo red #e1261c, ink black.
+  Fonts: Bangers for English SFX/titles, Fira Sans Extra Condensed 900 italic for Greek headings, Commissioner text.
+  Signature: the raccoon logo as the "hero" in front of a full moon, with speed lines.
+  Wow: the opening title card slams in like an anime intro; products are manga panels ("episodes").
+  Primary action: send the idea in DM (price + payment are given in DM).
+-->
+<style>
+:root{
+  --night:#0c1633;--deep:#070b1c;--moon:#ffe9b0;--or:#ff6a1a;--red:#e1261c;--ink:#0a0a0c;--paper:#f6efe2;--paper2:#ece2cf;--txt:#fffaf0;--mut:rgba(255,250,240,.72);
+  --out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1);
+  --sfx:"Bangers",Impact,sans-serif;--disp:"Fira Sans Extra Condensed",Impact,sans-serif;--sans:"Commissioner",system-ui,sans-serif;
+  --r1:12px;--r2:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--deep);color:var(--txt);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.sfx{font-family:var(--sfx);letter-spacing:.03em;line-height:.92}
+.gk{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.005em;line-height:.95}
+.tag{display:inline-block;font-family:var(--sfx);font-size:1.05rem;letter-spacing:.08em;background:var(--ink);color:var(--moon);padding:4px 12px 2px;transform:skew(-8deg);border:2px solid var(--moon)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;font-weight:800;font-size:1rem;text-decoration:none;border:3px solid var(--ink);border-radius:12px;box-shadow:5px 5px 0 var(--ink);transition:transform .14s var(--out),box-shadow .14s var(--out)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.b-or{background:var(--or);color:var(--ink)}
+.b-red{background:var(--red);color:#fff}
+.b-moon{background:var(--moon);color:var(--ink)}
+@media (hover:hover){.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}}
+
+/* demo bar + nav */
+.demobar{background:var(--moon);color:var(--ink);font-size:.78rem;font-weight:600;text-align:center;padding:6px 12px}
+.demobar a{font-weight:800}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,11,28,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid rgba(255,233,176,.15)}
+.nav{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--moon)}
+.brand b{font-family:var(--sfx);font-size:1.7rem;letter-spacing:.04em;font-weight:400}
+.brand b i{font-style:normal;color:var(--or)}
+.links{display:flex;gap:22px;margin-left:auto}
+.links a{text-decoration:none;font-weight:700;font-size:.9rem;color:var(--mut)}
+@media (hover:hover){.links a:hover{color:var(--moon)}}
+.nav .btn{min-height:42px;padding:0 16px;font-size:.88rem;border-width:2px;box-shadow:3px 3px 0 var(--ink)}
+
+/* hero / opening */
+.op{position:relative;min-height:calc(100svh - 96px);overflow:hidden;display:grid;align-items:center;background:radial-gradient(120% 90% at 70% 20%,#1b2c63 0%,var(--night) 45%,var(--deep) 100%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 33% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 52% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 80% 64%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 20% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 64% 82%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 6% 52%,#fff 50%,transparent 51%);opacity:.7}
+.moonwrap{position:absolute;right:max(-60px,calc((100vw - 1160px)/2 - 60px));top:50%;width:min(44vw,560px);aspect-ratio:1;transform:translateY(-50%)}
+.speed{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,233,176,.16) 0deg 1.2deg,transparent 1.2deg 7deg);-webkit-mask:radial-gradient(closest-side,transparent 34%,#000 52%,transparent 100%);mask:radial-gradient(closest-side,transparent 34%,#000 52%,transparent 100%);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.moon{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fffbe8 0%,var(--moon) 45%,#f1cf7c 100%);box-shadow:0 0 80px rgba(255,233,176,.55),0 0 220px rgba(255,180,90,.35)}
+.moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:rgba(214,170,90,.28)}
+.moon::before{width:16%;height:16%;left:22%;top:58%}.moon::after{width:10%;height:10%;left:64%;top:28%}
+.hero-badge{position:absolute;left:50%;top:50%;width:52%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid #fff;outline:5px solid var(--ink);box-shadow:14px 14px 0 rgba(10,10,12,.85);transform:translate(-50%,-50%) rotate(-6deg);animation:bob 4.5s ease-in-out infinite}
+.hero-badge img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@keyframes bob{50%{transform:translate(-50%,-54%) rotate(-3deg)}}
+.boom{position:absolute;font-family:var(--sfx);color:var(--or);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--ink);transform:rotate(-12deg);pointer-events:none}
+.boom.b1{right:2%;top:6%;font-size:clamp(2.4rem,6vw,4.6rem)}
+.boom.b2{left:0;bottom:8%;font-size:clamp(1.8rem,4vw,3rem);color:var(--moon);transform:rotate(8deg)}
+.op-copy{position:relative;z-index:2;max-width:600px;padding:40px 0}
+.ep{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ep small{font-weight:700;color:var(--mut);font-size:.85rem;letter-spacing:.04em}
+.op h1{font-family:var(--sfx);font-weight:400;font-size:clamp(4rem,8.4vw,7.4rem);line-height:.86;letter-spacing:.02em;color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--or)}
+.op h1 span{display:block;color:var(--red);text-shadow:6px 6px 0 var(--moon)}
+.bubble{position:relative;display:inline-block;margin-top:28px;max-width:460px;background:#fff;color:var(--ink);font-weight:600;font-size:1.05rem;line-height:1.5;padding:16px 20px;border:3px solid var(--ink);border-radius:26px}
+.bubble::after{content:"";position:absolute;left:44px;bottom:-20px;width:26px;height:22px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:skewX(-35deg) rotate(10deg);clip-path:polygon(0 0,100% 0,100% 100%)}
+.op .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+/* intro animation */
+.in1,.in2,.in3,.in4{opacity:0}
+.go .in1{animation:slam .7s var(--out) .15s forwards}
+.go .in2{animation:slam .7s var(--out) .4s forwards}
+.go .in3{animation:rise .7s var(--out) .75s forwards}
+.go .in4{animation:rise .7s var(--out) .95s forwards}
+.go .moonwrap{animation:moonIn 1.2s var(--out) both}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.go .flash{animation:flash .5s ease-out .38s}
+@keyframes slam{0%{opacity:0;transform:scale(1.35) rotate(-3deg)}60%{opacity:1;transform:scale(.97)}100%{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes moonIn{from{opacity:0;transform:translateY(-44%) scale(.9)}to{opacity:1;transform:translateY(-50%)}}
+@keyframes flash{0%{opacity:.0}25%{opacity:.35}100%{opacity:0}}
+
+/* ticker */
+.ticker{background:var(--or);border-block:3px solid var(--ink);overflow:hidden;padding:10px 0;transform:rotate(-1.2deg);margin:-14px -10px 0;position:relative;z-index:3}
+.tk{display:flex;gap:40px;width:max-content;animation:tk 30s linear infinite}
+.tk span{font-family:var(--sfx);font-size:1.9rem;color:var(--ink);letter-spacing:.04em;display:flex;align-items:center;gap:40px;white-space:nowrap}
+.tk span::after{content:"★";font-size:1.2rem}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+/* manga page */
+.page{background:var(--paper);color:var(--ink);position:relative;padding:96px 0}
+.page::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(10,10,12,.13) 1.2px,transparent 1.3px);background-size:9px 9px;-webkit-mask:linear-gradient(180deg,#000,transparent 30%,transparent 70%,#000);mask:linear-gradient(180deg,#000,transparent 30%,transparent 70%,#000);pointer-events:none}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:40px;position:relative}
+.sh h2{font-size:clamp(2.8rem,7vw,5.2rem);margin-top:14px}
+.sh p{max-width:46ch;font-weight:500}
+.page .tag{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;position:relative}
+.chip{min-height:42px;padding:0 16px;border:2.5px solid var(--ink);border-radius:999px;font-weight:700;font-size:.9rem;background:#fff}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--moon)}
+.panels{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:14px;position:relative}
+.pn{position:relative;background:var(--ink);border:4px solid var(--ink);overflow:hidden;text-align:left;aspect-ratio:1;transition:transform .3s var(--out)}
+.pn.w{grid-column:span 2;aspect-ratio:auto}
+.pn.t{grid-row:span 2;aspect-ratio:auto}
+.pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--out)}
+.pn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,10,12,.55));pointer-events:none}
+.pn .cap{position:absolute;left:10px;bottom:10px;right:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.pn .cap em{font-style:normal;font-family:var(--sfx);font-size:.95rem;letter-spacing:.08em;background:var(--or);color:var(--ink);padding:2px 8px 0;border:2px solid var(--ink)}
+.pn .cap b{display:block;background:#fff;color:var(--ink);font-family:var(--disp);font-weight:900;font-size:1.15rem;text-transform:uppercase;line-height:1.05;padding:6px 10px;border:2.5px solid var(--ink)}
+.pn .say{position:absolute;right:10px;top:10px;z-index:2;max-width:62%;background:#fff;color:var(--ink);font-weight:700;font-size:.82rem;line-height:1.3;padding:8px 12px;border:2.5px solid var(--ink);border-radius:18px}
+.pn.hide{display:none}
+@media (hover:hover){.pn:hover{transform:rotate(-.8deg) scale(1.015)}.pn:hover img{transform:scale(1.06)}}
+.pn:active{transform:scale(.98)}
+.note{margin-top:28px;display:flex;gap:14px;align-items:center;padding:16px 20px;border:3px dashed var(--ink);border-radius:var(--r1);font-weight:600;position:relative;background:#fff}
+.note b{font-family:var(--sfx);font-weight:400;font-size:1.4rem;letter-spacing:.04em;color:var(--red)}
+
+/* how it works: comic strip */
+.strip-sec{position:relative;padding:96px 0;background:radial-gradient(90% 70% at 20% 10%,#1b2c63,var(--night) 55%,var(--deep))}
+.strip-sec .sh h2{color:#fff}
+.strip-sec .sh p{color:var(--mut)}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.st{position:relative;background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(255,106,26,.85);padding:18px 16px 20px;min-height:260px;display:flex;flex-direction:column;overflow:hidden}
+.st:nth-child(even){transform:translateY(22px)}
+.st .n{font-family:var(--sfx);font-size:4.2rem;line-height:.8;color:var(--ink);-webkit-text-stroke:0}
+.st .fx{position:absolute;right:10px;top:12px;font-family:var(--sfx);font-size:1.5rem;color:var(--or);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;transform:rotate(12deg)}
+.st h3{font-family:var(--disp);font-weight:900;font-size:1.35rem;text-transform:uppercase;line-height:1.05;margin:auto 0 8px}
+.st p{font-size:.9rem;font-weight:500;line-height:1.45}
+.st::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-55deg,rgba(10,10,12,.05) 0 2px,transparent 2px 9px);pointer-events:none}
+
+/* paint + xmas */
+.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.big{position:relative;border:4px solid var(--ink);min-height:520px;overflow:hidden;display:flex;align-items:flex-end;background:var(--ink)}
+.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,11,28,.95) 0%,rgba(7,11,28,.4) 45%,rgba(7,11,28,0) 70%)}
+.big .bd{position:relative;z-index:2;padding:28px;color:#fff}
+.big h3{font-family:var(--sfx);font-weight:400;font-size:clamp(2.6rem,5vw,3.8rem);line-height:.9;letter-spacing:.03em;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--or);margin:12px 0}
+.big p{color:var(--mut);max-width:42ch;margin-bottom:20px}
+.big .boom{right:18px;top:18px;left:auto;bottom:auto;font-size:2.6rem}
+
+/* order */
+.order{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.fg{margin-bottom:22px}
+.lbl{display:block;font-family:var(--sfx);font-size:1.15rem;letter-spacing:.06em;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 14px;border:2.5px solid var(--ink);border-radius:10px;font-weight:700;font-size:.9rem;background:#fff}
+.opt[aria-pressed=true]{background:var(--or)}
+textarea,input[type=text]{width:100%;background:#fff;border:2.5px solid var(--ink);border-radius:10px;padding:14px 16px;font:inherit;font-size:1rem;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.file{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:2.5px dashed var(--ink);border-radius:10px;cursor:pointer;font-weight:600;background:#fff}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.file b{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--or);border:2px solid var(--ink);flex:none}
+.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card{position:sticky;top:90px;background:var(--night);color:#fff;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--or);padding:24px}
+.card .bubble{display:block;margin:16px 0 28px;max-width:none;font-size:.95rem;white-space:pre-wrap;min-height:120px}
+.card .acts{display:grid;gap:12px}
+.card small{display:block;margin-top:14px;color:var(--mut);font-size:.8rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:90;background:var(--moon);color:var(--ink);border:3px solid var(--ink);padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:5px 5px 0 var(--ink);transition:transform .4s var(--out);max-width:calc(100vw - 32px)}
+.toast.on{transform:translate(-50%,0)}
+
+/* footer */
+footer{background:var(--deep);padding:72px 0 120px;border-top:3px solid var(--ink)}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;align-items:center}
+.ft .slog{font-family:var(--sfx);font-size:clamp(3rem,8vw,5.6rem);line-height:.9;letter-spacing:.03em;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--or)}
+.ft .slog span{color:var(--red);text-shadow:5px 5px 0 var(--moon)}
+.ft .soc{display:flex;gap:12px;flex-wrap:wrap}
+.ft small{display:block;margin-top:28px;color:var(--mut);font-size:.8rem}
+.mbar{display:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .7s var(--out),transform .7s var(--out)}
+.rv.in{opacity:1;transform:none}
+.st.rv.in:nth-child(even){transform:translateY(22px)}
+
+@media (max-width:980px){
+  .links{display:none}.nav .btn{margin-left:auto}
+  .strip{grid-template-columns:1fr 1fr}.st:nth-child(even),.st.rv.in:nth-child(even){transform:none}
+  .st:last-child{grid-column:span 2}
+  .duo,.order{grid-template-columns:1fr}
+  .card{position:relative;top:0}
+}
+@media (max-width:760px){
+  .op{align-items:start;padding:0 0 56px}
+  .moonwrap{position:relative;right:auto;top:auto;transform:none;width:min(88vw,420px);margin:8px auto -8px}
+  .go .moonwrap{animation:moonInM 1.2s var(--out) both}
+  @keyframes moonInM{from{opacity:0;transform:translateY(16px) scale(.92)}to{opacity:1;transform:none}}
+  .op .wrap{display:flex;flex-direction:column}
+  .op-copy{text-align:left}
+  .op h1{font-size:4.1rem;-webkit-text-stroke:3px var(--ink);text-shadow:4px 4px 0 var(--or)}
+  .op h1 span{text-shadow:4px 4px 0 var(--moon)}
+  .bubble{font-size:.98rem}
+  .op .acts{margin-top:32px}
+  .panels{grid-template-columns:1fr 1fr;gap:10px}
+  .pn{aspect-ratio:1}
+  .pn.w{grid-column:span 2;aspect-ratio:16/10}
+  .pn.t{grid-row:span 1;aspect-ratio:1}
+  .pn .cap b{font-size:.95rem;padding:5px 8px}
+  .pn .say{font-size:.74rem;padding:6px 9px}
+  .page,.strip-sec{padding:64px 0}
+  .big{min-height:420px}
+}
+@media (max-width:600px){
+  html{font-size:14.5px}
+  .wrap{padding:0 16px}
+  .demobar{font-size:11px}
+  .sh h2{font-size:2.9rem}
+  .st{min-height:220px;padding:14px 12px 16px}
+  .st .n{font-size:3.4rem}
+  .st h3{font-size:1.15rem}
+  .nav .btn{display:none}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;transform:translateY(160%);transition:transform .35s var(--out)}
+  .mbar.on{transform:none}
+  .mbar .btn{flex:1;min-height:54px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .in1,.in2,.in3,.in4,.rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="demobar">Demo ιστοσελίδας για το LootBox · Nordlights · <a href="index.html">Δες και την 3D εκδοχή →</a></div>
+
+<nav>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="LootBox"><img src="img/logo.webp" alt=""><b>LOOT<i>BOX</i></b></a>
+    <div class="links"><a href="#loot">Συλλογή</a><a href="#how">Πώς δουλεύει</a><a href="#paint">Print &amp; Paint</a><a href="#order">Παραγγελία</a></div>
+    <a class="btn b-or" href="#order">Στείλε ιδέα</a>
+  </div>
+</nav>
+
+<header class="op" id="top">
+  <div class="stars"></div>
+  <div class="flash"></div>
+  <div class="wrap">
+    <div class="moonwrap" aria-hidden="true">
+      <div class="speed"></div>
+      <div class="moon"></div>
+      <div class="hero-badge"><img src="img/logo.webp" alt=""></div>
+      <div class="boom b1">LEVEL UP!</div>
+    </div>
+    <div class="op-copy">
+      <div class="ep in1"><span class="tag">EPISODE 01</span><small>3D PRINTING · MADE IN GREECE</small></div>
+      <h1 class="in2">Your ideas.<span>Our creations.</span></h1>
+      <div class="bubble in3">Φιγούρες, βάσεις για χειριστήρια, μπρελόκ και δώρα. Εσύ μας λες την ιδέα, εμείς την τυπώνουμε σε 3D.</div>
+      <div class="acts in4"><a class="btn b-or" href="#order">Στείλε την ιδέα σου</a><a class="btn b-moon" href="#loot">Δες τη συλλογή</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<section class="page" id="loot">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="tag">ΣΥΛΛΟΓΗ</span><h2 class="gk">Κάθε κομμάτι,<br>ένα επεισόδιο.</h2></div><p>Λίγα από όσα έχουν βγει από τον εκτυπωτή μας. Όλα φτιάχνονται κατά παραγγελία και αλλάζουν σε χρώμα, μέγεθος ή σχέδιο. Πάτα ένα για να ζητήσεις κάτι παρόμοιο.</p></div>
+    <div class="chips" id="chips" role="group" aria-label="Φίλτρο"></div>
+    <div class="panels" id="panels"></div>
+    <div class="note rv"><b>?!</b><p><strong>Πόσο κάνει;</strong> Εξαρτάται από μέγεθος, σχέδιο και υλικό. Στείλε μας την ιδέα σου και η τιμή με τον τρόπο πληρωμής σού έρχονται στο DM.</p></div>
+  </div>
+</section>
+
+<section class="strip-sec" id="how">
+  <div class="wrap">
+    <div class="sh rv"><div><span class="tag">ΠΩΣ ΔΟΥΛΕΥΕΙ</span><h2 class="gk">Από την ιδέα<br>στο ράφι σου.</h2></div><p>Πέντε καρέ. Τόσο απλό.</p></div>
+    <div class="strip">
+      <div class="st rv"><span class="fx">PING!</span><span class="n">1</span><h3>Στείλε μήνυμα</h3><p>Στο Instagram ή από τη φόρμα πιο κάτω.</p></div>
+      <div class="st rv"><span class="fx">SKETCH!</span><span class="n">2</span><h3>Αρχείο ή ιδέα</h3><p>Έχεις αρχείο 3D (STL/OBJ); Στείλ’ το. Δεν έχεις; Πες μας την ιδέα και φτιάχνουμε εμείς το μοντέλο.</p></div>
+      <div class="st rv"><span class="fx">DEAL!</span><span class="n">3</span><h3>Τιμή στο DM</h3><p>Σου στέλνουμε τιμή, χρόνο και τρόπο πληρωμής.</p></div>
+      <div class="st rv"><span class="fx">BZZZT</span><span class="n">4</span><h3>Layer by layer</h3><p>Ο εκτυπωτής δουλεύει, στρώση-στρώση, μόνο για σένα.</p></div>
+      <div class="st rv"><span class="fx">LOOT!</span><span class="n">5</span><h3>Το loot σου ζωντανεύει</h3><p>Το παραλαμβάνεις και πάει κατευθείαν στο setup σου.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="paint">
+  <div class="wrap duo">
+    <article class="big rv"><img src="img/print-paint.webp" alt="Φιγούρα άβαφη και βαμμένη" loading="lazy"><span class="boom">SPLASH!</span><div class="bd"><span class="tag">PRINT &amp; PAINT</span><h3>We print it.<br>You paint it.</h3><p>Τυπώνουμε την αγαπημένη σου φιγούρα άβαφη, και τα χρώματα τα αφήνουμε σε σένα. Προτομές έως 25 cm.</p><a class="btn b-or" href="#order" data-pre="Φιγούρα για βάψιμο">Θέλω φιγούρα για βάψιμο</a></div></article>
+    <article class="big rv"><img src="img/xmas-collection.webp" alt="Gaming χριστουγεννιάτικα στολίδια" loading="lazy"><div class="bd"><span class="tag">SEASONAL DROP</span><h3>Christmas<br>Collection</h3><p>Gaming στολίδια και κορυφές για το δέντρο. Level up your Christmas.</p><a class="btn b-red" href="#order" data-pre="Χριστουγεννιάτικο">Θέλω στολίδια</a></div></article>
+  </div>
+</section>
+
+<section class="page" id="order" style="padding-top:0">
+  <div class="wrap order">
+    <div class="rv">
+      <span class="tag">CUSTOM</span>
+      <h2 class="gk" style="font-size:clamp(2.8rem,7vw,5rem);margin:14px 0 14px">Φτιάξε το<br>δικό σου loot.</h2>
+      <p style="font-weight:500;margin-bottom:28px;max-width:48ch">Διάλεξε τι θέλεις και γράψε την ιδέα σου. Ετοιμάζουμε το μήνυμα, το στέλνεις στο Instagram μας και σου απαντάμε με τιμή.</p>
+      <div class="fg"><span class="lbl">ΤΙ ΘΕΛΕΙΣ;</span><div class="opts" id="oType"></div></div>
+      <div class="fg"><span class="lbl">ΜΕΓΕΘΟΣ</span><div class="opts" id="oSize"></div></div>
+      <div class="fg"><label class="lbl" for="oIdea">Η ΙΔΕΑ ΣΟΥ</label><textarea id="oIdea" placeholder="π.χ. βάση χειριστηρίου με το logo της ομάδας μου"></textarea></div>
+      <div class="fg"><span class="lbl">ΑΡΧΕΙΟ 3D Ή ΦΩΤΟ (ΠΡΟΑΙΡΕΤΙΚΟ)</span><label class="file" for="oFile"><input id="oFile" type="file" accept=".stl,.obj,.3mf,image/*"><b>＋</b><span id="oFileName">STL, OBJ, 3MF ή φωτογραφία</span></label></div>
+      <div class="fg"><label class="lbl" for="oName">ΤΟ ΟΝΟΜΑ ΣΟΥ</label><input id="oName" type="text" autocomplete="given-name" placeholder="Όνομα"></div>
+    </div>
+    <aside class="card rv" aria-live="polite">
+      <span class="tag">ΤΟ ΜΗΝΥΜΑ ΣΟΥ</span>
+      <div class="bubble" id="preview"></div>
+      <div class="acts">
+        <a class="btn b-or" id="sendIg" href="https://ig.me/m/lootboxgr" target="_blank" rel="noopener">Στείλε στο Instagram</a>
+        <button class="btn b-moon" id="copyMsg" type="button">Αντιγραφή μηνύματος</button>
+      </div>
+      <small>Πατώντας «Στείλε», το μήνυμα αντιγράφεται και ανοίγει η συνομιλία μας. Κάνε επικόλληση, επισύναψε το αρχείο ή τη φωτογραφία, και σου απαντάμε με τιμή και τρόπο πληρωμής.</small>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft"><div class="slog">Gear up.<br><span>Level up.</span></div>
+      <div class="soc"><a class="btn b-moon" href="https://www.instagram.com/lootboxgr/" target="_blank" rel="noopener">Instagram</a><a class="btn b-moon" href="https://www.tiktok.com/@lootbox_gr" target="_blank" rel="noopener">TikTok</a></div></div>
+    <small>© 2026 LootBox · 3D Printing · Ελλάδα. Οι φωτογραφίες είναι από το Instagram του LootBox. Demo από Nordlights, δεν είναι ακόμα δημόσιο.</small>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn b-or" href="#order">Στείλε την ιδέα σου</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+requestAnimationFrame(()=>document.querySelector('.op').classList.add('go'));
+const W=["Custom keychains","Collectible figures","Gaming accessories","Personalized gifts","Custom 3D prints","Gear up. Level up."];
+$('#tk').innerHTML=[...W,...W,...W,...W].map(x=>`<span>${x}</span>`).join('');
+const CATS=[["all","Όλα"],["setup","Gaming setup"],["fig","Φιγούρες"],["key","Μπρελόκ"],["custom","Custom"],["xmas","Χριστούγεννα"]];
+const ITEMS=[
+{img:"devil-fruit",c:"setup",n:"Devil Fruit Controller Stand",say:"Αυτό το φρούτο δεν τρώγεται!",cls:"w"},
+{img:"igris",c:"fig",n:"Igris · 25 cm",cls:"t"},
+{img:"ff7-stand",c:"setup",n:"Final Fantasy VII Stand",cls:"w"},
+{img:"warhammer-stand",c:"setup",n:"Space Marine Phone Stand"},
+{img:"stand-hands",c:"setup",n:"Anime Hand Stands",say:"Δώσ’ μου το χειριστήριο."},
+{img:"ps-stands",c:"setup",n:"Game Logo Stands"},
+{img:"console-keychains",c:"key",n:"Retro κονσόλες μπρελόκ",cls:"w"},
+{img:"keychains",c:"key",n:"Μπρελόκ με ό,τι θες",cls:"w"},
+{img:"aek-eagle",c:"custom",n:"Δικέφαλος ΑΕΚ",say:"Πες μας τη δική σου ιδέα."},
+{img:"keychain-lex",c:"custom",n:"Μπρελόκ ΛΕΞ"},
+{img:"print-paint",c:"fig",n:"Φιγούρες για βάψιμο"},
+{img:"xmas-collection",c:"xmas",n:"Christmas Collection",cls:"w"},
+{img:"vase",c:"custom",n:"Γεωμετρικό βάζο",cls:"w"}
+];
+let cat='all';const CATN=Object.fromEntries(CATS);
+function renderChips(){$('#chips').innerHTML=CATS.map(([k,n])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${cat===k}">${n}</button>`).join('')}
+function renderPanels(){$('#panels').innerHTML=ITEMS.map((it,i)=>`<button class="pn rv ${it.cls||''}" type="button" data-i="${i}"><img src="img/${it.img}.webp" alt="${it.n}" loading="lazy">${it.say?`<span class="say">${it.say}</span>`:''}<span class="cap"><em>${CATN[it.c]}</em><b>${it.n}</b></span></button>`).join('');observe()}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;$$('#chips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));$$('#panels .pn').forEach(p=>{const it=ITEMS[p.dataset.i];p.classList.toggle('hide',cat!=='all'&&cat!==it.c)})});
+/* order */
+const OPT={type:["Μπρελόκ","Φιγούρα","Βάση χειριστηρίου / κινητού","Δώρο","Χριστουγεννιάτικο","Κάτι άλλο"],size:["Μικρό · ως 8 cm","Μεσαίο · ως 15 cm","Μεγάλο · 20 cm+","Δεν ξέρω ακόμα"]};
+const st={type:null,size:null};
+function renderOpts(){['type','size'].forEach(k=>{$(k==='type'?'#oType':'#oSize').innerHTML=OPT[k].map(v=>`<button class="opt" type="button" data-v="${v}" aria-pressed="${st[k]===v}">${v}</button>`).join('')})}
+function msg(){const l=["Γεια σας! Θέλω μια custom 3D εκτύπωση:"];if(st.type)l.push("• Τύπος: "+st.type);if(st.size)l.push("• Μέγεθος: "+st.size);const i=$('#oIdea').value.trim();if(i)l.push("• Ιδέα: "+i);const f=$('#oFile').files[0];if(f)l.push("• Αρχείο: "+f.name+" (θα το επισυνάψω εδώ)");const n=$('#oName').value.trim();if(n)l.push("• Όνομα: "+n);return l.join('\n')}
+function renderPrev(){$('#preview').textContent=msg();const f=$('#oFile').files[0];$('#oFileName').textContent=f?f.name:'STL, OBJ, 3MF ή φωτογραφία'}
+['type','size'].forEach(k=>{const id=k==='type'?'#oType':'#oSize';$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=st[k]===b.dataset.v?null:b.dataset.v;$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',st[k]===x.dataset.v));renderPrev()})});
+['#oIdea','#oName'].forEach(s=>$(s).addEventListener('input',renderPrev));$('#oFile').addEventListener('change',renderPrev);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),3200)}
+async function copy(){try{await navigator.clipboard.writeText(msg())}catch(e){const ta=document.createElement('textarea');ta.value=msg();document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}toast('Το μήνυμα αντιγράφηκε ✓ Κάνε επικόλληση στο DM μας.')}
+$('#copyMsg').addEventListener('click',copy);$('#sendIg').addEventListener('click',copy);
+function goOrder(type,idea){if(type){st.type=type;renderOpts()}if(idea)$('#oIdea').value=idea;renderPrev();$('#order').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+$('#panels').addEventListener('click',e=>{const p=e.target.closest('.pn');if(!p)return;const it=ITEMS[p.dataset.i];const map={setup:"Βάση χειριστηρίου / κινητού",fig:"Φιγούρα",key:"Μπρελόκ",custom:"Κάτι άλλο",xmas:"Χριστουγεννιάτικο"};goOrder(map[it.c],"Κάτι σαν: "+it.n)});
+$$('[data-pre]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goOrder(a.dataset.pre==='Φιγούρα για βάψιμο'?'Φιγούρα':a.dataset.pre,a.dataset.pre==='Φιγούρα για βάψιμο'?'Φιγούρα άβαφη, για βάψιμο':'')}));
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+function observe(){$$('.rv:not(.in)').forEach((el,i)=>{if(el.classList.contains('pn')||el.classList.contains('st'))el.style.transitionDelay=`${(i%4)*60}ms`;io.observe(el)})}
+const mb=$('#mbar');addEventListener('scroll',()=>{const o=$('#order').getBoundingClientRect();mb.classList.toggle('on',scrollY>innerHeight*.6&&o.top>innerHeight*.9)},{passive:true});
+renderChips();renderPanels();renderOpts();renderPrev();observe();
+</script>
+</body>
+</html>
