@@ -8,10 +8,10 @@ const DROP={
   t:{
     el:{eye:'Νέο στο LootBox',title:'Dr. Doom <span>Mask</span>',lead:'A new creation has entered the LootBox!',
         p:'Μάσκα με ανάγλυφα σχέδια, ξεχωριστό design και πράσινη κουκούλα. Από την ιδέα στην πραγματικότητα, μέσα από την 3D εκτύπωση.',
-        go:'Θέλω μία',ig:'Δες το στο Instagram ↗',stamp:'NEW',note:'Έχεις κι εσύ μια ιδέα; Στείλε μας και την τυπώνουμε.'},
+        go:'Θέλω μία',ig:'Δες το στο Instagram ↗',stamp:'NEW',note:'Έχεις κι εσύ μια ιδέα; Στείλε μας και την τυπώνουμε.',gw:'Κάνουμε <b>giveaways</b> κάθε τόσο. Κάνε follow για να μη χάσεις το επόμενο.',fol:'Follow @lootboxgr'},
     en:{eye:'New in the LootBox',title:'Dr. Doom <span>Mask</span>',lead:'A new creation has entered the LootBox!',
         p:'A mask with carved patterns, a one-off design and a green hood. From idea to reality, through 3D printing.',
-        go:'I want one',ig:'See it on Instagram ↗',stamp:'NEW',note:'Got an idea of your own? Send it and we’ll print it.'}
+        go:'I want one',ig:'See it on Instagram ↗',stamp:'NEW',note:'Got an idea of your own? Send it and we’ll print it.',gw:'We run <b>giveaways</b> now and then. Follow us so you’re tuned in for the next one.',fol:'Follow @lootboxgr'}
   }
 };
 const sec=document.getElementById('newdrop'); if(!sec) return;
@@ -52,6 +52,11 @@ const css=`
 .nd-go:active{transform:scale(.97)}
 .nd-ig{color:var(--txt,#fff);font-weight:700;text-decoration:none;border-bottom:1.5px solid rgba(43,224,122,.5);padding-bottom:2px}
 .nd-note{display:block;margin-top:22px;font-size:.88rem;color:var(--mut,rgba(255,255,255,.6))}
+.nd-gw{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding:14px 18px;border-radius:12px;border:1.5px dashed rgba(43,224,122,.4);background:rgba(43,224,122,.06);font-size:.95rem;color:var(--txt,#fff)}
+.nd-gw b{color:var(--g)}
+.nd-gw a{margin-left:auto;white-space:nowrap;font-weight:800;color:#04140b;background:var(--g);padding:8px 14px;border-radius:999px;text-decoration:none;font-size:.85rem}
+.nd[data-theme=manga] .nd-gw{border:2.5px solid #0a0a0c;box-shadow:4px 4px 0 #0a0a0c;background:#10261a}
+@media (max-width:860px){.nd-gw a{margin-left:0}}
 @media (hover:hover){.nd-go:hover{transform:translateY(-2px)}.nd-th button:hover{border-color:rgba(43,224,122,.6)}.nd-ig:hover{border-color:var(--g)}}
 /* manga theme */
 .nd[data-theme=manga] .nd-frame{border:3px solid #0a0a0c;border-radius:14px;box-shadow:8px 8px 0 #0a0a0c,0 0 60px rgba(43,224,122,.25)}
@@ -89,6 +94,7 @@ function render(){
       <ul class="nd-th">${DROP.shots.map(([s,c],k)=>`<li><button type="button" data-s="${k}" aria-pressed="${k===cur}" aria-label="${c[l]}"><img src="img/${s}.webp" alt="" loading="lazy"></button></li>`).join('')}</ul>
       <div class="nd-act">${idx>=0?`<button class="nd-go" type="button">${t.go}</button>`:''}<a class="nd-ig" href="${DROP.post}" target="_blank" rel="noopener">${t.ig}</a></div>
       <small class="nd-note">${t.note}</small>
+      <div class="nd-gw"><span>${t.gw}</span><a href="https://www.instagram.com/lootboxgr/" target="_blank" rel="noopener">${t.fol}</a></div>
     </div></div>`;
 }
 render();
