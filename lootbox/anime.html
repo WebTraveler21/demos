@@ -324,6 +324,49 @@ footer{background:var(--deep);padding:72px 0 120px;border-top:3px solid var(--in
 @media (max-width:900px){.trust-in{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.panels{grid-template-columns:1fr 1fr}.prod{box-shadow:4px 4px 0 var(--ink);border-width:3px}.prod .pim{border-bottom-width:3px}.prod h3{font-size:1rem}.prod .buy span{font-size:.7rem}.prod .add{width:40px;height:40px}.prod .pim .say{display:none}}
 @media (max-width:600px){.nav{gap:10px}.lang{margin-left:auto}}
+/* ===== VAULT: scroll-driven 3D display case ===== */
+.vault{position:relative;height:520vh;background:radial-gradient(120% 70% at 50% 40%,#16224a 0%,#070b1c 62%)}
+.v-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#vcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.v-intro{position:absolute;left:0;right:0;top:clamp(84px,11vh,110px);text-align:center;padding:0 24px;pointer-events:none;transition:opacity .5s var(--out),transform .5s var(--out)}
+.v-intro h2{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.005em;line-height:.92;font-size:clamp(2.8rem,7vw,5.2rem);margin-top:10px;text-shadow:4px 4px 0 var(--ink)}
+.v-intro .v-tag{display:inline-block;font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;font-size:1rem;letter-spacing:.06em;background:var(--moon);color:var(--ink);border:3px solid var(--ink);padding:2px 12px;transform:rotate(-3deg)}
+.v-intro h2 span,.v-intro h2 strong{color:var(--or);font-weight:inherit}
+.v-intro p{color:var(--mut);margin-top:8px;font-size:.95rem}
+.v-intro.off{opacity:0;transform:translateY(-14px)}
+.v-card{position:absolute;left:max(24px,calc((100vw - 1180px)/2 + 24px));top:50%;width:min(400px,38vw);transform:translate(-16px,-50%);opacity:0;pointer-events:none;transition:opacity .35s var(--out),transform .35s var(--out);background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--or);padding:22px}
+.v-card.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.v-card .v-n{font-family:var(--sfx);font-size:1.1rem;color:var(--red);letter-spacing:.06em}
+.v-card h3{font-family:var(--disp);font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95;font-size:clamp(1.9rem,3.2vw,2.6rem);margin:8px 0 8px}
+.v-card p{color:rgba(10,10,12,.72);font-size:.92rem;line-height:1.55}
+.v-card .v-cat{display:inline-block;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--ink);color:var(--moon);margin-bottom:4px}
+.v-act{display:flex;gap:10px;margin-top:18px}
+.v-act .v-go{flex:1;min-height:48px;border-radius:12px;background:var(--or);color:var(--ink);font-weight:800;font-size:.95rem;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .14s}
+.v-act .v-plus{width:48px;height:48px;border-radius:12px;border:3px solid var(--ink);background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:1.3rem;font-weight:800;transition:transform .14s}
+.v-act button:active{transform:scale(.97)}
+.v-dots{display:flex;gap:6px;margin-top:16px}
+.v-dots i{width:22px;height:5px;border-radius:2px;background:rgba(10,10,12,.18);transition:background .3s}
+.v-dots i.on{background:var(--red)}
+.v-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-family:var(--disp);font-weight:900;font-style:italic;font-size:.9rem;color:var(--mut);letter-spacing:.06em;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.v-hint b{color:var(--moon);font-weight:400}
+.v-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
+.v-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--moon));transform-origin:left;transform:scaleX(0)}
+.v-fall{display:none;position:absolute;inset:0;place-items:center;color:var(--mut);text-align:center;padding:24px}
+@media (min-aspect-ratio:5/4) and (min-width:761px){
+  .v-intro{left:max(24px,calc((100vw - 1180px)/2 + 24px));right:auto;top:50%;width:min(440px,36vw);text-align:left;transform:translateY(-50%)}
+  .v-intro.off{transform:translate(-14px,-50%)}
+  .v-intro h2{font-size:clamp(3.4rem,6vw,5.6rem)}
+  .v-intro p{font-size:1.05rem}
+}
+@media (max-width:760px){
+  .vault{height:480vh}
+  .v-card{left:16px;right:16px;width:auto;top:auto;bottom:max(84px,calc(env(safe-area-inset-bottom) + 84px));transform:translateY(16px);padding:16px 18px}
+  .v-card.on{transform:translateY(0)}
+  .v-card h3{font-size:1.6rem;margin:4px 0 4px}
+  .v-card p{font-size:.84rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .v-act{margin-top:12px}.v-dots{margin-top:12px}
+  .v-hint{bottom:92px}
+}
 </style>
 </head>
 <body>
@@ -365,6 +408,17 @@ footer{background:var(--deep);padding:72px 0 120px;border-top:3px solid var(--in
   <div><b data-k="tr3">Χωρίς πληρωμή τώρα</b><span data-k="tr3p">Τιμή και τρόπος πληρωμής στο DM</span></div>
   <div><b data-k="tr4">Made in Greece</b><span data-k="tr4p">Απαντάμε προσωπικά στο Instagram</span></div>
 </div></div>
+<section class="vault" id="vault" aria-label="Η βιτρίνα">
+  <div class="v-stick">
+    <canvas id="vcv" aria-hidden="true"></canvas>
+    <div class="v-intro" id="vIntro"><div class="v-tag" data-k="vTag">Η βιτρίνα</div><h2 data-k="vH">Άνοιξε τη <strong>βιτρίνα</strong></h2><p data-k="vP">Κάνε scroll και μπες μέσα. Πάτα όποιο κουτί σου αρέσει.</p></div>
+    <div class="v-card" id="vCard" aria-live="polite"><span class="v-n" id="vN">01 / 03</span><br><span class="v-cat" id="vCat"></span><h3 id="vName"></h3><p id="vDesc"></p>
+      <div class="v-act"><button class="v-go" type="button" id="vGo" data-k="vGo">Διάλεξε επιλογές</button><button class="v-plus" type="button" id="vPlus" aria-label="+">＋</button></div>
+      <div class="v-dots"><i></i><i></i><i></i></div></div>
+    <div class="v-hint" id="vHint" data-k="vHint">▼ SCROLL · <b>TAP</b> ΕΝΑ ΚΟΥΤΙ</div>
+    <div class="v-prog"><i id="vProg"></i></div>
+  </div>
+</section>
 
 <section class="page" id="loot">
   <div class="wrap">
@@ -459,7 +513,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 requestAnimationFrame(()=>$('.op').classList.add('go'));
 const T={
-el:{demo:"Demo ιστοσελίδας για το LootBox · Nordlights",sw:"Δες και την 3D εκδοχή →",n1:"Προϊόντα",n2:"Πώς παραγγέλνω",n3:"Print & Paint",n4:"Custom",cta:"Δες τα προϊόντα",ask:"Τιμή: ρώτα μας",addA:"Στο καλάθι",cartL:"Καλάθι",tr1:"Κατά παραγγελία",tr1p:"Κάθε κομμάτι τυπώνεται για σένα",tr2:"Custom σχέδια",tr2p:"Από το αρχείο σου ή απλώς μια ιδέα",tr3:"Χωρίς πληρωμή τώρα",tr3p:"Τιμή και τρόπος πληρωμής στο DM",tr4:"Made in Greece",tr4p:"Απαντάμε προσωπικά στο Instagram",
+el:{demo:"Demo ιστοσελίδας για το LootBox · Nordlights",vTag:"Η βιτρίνα",vH:"Άνοιξε τη <strong>βιτρίνα</strong>",vP:"Κάνε scroll και μπες μέσα. Πάτα όποιο κουτί σου αρέσει.",vGo:"Διάλεξε επιλογές",vHint:"▼ SCROLL · TAP ΣΕ ΕΝΑ ΚΟΥΤΙ",sw:"Δες και την 3D εκδοχή →",n1:"Προϊόντα",n2:"Πώς παραγγέλνω",n3:"Print & Paint",n4:"Custom",cta:"Δες τα προϊόντα",ask:"Τιμή: ρώτα μας",addA:"Στο καλάθι",cartL:"Καλάθι",tr1:"Κατά παραγγελία",tr1p:"Κάθε κομμάτι τυπώνεται για σένα",tr2:"Custom σχέδια",tr2p:"Από το αρχείο σου ή απλώς μια ιδέα",tr3:"Χωρίς πληρωμή τώρα",tr3p:"Τιμή και τρόπος πληρωμής στο DM",tr4:"Made in Greece",tr4p:"Απαντάμε προσωπικά στο Instagram",
 hP:"Φιγούρες, βάσεις για χειριστήρια, μπρελόκ και δώρα. Εσύ μας λες την ιδέα, εμείς την τυπώνουμε σε 3D.",h1b:"Στείλε την ιδέα σου",h2b:"Custom παραγγελία",
 lTag:"ΠΡΟΪΟΝΤΑ",lH:"Διάλεξε<br>το loot σου.",lP:"Βάλε στο καλάθι ό,τι σου αρέσει και στείλε μας την παραγγελία στο Instagram. Όλα φτιάχνονται κατά παραγγελία και αλλάζουν σε χρώμα, μέγεθος ή σχέδιο.",
 pn:"<strong>Πόσο κάνει;</strong> Εξαρτάται από μέγεθος, σχέδιο και υλικό. Στείλε μας την ιδέα σου και η τιμή με τον τρόπο πληρωμής σού έρχονται στο DM.",
@@ -470,7 +524,7 @@ q1:"ΤΙ ΘΕΛΕΙΣ;",q2:"ΜΕΓΕΘΟΣ",q3:"ΦΙΝΙΡΙΣΜΑ",q4:"ΧΡΩΜ
 tTag:"ΤΟ ΜΗΝΥΜΑ ΣΟΥ",send:"Στείλε στο Instagram",copy:"Αντιγραφή μηνύματος",tNote:"Πατώντας «Στείλε», το μήνυμα αντιγράφεται και ανοίγει η συνομιλία μας. Κάνε επικόλληση, επισύναψε το αρχείο ή τη φωτογραφία, και σου απαντάμε με τιμή και τρόπο πληρωμής.",
 copied:"Το μήνυμα αντιγράφηκε ✓ Κάνε επικόλληση στο DM μας.",want:"Θέλω κάτι παρόμοιο",foot:"© 2026 LootBox · 3D Printing · Ελλάδα. Οι φωτογραφίες είναι από το Instagram του LootBox. Demo από Nordlights, δεν είναι ακόμα δημόσιο.",
 mHi:"Γεια σας! Θέλω μια custom 3D εκτύπωση:",mType:"Τύπος",mSize:"Μέγεθος",mFin:"Φινίρισμα",mCol:"Χρώματα",mIdea:"Ιδέα",mFile:"Αρχείο",mFileN:"(θα το επισυνάψω εδώ)",mName:"Όνομα",like:"Κάτι σαν: ",paintIdea:"Φιγούρα άβαφη, για βάψιμο"},
-en:{demo:"Website demo for LootBox · Nordlights",sw:"See the 3D version →",n1:"Products",n2:"How to order",n3:"Print & Paint",n4:"Custom",cta:"See the products",ask:"Price: ask us",addA:"Add to cart",cartL:"Cart",tr1:"Made to order",tr1p:"Every piece is printed for you",tr2:"Custom designs",tr2p:"From your file or just an idea",tr3:"No payment now",tr3p:"Price and how to pay in your DMs",tr4:"Made in Greece",tr4p:"We reply personally on Instagram",
+en:{demo:"Website demo for LootBox · Nordlights",vTag:"The display case",vH:"Open the <strong>case</strong>",vP:"Scroll to step inside. Tap any box you like.",vGo:"Choose options",vHint:"▼ SCROLL · TAP ANY BOX",sw:"See the 3D version →",n1:"Products",n2:"How to order",n3:"Print & Paint",n4:"Custom",cta:"See the products",ask:"Price: ask us",addA:"Add to cart",cartL:"Cart",tr1:"Made to order",tr1p:"Every piece is printed for you",tr2:"Custom designs",tr2p:"From your file or just an idea",tr3:"No payment now",tr3p:"Price and how to pay in your DMs",tr4:"Made in Greece",tr4p:"We reply personally on Instagram",
 hP:"Figures, controller stands, keychains and gifts. You bring the idea, we 3D print it.",h1b:"Send us your idea",h2b:"Custom order",
 lTag:"PRODUCTS",lH:"Pick<br>your loot.",lP:"Add what you like to the cart and send us the order on Instagram. Everything is made to order and can change in colour, size or design.",
 pn:"<strong>How much?</strong> It depends on size, design and material. Send us your idea and the price and how to pay come to your DMs.",
@@ -550,5 +604,194 @@ $('.lang').addEventListener('click',()=>setTimeout(()=>{SHOP.refresh();updM()},0
 </script>
 <script src="shop.js?v=2"></script>
 <script>SHOP.init({items:ITEMS,opt:OPT,lang:()=>L,cat:catName});updM();addEventListener('click',()=>setTimeout(updM,50));</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const sec=document.getElementById('vault'), cv=document.getElementById('vcv');
+const card=document.getElementById('vCard'), intro=document.getElementById('vIntro'), hint=document.getElementById('vHint'), prog=document.getElementById('vProg');
+const mobile=()=>innerWidth<=760;
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){sec.remove();throw e}
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobile()?1.25:1.5));
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+scene.fog=new THREE.Fog(0x070b1c,14,30);
+const cam=new THREE.PerspectiveCamera(32,1,.1,80);
+
+/* ---------- layout: 3 cols x 4 shelves ---------- */
+const IX=n=>ITEMS.findIndex(x=>x.img===n);
+const ORDER=[['ff7-stand','igris','warhammer-stand'],['devil-fruit','keychain-lex','stand-hands'],['console-keychains','aek-eagle','ps-stands'],['keychains','vase','xmas-collection']].map(r=>r.map(IX));
+const FEAT=['igris','devil-fruit','aek-eagle'].map(IX);               // igris, devil fruit, aek eagle
+const COLX=[-1.32,0,1.32], ROWY=[2.28,.76,-.76,-2.28];
+const BW=1.04, BH=1.3, BD=.42, SH_Z=0;
+
+/* ---------- cabinet ---------- */
+const metal=new THREE.MeshStandardMaterial({color:0x0a0a0c,metalness:.85,roughness:.35});
+const add=(g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);scene.add(o);return o};
+const W=4.5,H=6.4;
+add(new THREE.BoxGeometry(.16,H+.5,1.1),metal,-W/2-.08,0,-.05);
+add(new THREE.BoxGeometry(.16,H+.5,1.1),metal,W/2+.08,0,-.05);
+add(new THREE.BoxGeometry(W+.48,.22,1.1),metal,0,-H/2-.14,-.05);
+add(new THREE.BoxGeometry(W+.48,.9,1.1),metal,0,H/2+.45,-.05);
+// back panel with subtle grid
+const bc=document.createElement('canvas');bc.width=512;bc.height=720;const bx=bc.getContext('2d');
+const bg=bx.createLinearGradient(0,0,0,720);bg.addColorStop(0,'#1b2a5c');bg.addColorStop(.5,'#0f1838');bg.addColorStop(1,'#080c1f');
+bx.fillStyle=bg;bx.fillRect(0,0,512,720);bx.fillStyle='rgba(255,233,176,.07)';for(let y=0;y<=720;y+=14)for(let x=(y/14%2)*7;x<=512;x+=14){bx.beginPath();bx.arc(x,y,2.2,0,7);bx.fill()}
+const backTex=new THREE.CanvasTexture(bc);backTex.colorSpace=THREE.SRGBColorSpace;
+add(new THREE.PlaneGeometry(W,H),new THREE.MeshStandardMaterial({map:backTex,roughness:.9,emissive:0xffffff,emissiveMap:backTex,emissiveIntensity:.35}),0,0,-.55);
+// glass shelves with glowing front edge
+const glass=new THREE.MeshStandardMaterial({color:0x9fb6c8,metalness:.2,roughness:.08,transparent:true,opacity:.22});
+const glow=new THREE.MeshBasicMaterial({color:0xffe9b0});
+ROWY.forEach(y=>{const sy=y-BH/2-.04;add(new THREE.BoxGeometry(W,.04,1),glass,0,sy,-.05);add(new THREE.BoxGeometry(W,.018,.018),glow,0,sy+.025,.44);
+  const l=new THREE.PointLight(0xfff1dc,5,3.2,1.6);l.position.set(0,y+BH/2+.15,.55);scene.add(l)});
+// neon sign in header
+const nc=document.createElement('canvas');nc.width=1024;nc.height=192;const nx=nc.getContext('2d');
+const neonTex=new THREE.CanvasTexture(nc);neonTex.colorSpace=THREE.SRGBColorSpace;
+const sign=add(new THREE.PlaneGeometry(3.4,.64),new THREE.MeshBasicMaterial({map:neonTex,transparent:true,toneMapped:false}),0,H/2+.45,.51);
+function drawSign(){nx.clearRect(0,0,1024,192);nx.font='150px Bangers,Impact,sans-serif';nx.textAlign='center';nx.textBaseline='middle';
+  nx.lineJoin='round';nx.lineWidth=14;nx.strokeStyle='#0a0a0c';nx.fillStyle='#ff6a1a';nx.strokeText('LOOTBOX',520,108);nx.fillText('LOOTBOX',520,108);nx.strokeText('LOOTBOX',512,100);nx.shadowColor='#ffe9b0';nx.shadowBlur=24;nx.fillStyle='#ffe9b0';nx.fillText('LOOTBOX',512,100);neonTex.needsUpdate=true}
+// glass doors
+const doorMat=new THREE.MeshStandardMaterial({color:0x9ab8e8,metalness:.6,roughness:.05,transparent:true,opacity:.1,envMapIntensity:.7,depthWrite:false});
+const edge=new THREE.MeshStandardMaterial({color:0xff6a1a,metalness:.9,roughness:.3});
+const doors=[-1,1].map(sx=>{const g=new THREE.Group();const p=new THREE.Mesh(new THREE.PlaneGeometry(W/2,H),doorMat);g.add(p);
+  const h=new THREE.Mesh(new THREE.BoxGeometry(.05,1.1,.06),edge);h.position.set(-sx*(W/4-.16),0,.05);g.add(h);
+  g.position.set(sx*W/4,0,.56);scene.add(g);return g});
+// lights
+scene.add(new THREE.AmbientLight(0xffffff,.25));
+const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(2,4,6);scene.add(key);
+const rim=new THREE.PointLight(0xff6a1a,16,12,1.4);rim.position.set(-3.6,-1,2.4);scene.add(rim);
+const spot=new THREE.SpotLight(0xffffff,0,6,.42,.6,1.2);scene.add(spot);scene.add(spot.target);
+
+/* ---------- collector boxes ---------- */
+const boxGeo=new RoundedBoxGeometry(BW,BH,BD,4,.05);
+const faceGeo=new THREE.PlaneGeometry(BW*.94,BH*.94);
+const boxes=[];const RED=new THREE.Color(0xd9561a);
+function wrap(ctx,txt,max){const w=txt.split(' ');let line='',out=[];for(const x of w){const t=line?line+' '+x:x;if(ctx.measureText(t).width>max&&line){out.push(line);line=x}else line=t}out.push(line);return out.slice(0,2)}
+function drawFace(b){const c=b.cnv,x=c.getContext('2d'),it=ITEMS[b.i];const Wc=512,Hc=640;
+  x.fillStyle='#f6efe2';x.fillRect(0,0,Wc,Hc);
+  x.fillStyle='rgba(10,10,12,.06)';for(let yy=0;yy<Hc;yy+=12)for(let xx=(yy/12%2)*6;xx<Wc;xx+=12){x.beginPath();x.arc(xx,yy,1.6,0,7);x.fill()}
+  x.fillStyle='#ff6a1a';x.fillRect(0,0,Wc,64);x.fillStyle='#0a0a0c';x.fillRect(0,64,Wc,6);
+  x.fillStyle='#0a0a0c';x.font='44px Bangers,Impact,sans-serif';x.textBaseline='middle';x.fillText('LOOTBOX',22,36);
+  x.textAlign='right';x.font='800 22px Commissioner,sans-serif';x.fillText((CATS.find(q=>q[0]===it.c)||[0,{el:'',en:''}])[1][L].toUpperCase(),Wc-20,36);x.textAlign='left';
+  const px=26,py=88,pw=Wc-52,ph=410;
+  x.fillStyle='#0a0a0c';x.fillRect(px+8,py+8,pw,ph);
+  x.save();x.beginPath();x.rect(px,py,pw,ph);x.clip();x.fillStyle='#000';x.fillRect(px,py,pw,ph);
+  if(b.img&&b.img.complete&&b.img.naturalWidth){const im=b.img,s=Math.max(pw/im.naturalWidth,ph/im.naturalHeight);const iw=im.naturalWidth*s,ih=im.naturalHeight*s;x.drawImage(im,px+(pw-iw)/2,py+(ph-ih)/2,iw,ih)}
+  x.restore();x.strokeStyle='#0a0a0c';x.lineWidth=6;x.strokeRect(px,py,pw,ph);
+  x.fillStyle='#0a0a0c';x.font='italic 900 46px "Fira Sans Extra Condensed",Impact,sans-serif';x.textBaseline='alphabetic';
+  const ln=wrap(x,it.n[L].toUpperCase(),Wc-48);ln.forEach((t,k)=>x.fillText(t,24,py+ph+(ln.length>1?56:76)+k*44));
+  x.strokeStyle='#0a0a0c';x.lineWidth=10;x.strokeRect(5,5,Wc-10,Hc-10);
+  b.tex.needsUpdate=true}
+ORDER.forEach((row,r)=>row.forEach((i,c)=>{
+  const g=new THREE.Group();g.position.set(COLX[c],ROWY[r],SH_Z);scene.add(g);
+  const shell=new THREE.Mesh(boxGeo,new THREE.MeshStandardMaterial({color:0x8a1410,metalness:.35,roughness:.45}));g.add(shell);
+  const cnv=document.createElement('canvas');cnv.width=512;cnv.height=640;
+  const tex=new THREE.CanvasTexture(cnv);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+  const face=new THREE.Mesh(faceGeo,new THREE.MeshStandardMaterial({map:tex,roughness:.35,metalness:0,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.22}));face.position.z=BD/2+.002;g.add(face);
+  const b={i,g,face,shell,cnv,tex,base:g.position.clone(),lift:0,hover:0};
+  const img=new Image();img.onload=()=>drawFace(b);img.src='img/'+ITEMS[i].img+'.webp';b.img=img;
+  face.userData.b=b;shell.userData.b=b;boxes.push(b);
+}));
+const featB=FEAT.map(i=>boxes.find(b=>b.i===i));
+function redrawAll(){drawSign();boxes.forEach(drawFace)}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(redrawAll);
+
+/* ---------- camera poses ---------- */
+const tanH=Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+let aspect=1;
+function widePose(){
+  if(aspect>1.25){const d=(H+1.8)/2/tanH;const vw=2*d*tanH*aspect;const sx=-Math.min(vw*.2,vw/2-(W/2+.5));return {p:new THREE.Vector3(sx,.25,d+.6),t:new THREE.Vector3(sx,.25,0)}}
+  const fitH=(H+1.6)/2/tanH, fitW=(W+.9)/2/(tanH*aspect);const d=Math.max(fitH,fitW);
+  const vh=2*(d+.6)*tanH;const oy=mobile()?vh*.1:0;
+  return {p:new THREE.Vector3(0,.2+oy,d+.6),t:new THREE.Vector3(0,.2+oy,0)}}
+function focusPose(b){const o=b.base;
+  if(mobile()){const d=Math.max((BW*.62)/(tanH*aspect),2.6);const off=-.15*(2*d*tanH);return {p:new THREE.Vector3(o.x,o.y+off+.05,o.z+.5+d),t:new THREE.Vector3(o.x,o.y+off,o.z+.5)}}
+  const d=3.5,dx=-Math.min(1.05,.42*aspect);return {p:new THREE.Vector3(o.x+dx,o.y+.06,o.z+.5+d),t:new THREE.Vector3(o.x+dx,o.y,o.z+.5)}}
+
+/* ---------- scroll timeline (each state has a hold plateau) ---------- */
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const seg=(p,a,b)=>ease(THREE.MathUtils.clamp((p-a)/(b-a),0,1));
+// [start,end] of moves; holds are the gaps between them
+const TL={doors:[.06,.17],dive:[.2,.32],pan1:[.45,.53],pan2:[.66,.74],out:[.88,.98]};
+function state(p){
+  const W0=widePose(),F=featB.map(focusPose);
+  const lerpPose=(A,B,k)=>({p:A.p.clone().lerp(B.p,k),t:A.t.clone().lerp(B.t,k)});
+  let pose,active=-1,arc=0;
+  if(p<TL.dive[1]){const k=seg(p,...TL.dive);pose=lerpPose(W0,F[0],k);if(k>.85)active=0}
+  else if(p<TL.pan1[1]){const k=seg(p,...TL.pan1);pose=lerpPose(F[0],F[1],k);arc=Math.sin(k*Math.PI);active=k<.5?0:1}
+  else if(p<TL.pan2[1]){const k=seg(p,...TL.pan2);pose=lerpPose(F[1],F[2],k);arc=Math.sin(k*Math.PI);active=k<.5?1:2}
+  else{const k=seg(p,...TL.out);const mid={p:W0.p.clone().multiplyScalar(.72).add(new THREE.Vector3(0,0,1)),t:W0.t.clone()};pose=lerpPose(F[2],mid,k);active=k<.4?2:-1}
+  // pull the camera back a little mid-pan so the move reads as a swoop
+  pose.p.z+=arc*1.4;
+  return {pose,active,doors:seg(p,...TL.doors)};
+}
+
+/* ---------- UI ---------- */
+let shown=-2;
+function showCard(a){if(a===shown)return;shown=a;
+  if(a<0){card.classList.remove('on');return}
+  card.classList.remove('on');
+  clearTimeout(showCard.t);showCard.t=setTimeout(()=>{const it=ITEMS[FEAT[a]];
+    document.getElementById('vN').textContent=String(a+1).padStart(2,'0')+' / 03';
+    document.getElementById('vCat').textContent=(CATS.find(q=>q[0]===it.c)||[0,{el:'',en:''}])[1][L];
+    document.getElementById('vName').textContent=it.n[L];
+    document.getElementById('vDesc').textContent=it.d[L];
+    card.querySelectorAll('.v-dots i').forEach((d,k)=>d.classList.toggle('on',k===a));
+    card.classList.add('on')},card.classList.contains('on')?0:180);
+}
+document.getElementById('vGo').onclick=()=>{if(shown>=0)SHOP.open(FEAT[shown])};
+document.getElementById('vPlus').onclick=()=>{if(shown>=0)SHOP.quickAdd(FEAT[shown])};
+document.querySelector('.lang')?.addEventListener('click',()=>setTimeout(()=>{redrawAll();const s=shown;shown=-2;showCard(s)},30));
+
+/* ---------- tap / hover ---------- */
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let hov=null,down=null;
+function pick(e){const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);
+  const h=ray.intersectObjects(boxes.flatMap(b=>[b.face,b.shell]),false)[0];return h?h.object.userData.b:null}
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;hov=pick(e);cv.style.cursor=hov?'pointer':'default';kick()});
+cv.addEventListener('pointerleave',()=>{hov=null;kick()});
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(moved>8)return;const b=pick(e);if(b)SHOP.open(b.i)});
+
+/* ---------- render loop (only while visible) ---------- */
+let visible=false,raf=0,P=0,curP=0;
+function resize(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;aspect=w/h;cam.aspect=aspect;cam.updateProjectionMatrix();renderer.setSize(w,h,false)}
+function readScroll(){const r=sec.getBoundingClientRect();const span=r.height-innerHeight;P=THREE.MathUtils.clamp(-r.top/span,0,1)}
+const look=new THREE.Vector3();let last=performance.now(),idle=0;
+function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;
+  curP+=(P-curP)*Math.min(1,dt*9);
+  const S=state(curP);
+  cam.position.copy(S.pose.p);look.copy(S.pose.t);cam.lookAt(look);
+  doors.forEach((d,k)=>{const sx=k?1:-1;d.position.x=sx*(W/4+S.doors*(W/2-.05));d.position.z=.56+S.doors*.12});
+  const t=now/1000;let moving=Math.abs(P-curP)>.0004;
+  boxes.forEach(b=>{const isA=S.active>=0&&featB[S.active]===b;const tl=isA?1:0,th=(hov===b&&!isA)?1:0;
+    b.lift+=(tl-b.lift)*Math.min(1,dt*6);b.hover+=(th-b.hover)*Math.min(1,dt*10);
+    if(Math.abs(tl-b.lift)>.002||Math.abs(th-b.hover)>.002)moving=true;
+    b.g.position.z=b.base.z+b.lift*.5+b.hover*.12;
+    b.g.rotation.y=b.lift*Math.sin(t*.8)*.16+b.hover*-.06;
+    b.g.rotation.x=b.lift*Math.sin(t*.6+1)*.04;
+    const dim=S.active>=0&&!isA?.32:1;b.face.material.emissiveIntensity=.22*dim+b.lift*.12;b.face.material.color.setScalar(dim);b.shell.material.color.copy(RED).multiplyScalar(dim);
+  });
+  if(S.active>=0){const b=featB[S.active];spot.position.set(b.base.x+.6,b.base.y+1.8,b.base.z+2.4);spot.target.position.copy(b.g.position);spot.intensity+=(26-spot.intensity)*Math.min(1,dt*5);moving=true}
+  else spot.intensity*=.9;
+  renderer.render(scene,cam);
+  intro.classList.toggle('off',curP>.15);
+  hint.style.opacity=(curP<.9&&!(mobile()&&S.active>=0))?1:0;
+  prog.style.transform=`scaleX(${curP})`;
+  showCard(S.active);
+  if(visible&&(moving||S.active>=0))raf=requestAnimationFrame(frame);
+}
+function kick(){if(visible&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){resize();readScroll();curP=P;kick()}},{rootMargin:'80px'}).observe(sec);
+addEventListener('scroll',()=>{if(!visible)return;readScroll();kick()},{passive:true});
+addEventListener('resize',()=>{resize();readScroll();kick()});
+resize();readScroll();curP=P;
+</script>
 </body>
 </html>

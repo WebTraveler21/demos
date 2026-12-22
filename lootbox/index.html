@@ -929,7 +929,7 @@ let aspect=1;
 function widePose(){
   if(aspect>1.25){const d=(H+1.8)/2/tanH;const vw=2*d*tanH*aspect;const sx=-Math.min(vw*.2,vw/2-(W/2+.5));return {p:new THREE.Vector3(sx,.25,d+.6),t:new THREE.Vector3(sx,.25,0)}}
   const fitH=(H+1.6)/2/tanH, fitW=(W+.9)/2/(tanH*aspect);const d=Math.max(fitH,fitW);
-  const vh=2*(d+.6)*tanH;const oy=mobile()?vh*.07:0;
+  const vh=2*(d+.6)*tanH;const oy=mobile()?vh*.1:0;
   return {p:new THREE.Vector3(0,.2+oy,d+.6),t:new THREE.Vector3(0,.2+oy,0)}}
 function focusPose(b){const o=b.base;
   if(mobile()){const d=Math.max((BW*.62)/(tanH*aspect),2.6);const off=-.15*(2*d*tanH);return {p:new THREE.Vector3(o.x,o.y+off+.05,o.z+.5+d),t:new THREE.Vector3(o.x,o.y+off,o.z+.5)}}
