@@ -384,6 +384,7 @@ nav{background:rgba(5,3,7,.74);border-bottom:1px solid rgba(255,31,61,.22)}
   .sticker.s1{right:auto;left:62%;top:-18px}
 }
 @media (prefers-reduced-motion:reduce){.h-copy h1 em{animation:none}}
+.nwb{position:absolute;z-index:3;top:10px;right:10px;font:900 .78rem/1 var(--disp);letter-spacing:.12em;padding:6px 10px;border-radius:999px;background:#2be07a;color:#04140b;box-shadow:0 6px 18px rgba(43,224,122,.45)}
 </style>
 </head>
 <body>
@@ -433,6 +434,8 @@ nav{background:rgba(5,3,7,.74);border-bottom:1px solid rgba(255,31,61,.22)}
   <div><b data-k="tr4">Made in Greece</b><span data-k="tr4p">Απαντάμε προσωπικά στο Instagram</span></div>
 </div></div>
 <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<section id="newdrop" data-theme="neon"></section>
 
 <section class="drop" id="drop" aria-label="Loot drop">
   <div class="d-stick">
@@ -614,7 +617,8 @@ const ITEMS=[
 {img:"keychain-lex",c:"custom",r:"rare",n:{el:"Μπρελόκ ΛΕΞ",en:"ΛΕΞ keychain"},d:{el:"Minimal μπρελόκ σε μαύρο και λευκό, εμπνευσμένο από το logo του ΛΕΞ. Για όσους ξέρουν.",en:"A minimal black-and-white keychain inspired by ΛΕΞ's logo. If you know, you know."}},
 {img:"aek-eagle",c:"custom",r:"legendary",n:{el:"Δικέφαλος αετός ΑΕΚ",en:"AEK double-headed eagle"},d:{el:"Ο δικέφαλος με τις λεπτομέρειες και τα χρώματα της ΑΕΚ. Έχεις κι εσύ μια ιδέα; Στείλε μας.",en:"The double-headed eagle in AEK's colours and detail. Got an idea of your own? Send it over."}},
 {img:"vase",c:"home",r:"rare",n:{el:"Γεωμετρικό βάζο",en:"Faceted vase"},d:{el:"Το 3D printing δεν σταματά στο gaming: διακοσμητικά σπιτιού, βάσεις κοσμημάτων και αξεσουάρ γραφείου.",en:"3D printing doesn't stop at gaming: home decor, jewellery holders and desk accessories."}},
-{img:"xmas-collection",c:"xmas",r:"seasonal",n:{el:"Christmas Collection",en:"Christmas Collection"},d:{el:"Gaming στολίδια για το δέντρο: pixel αστέρια, φαντασματάκια, κονσόλες και ήρωες με σκουφάκι.",en:"Gaming ornaments for your tree: pixel stars, ghosts, consoles and heroes in Santa hats."}}
+{img:"xmas-collection",c:"xmas",r:"seasonal",n:{el:"Christmas Collection",en:"Christmas Collection"},d:{el:"Gaming στολίδια για το δέντρο: pixel αστέρια, φαντασματάκια, κονσόλες και ήρωες με σκουφάκι.",en:"Gaming ornaments for your tree: pixel stars, ghosts, consoles and heroes in Santa hats."}},
+{img:"doom-mask",c:"fig",r:"legendary",nw:1,n:{el:"Dr. Doom Mask",en:"Dr. Doom Mask"},d:{el:"Η νέα δημιουργία του LootBox: μάσκα με ανάγλυφα σχέδια, ξεχωριστό design και πράσινη κουκούλα. Από την ιδέα στην πραγματικότητα, μέσα από την 3D εκτύπωση.",en:"The newest LootBox creation: a mask with carved patterns, a one-off design and a green hood. From idea to reality, through 3D printing."}},
 ];
 const RAR={common:"Common",rare:"Rare",epic:"Epic",legendary:"Legendary",seasonal:"Seasonal"};
 const OPT={
@@ -629,7 +633,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
 function renderTicker(){const w=["Custom keychains","Collectible figures","Gaming accessories","Personalized gifts","Custom 3D prints","Gear up. Level up."];$('#tk').innerHTML=[...w,...w,...w,...w].map(x=>`<span>${x}</span>`).join('');}
 function renderChips(){$('#chips').innerHTML=CATS.map(([k,n])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${st.cat===k}">${n[L]}</button>`).join('');}
-function renderGrid(){$('#grid').innerHTML=ITEMS.map((it,i)=>`<article class="card rv${st.cat!=='all'&&st.cat!==it.c?' hide':''}" data-i="${i}"><button class="ph" type="button" data-open="${i}" aria-label="${it.n[L]}"><span class="rar">${CATS.find(c=>c[0]===it.c)[1][L]}</span><img src="img/${it.img}.webp" alt="${it.n[L]}" loading="lazy"></button><div class="cb"><h3>${it.n[L]}</h3><p>${it.d[L]}</p><div class="buy"><span>${T[L].ask}</span><button class="add" type="button" data-add="${i}" aria-label="${T[L].addA}">＋</button></div></div></article>`).join('');observeRv();}
+function renderGrid(){$('#grid').innerHTML=ITEMS.map((it,i)=>[it,i]).sort((a,b)=>(b[0].nw|0)-(a[0].nw|0)).map(([it,i])=>`<article class="card rv${st.cat!=='all'&&st.cat!==it.c?' hide':''}" data-i="${i}"><button class="ph" type="button" data-open="${i}" aria-label="${it.n[L]}">${it.nw?'<b class="nwb">NEW</b>':''}<span class="rar">${CATS.find(c=>c[0]===it.c)[1][L]}</span><img src="img/${it.img}.webp" alt="${it.n[L]}" loading="lazy"></button><div class="cb"><h3>${it.n[L]}</h3><p>${it.d[L]}</p><div class="buy"><span>${T[L].ask}</span><button class="add" type="button" data-add="${i}" aria-label="${T[L].addA}">＋</button></div></div></article>`).join('');observeRv();}
 function renderOpts(){
   const mk=(id,key,multi)=>{$(id).innerHTML=OPT[key].map(([v,n])=>key==='col'?`<button class="sw" type="button" data-v="${v}" style="background:${v}" aria-pressed="${st.col.has(v)}" aria-label="${n[L]}" title="${n[L]}"></button>`:`<button class="opt" type="button" data-v="${v}" aria-pressed="${st[key]===v}">${n[L]}</button>`).join('');};
   mk('#oType','type');mk('#oSize','size');mk('#oFin','fin');mk('#oCol','col');
@@ -675,11 +679,12 @@ function updM(){const n=JSON.parse(localStorage.getItem('lb-cart')||'[]').reduce
 
 <script src="shop.js?v=2"></script>
 <script>SHOP.init({items:ITEMS,opt:OPT,lang:()=>L,cat:c=>CATS.find(x=>x[0]===c)[1][L]});updM();addEventListener('click',()=>setTimeout(updM,50));</script>
+<script src="drop.js?v=1"></script>
 
 <script>
 (()=>{
 const sec=document.getElementById('drop'),ring=document.getElementById('dRing');
-const FEAT=['igris','devil-fruit','aek-eagle','ff7-stand','warhammer-stand','stand-hands','xmas-collection','console-keychains'].map(n=>ITEMS.findIndex(x=>x.img===n)).filter(i=>i>=0);
+const FEAT=['doom-mask','igris','devil-fruit','aek-eagle','ff7-stand','warhammer-stand','stand-hands','xmas-collection','console-keychains'].map(n=>ITEMS.findIndex(x=>x.img===n)).filter(i=>i>=0);
 const BUB=['WOW!','POW!','BOOM!','EPIC!','WOW!','YES!','HO HO!','LOOT!'];
 const N=FEAT.length;document.getElementById('dTot').textContent=String(N).padStart(2,'0');
 const cards=FEAT.map((i,k)=>{const b=document.createElement('button');b.type='button';b.className='d-card';b.innerHTML=`<img src="img/${ITEMS[i].img}.webp" alt="" loading="lazy"><span class="bub">${BUB[k%BUB.length]}</span><span class="d-t"></span>`;b.onclick=()=>{if(Math.round(cur)%N===k||Math.abs(diff(k,cur))<.5)SHOP.open(i);else goTo(k)};ring.appendChild(b);return b});

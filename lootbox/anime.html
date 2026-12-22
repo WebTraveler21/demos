@@ -367,6 +367,7 @@ footer{background:var(--deep);padding:72px 0 120px;border-top:3px solid var(--in
   .v-act{margin-top:12px}.v-dots{margin-top:12px}
   .v-hint{bottom:92px}
 }
+.nwb{position:absolute;z-index:3;top:10px;right:10px;font:900 .78rem/1 var(--disp);letter-spacing:.12em;padding:6px 10px;border-radius:999px;background:#2be07a;color:#04140b;box-shadow:0 6px 18px rgba(43,224,122,.45)}
 </style>
 </head>
 <body>
@@ -402,6 +403,8 @@ footer{background:var(--deep);padding:72px 0 120px;border-top:3px solid var(--in
 </header>
 
 <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<section id="newdrop" data-theme="manga"></section>
 <div class="trust"><div class="wrap trust-in">
   <div><b data-k="tr1">Κατά παραγγελία</b><span data-k="tr1p">Κάθε κομμάτι τυπώνεται για σένα</span></div>
   <div><b data-k="tr2">Custom σχέδια</b><span data-k="tr2p">Από το αρχείο σου ή απλώς μια ιδέα</span></div>
@@ -551,7 +554,8 @@ const ITEMS=[
 {img:"keychain-lex",c:"custom",r:"rare",n:{el:"Μπρελόκ ΛΕΞ",en:"ΛΕΞ keychain"},d:{el:"Minimal μπρελόκ σε μαύρο και λευκό, εμπνευσμένο από το logo του ΛΕΞ.",en:"A minimal black-and-white keychain inspired by ΛΕΞ's logo."}},
 {img:"print-paint",c:"fig",r:"rare",n:{el:"Φιγούρες για βάψιμο",en:"Figures to paint"},d:{el:"We print it, you paint it. Η φιγούρα έρχεται άβαφη, έτοιμη για τα πινέλα σου.",en:"We print it, you paint it. Your figure arrives unpainted, ready for your brushes."}},
 {img:"xmas-collection",c:"xmas",r:"seasonal",cls:"w",n:{el:"Christmas Collection",en:"Christmas Collection"},d:{el:"Gaming στολίδια για το δέντρο: pixel αστέρια, φαντασματάκια, κονσόλες και ήρωες με σκουφάκι.",en:"Gaming ornaments for your tree: pixel stars, ghosts, consoles and heroes in Santa hats."}},
-{img:"vase",c:"home",r:"rare",cls:"w",n:{el:"Γεωμετρικό βάζο",en:"Faceted vase"},d:{el:"Το 3D printing δεν σταματά στο gaming: διακοσμητικά σπιτιού και αξεσουάρ γραφείου.",en:"3D printing doesn't stop at gaming: home decor and desk accessories."}}
+{img:"vase",c:"home",r:"rare",cls:"w",n:{el:"Γεωμετρικό βάζο",en:"Faceted vase"},d:{el:"Το 3D printing δεν σταματά στο gaming: διακοσμητικά σπιτιού και αξεσουάρ γραφείου.",en:"3D printing doesn't stop at gaming: home decor and desk accessories."}},
+{img:"doom-mask",c:"fig",r:"legendary",nw:1,say:{el:"ΝΕΟ!",en:"NEW!"},n:{el:"Dr. Doom Mask",en:"Dr. Doom Mask"},d:{el:"Η νέα δημιουργία του LootBox: μάσκα με ανάγλυφα σχέδια, ξεχωριστό design και πράσινη κουκούλα. Από την ιδέα στην πραγματικότητα, μέσα από την 3D εκτύπωση.",en:"The newest LootBox creation: a mask with carved patterns, a one-off design and a green hood. From idea to reality, through 3D printing."}},
 ];
 const OPT={
 type:[["key",{el:"Μπρελόκ",en:"Keychain"}],["fig",{el:"Φιγούρα",en:"Figure"}],["stand",{el:"Βάση χειριστηρίου / κινητού",en:"Controller / phone stand"}],["gift",{el:"Δώρο",en:"Gift"}],["xmas",{el:"Χριστουγεννιάτικο",en:"Christmas"}],["other",{el:"Κάτι άλλο",en:"Something else"}]],
@@ -565,7 +569,7 @@ const W=["Custom keychains","Collectible figures","Gaming accessories","Personal
 $('#tk').innerHTML=[...W,...W,...W,...W].map(x=>`<span>${x}</span>`).join('');
 const catName=c=>(CATS.find(x=>x[0]===c)||[0,{el:c,en:c}])[1][L];
 function renderChips(){$('#chips').innerHTML=CATS.map(([k,n])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${st.cat===k}">${n[L]}</button>`).join('')}
-function renderPanels(){$('#panels').innerHTML=ITEMS.map((it,i)=>`<article class="prod rv${st.cat!=='all'&&st.cat!==it.c?' hide':''}" data-i="${i}"><button class="pim" type="button" aria-label="${it.n[L]}"><img src="img/${it.img}.webp" alt="${it.n[L]}" loading="lazy"><em>${catName(it.c)}</em>${it.say?`<span class="say">${it.say[L]}</span>`:''}</button><div class="pb"><h3>${it.n[L]}</h3><div class="buy"><span>${T[L].ask}</span><button class="add" type="button" data-add="${i}" aria-label="${T[L].addA}">＋</button></div></div></article>`).join('');observe()}
+function renderPanels(){$('#panels').innerHTML=ITEMS.map((it,i)=>[it,i]).sort((a,b)=>(b[0].nw|0)-(a[0].nw|0)).map(([it,i])=>`<article class="prod rv${st.cat!=='all'&&st.cat!==it.c?' hide':''}" data-i="${i}"><button class="pim" type="button" aria-label="${it.n[L]}"><img src="img/${it.img}.webp" alt="${it.n[L]}" loading="lazy"><em>${catName(it.c)}</em>${it.nw?'<b class="nwb">NEW</b>':''}${it.say?`<span class="say">${it.say[L]}</span>`:''}</button><div class="pb"><h3>${it.n[L]}</h3><div class="buy"><span>${T[L].ask}</span><button class="add" type="button" data-add="${i}" aria-label="${T[L].addA}">＋</button></div></div></article>`).join('');observe()}
 function renderOpts(){const mk=(id,key)=>{$(id).innerHTML=OPT[key].map(([v,n])=>key==='col'?`<button class="sw" type="button" data-v="${v}" style="background:${v}" aria-pressed="${st.col.has(v)}" aria-label="${n[L]}" title="${n[L]}"></button>`:`<button class="opt" type="button" data-v="${v}" aria-pressed="${st[key]===v}">${n[L]}</button>`).join('')};mk('#oType','type');mk('#oSize','size');mk('#oFin','fin');mk('#oCol','col')}
 const nameOf=(k,v)=>{const f=OPT[k].find(o=>o[0]===v);return f?f[1][L]:'—'};
 function msg(){const t=T[L],l=[t.mHi];if(st.type)l.push(`• ${t.mType}: ${nameOf('type',st.type)}`);if(st.size)l.push(`• ${t.mSize}: ${nameOf('size',st.size)}`);if(st.fin)l.push(`• ${t.mFin}: ${nameOf('fin',st.fin)}`);if(st.col.size)l.push(`• ${t.mCol}: ${[...st.col].map(c=>nameOf('col',c)).join(', ')}`);const i=$('#oIdea').value.trim();if(i)l.push(`• ${t.mIdea}: ${i}`);const f=$('#oFile').files[0];if(f)l.push(`• ${t.mFile}: ${f.name} ${t.mFileN}`);const n=$('#oName').value.trim();if(n)l.push(`• ${t.mName}: ${n}`);return l.join('\n')}
@@ -604,6 +608,7 @@ $('.lang').addEventListener('click',()=>setTimeout(()=>{SHOP.refresh();updM()},0
 </script>
 <script src="shop.js?v=2"></script>
 <script>SHOP.init({items:ITEMS,opt:OPT,lang:()=>L,cat:catName});updM();addEventListener('click',()=>setTimeout(updM,50));</script>
+<script src="drop.js?v=1"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
