@@ -4,7 +4,7 @@
 const DROP={
   img:'doom-mask', date:'22.12',
   post:'https://www.instagram.com/lootboxgr/p/DhQFTWuDdrm/',
-  shots:[['doom-mask',{el:'Η μάσκα',en:'The mask'}],['doom-mask-2',{el:'Από το πλάι',en:'Side angle'}],['doom-mask-3',{el:'Τρία τέταρτα',en:'Three-quarter'}],['doom-mask-hand',{el:'Στο χέρι',en:'In hand'}],['doom-plaque',{el:'«Answers to me»',en:'“Answers to me”'}]],
+  shots:[['doom-mask',{el:'Η μάσκα',en:'The mask'}],['doom-mask-2',{el:'Από το πλάι',en:'Side angle'}],['doom-mask-3',{el:'Τρία τέταρτα',en:'Three-quarter'}]],
   t:{
     el:{eye:'Νέο στο LootBox',title:'Dr. Doom <span>Mask</span>',lead:'A new creation has entered the LootBox!',
         p:'Μάσκα με ανάγλυφα σχέδια, ξεχωριστό design και πράσινη κουκούλα. Από την ιδέα στην πραγματικότητα, μέσα από την 3D εκτύπωση.',
