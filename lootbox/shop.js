@@ -18,8 +18,9 @@ const css=`
 .s-ov.on{opacity:1;pointer-events:auto}
 .s-sheet{position:fixed;z-index:86;left:50%;top:50%;width:min(920px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--s-card);color:var(--s-fg);border:var(--s-line);border-radius:var(--s-rad);box-shadow:var(--s-shadow);transform:translate(-50%,-46%) scale(.97);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.23,1,.32,1),opacity .25s}
 .s-sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
-.s-sheet .s-im{position:relative;min-height:360px;background:#000}
-.s-sheet .s-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-sheet .s-im{position:relative;min-height:360px;background:#000;overflow:hidden}
+.s-sheet .s-im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}.s-sheet .s-im::before{content:'';position:absolute;inset:-30px;background:var(--bg) center/cover;filter:blur(24px) brightness(.45);transform:scale(1.1)}
+.s-th{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:center}.s-th button{width:52px;height:52px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:center/cover;cursor:pointer;opacity:.75;transition:opacity .15s,transform .15s}.s-th button[aria-pressed=true]{border-color:#fff;opacity:1}.s-th button:active{transform:scale(.95)}
 .s-sheet .s-b{padding:28px;display:flex;flex-direction:column;gap:16px}
 .s-sheet .s-cat{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--s-mut)}
 .s-sheet h3{font-family:var(--s-font);font-size:2rem;line-height:1;text-transform:uppercase}
@@ -92,7 +93,7 @@ function bump(){document.querySelectorAll('[data-cart]').forEach(b=>{b.classList
 function chips(k,cur){return (C.opt[k]||[]).map(([v,n])=>k==='col'?`<button type="button" class="s-sw" data-k="${k}" data-v="${v}" style="background:${v}" aria-pressed="${cur===v}" aria-label="${esc(n[L()])}" title="${esc(n[L()])}"></button>`:`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${cur===v}">${esc(n[L()])}</button>`).join('')}
 function open(i){cur=i;const it=C.items[i],s=t();sel={size:null,fin:null,col:null,q:1};
   const sizes=(C.opt.size||[]).filter(o=>o[0]!=='x');
-  sheet.innerHTML=`<button class="s-x" type="button" aria-label="${s.close}">✕</button><div class="s-im"><img src="img/${it.img}.webp" alt="${esc(it.n[L()])}"></div>
+  sheet.innerHTML=`<button class="s-x" type="button" aria-label="${s.close}">✕</button><div class="s-im" style="--bg:url(img/${it.img}.webp)"><img src="img/${it.img}.webp" alt="${esc(it.n[L()])}">${it.g?`<div class="s-th">${it.g.map((g,k)=>`<button type="button" data-g="${g}" aria-pressed="${k===0}" style="background-image:url(img/${g}.webp)" aria-label="${k+1}"></button>`).join('')}</div>`:''}</div>
   <div class="s-b"><span class="s-cat">${esc(C.cat(it.c))}</span><h3>${esc(it.n[L()])}</h3><p>${esc(it.d[L()])}</p><span class="s-price">${s.ask}</span>
   <div class="s-row"><span>${s.size}</span><div class="s-ch">${sizes.map(([v,n])=>`<button type="button" data-k="size" data-v="${v}" aria-pressed="false">${esc(n[L()])}</button>`).join('')}</div></div>
   <div class="s-row"><span>${s.fin}</span><div class="s-ch">${chips('fin')}</div></div>
@@ -124,3 +125,4 @@ function openCart(){renderCart();ov.classList.add('on');dr.classList.add('on')}
 function quickAdd(i){add(i,{size:null,fin:null,col:null,q:1});toast(t().added);bump()}
 window.SHOP={init,open,openCart,quickAdd,refresh:()=>{badge();if(dr&&dr.classList.contains('on'))renderCart()}};
 })();
+document.addEventListener('click',e=>{const b=e.target.closest('.s-th button');if(!b)return;const w=b.closest('.s-im');w.querySelector('img').src=`img/${b.dataset.g}.webp`;w.style.setProperty('--bg',`url(img/${b.dataset.g}.webp)`);w.querySelectorAll('.s-th button').forEach(x=>x.setAttribute('aria-pressed',x===b))});

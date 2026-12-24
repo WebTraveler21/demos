@@ -605,12 +605,12 @@ all:"All",msgHi:"Hi! I'd like a custom 3D print:",msgType:"Type",msgSize:"Size",
 };
 const CATS=[["all",{el:"Όλα",en:"All"}],["setup",{el:"Gaming setup",en:"Gaming setup"}],["fig",{el:"Φιγούρες",en:"Figures"}],["key",{el:"Μπρελόκ",en:"Keychains"}],["custom",{el:"Custom",en:"Custom"}],["home",{el:"Σπίτι",en:"Home"}],["xmas",{el:"Χριστούγεννα",en:"Christmas"}]];
 const ITEMS=[
-{img:"devil-fruit",c:"setup",r:"legendary",n:{el:"Devil Fruit Controller Stand",en:"Devil Fruit Controller Stand"},d:{el:"Βάση χειριστηρίου εμπνευσμένη από το One Piece: μωβ Devil Fruit, χρυσό κοτσάνι και βάση με το Jolly Roger. Το setup σου αποκτά χαρακτήρα.",en:"A controller stand inspired by One Piece: a purple Devil Fruit, golden stem and a Jolly Roger base. Your setup gets a personality."}},
+{img:"devil-fruit-1",g:["devil-fruit-1","devil-fruit-2","devil-fruit-3","devil-fruit-4","devil-fruit-5"],c:"setup",r:"legendary",n:{el:"Devil Fruit Controller Stand",en:"Devil Fruit Controller Stand"},d:{el:"Βάση χειριστηρίου εμπνευσμένη από το One Piece: μωβ Devil Fruit, χρυσό κοτσάνι και βάση με το Jolly Roger. Το setup σου αποκτά χαρακτήρα.",en:"A controller stand inspired by One Piece: a purple Devil Fruit, golden stem and a Jolly Roger base. Your setup gets a personality."}},
 {img:"igris",c:"fig",r:"legendary",n:{el:"Igris · 25 cm",en:"Igris · 25 cm"},d:{el:"Ο Blood-Red Commander από το Solo Leveling. Προτομή 25 cm με λεπτομέρειες στην πανοπλία, έτοιμη για τη συλλογή σου ή για βάψιμο.",en:"The Blood-Red Commander from Solo Leveling. A 25 cm bust with detailed armour, ready for your shelf or your brushes."}},
-{img:"ff7-stand",c:"setup",r:"epic",n:{el:"Final Fantasy VII Stand",en:"Final Fantasy VII Stand"},d:{el:"Βάση χειριστηρίου με το σπαθί και την πόλη του Final Fantasy VII. A legend lives on, στο γραφείο σου.",en:"A controller stand with the sword and city skyline of Final Fantasy VII. A legend lives on, on your desk."}},
-{img:"warhammer-stand",c:"setup",r:"epic",n:{el:"Space Marine Phone Stand",en:"Space Marine Phone Stand"},d:{el:"Βάση κινητού εμπνευσμένη από το Warhammer 40K, με εντυπωσιακές λεπτομέρειες Space Marine. Η δύναμη της Αυτοκρατορίας στο γραφείο σου.",en:"A phone stand inspired by Warhammer 40K, with detailed Space Marine armour. The power of the Imperium on your desk."}},
-{img:"stand-hands",c:"setup",r:"epic",n:{el:"Anime Hand Stands",en:"Anime Hand Stands"},d:{el:"Βάσεις χειριστηρίων σε σχήμα χεριού, εμπνευσμένες από τον κόσμο του gaming και των anime. Λειτουργικές και εντυπωσιακές.",en:"Hand-shaped controller stands inspired by gaming and anime. Useful and show-stopping."}},
-{img:"ps-stands",c:"setup",r:"rare",n:{el:"Game Logo Stands",en:"Game Logo Stands"},d:{el:"Βάσεις για χειριστήρια PlayStation με τα logo των αγαπημένων σου games, όπως The Last of Us και Resident Evil.",en:"PlayStation controller stands with the logos of your favourite games, like The Last of Us and Resident Evil."}},
+{img:"ff7-stand-1",g:["ff7-stand-1","ff7-stand-2","ff7-stand-3"],c:"setup",r:"epic",n:{el:"Final Fantasy VII Stand",en:"Final Fantasy VII Stand"},d:{el:"Βάση χειριστηρίου με το σπαθί και την πόλη του Final Fantasy VII. A legend lives on, στο γραφείο σου.",en:"A controller stand with the sword and city skyline of Final Fantasy VII. A legend lives on, on your desk."}},
+{img:"warhammer-stand-1",g:["warhammer-stand-1","warhammer-stand-2","warhammer-stand-3","warhammer-stand-4"],c:"setup",r:"epic",n:{el:"Space Marine Phone Stand",en:"Space Marine Phone Stand"},d:{el:"Βάση κινητού εμπνευσμένη από το Warhammer 40K, με εντυπωσιακές λεπτομέρειες Space Marine. Η δύναμη της Αυτοκρατορίας στο γραφείο σου.",en:"A phone stand inspired by Warhammer 40K, with detailed Space Marine armour. The power of the Imperium on your desk."}},
+{img:"stand-hands-1",g:["stand-hands-1","stand-hands-2"],c:"setup",r:"epic",n:{el:"Anime Hand Stands",en:"Anime Hand Stands"},d:{el:"Βάσεις χειριστηρίων σε σχήμα χεριού, εμπνευσμένες από τον κόσμο του gaming και των anime. Λειτουργικές και εντυπωσιακές.",en:"Hand-shaped controller stands inspired by gaming and anime. Useful and show-stopping."}},
+{img:"ps-stands-1",g:["ps-stands-1","ps-stands-2","ps-stands-3","ps-stands-4"],c:"setup",r:"rare",n:{el:"Game Logo Stands",en:"Game Logo Stands"},d:{el:"Βάσεις για χειριστήρια PlayStation με τα logo των αγαπημένων σου games, όπως The Last of Us και Resident Evil.",en:"PlayStation controller stands with the logos of your favourite games, like The Last of Us and Resident Evil."}},
 {img:"print-paint",c:"fig",r:"rare",n:{el:"Φιγούρες για βάψιμο",en:"Figures to paint"},d:{el:"We print it, you paint it. Η φιγούρα έρχεται άβαφη, έτοιμη για τα πινέλα σου.",en:"We print it, you paint it. Your figure arrives unpainted, ready for your brushes."}},
 {img:"console-keychains",c:"key",r:"rare",n:{el:"Retro κονσόλες μπρελόκ",en:"Retro console keychains"},d:{el:"Από τις κλασικές retro κονσόλες μέχρι τις πιο σύγχρονες, σε μέγεθος μπρελόκ.",en:"From classic retro consoles to the latest ones, keychain-sized."}},
 {img:"keychains",c:"key",r:"common",n:{el:"Μπρελόκ με ό,τι θες",en:"Keychains, your way"},d:{el:"Logo από games, ομάδες, ονόματα. Small accessories, big game energy.",en:"Game logos, teams, names. Small accessories, big game energy."}},
@@ -677,14 +677,14 @@ $('.lang').addEventListener('click',()=>setTimeout(()=>{SHOP.refresh();updM()},0
 function updM(){const n=JSON.parse(localStorage.getItem('lb-cart')||'[]').reduce((a,b)=>a+b.q,0);$$('.mcount').forEach(e=>e.textContent=n);}
 </script>
 
-<script src="shop.js?v=2"></script>
+<script src="shop.js?v=4"></script>
 <script>SHOP.init({items:ITEMS,opt:OPT,lang:()=>L,cat:c=>CATS.find(x=>x[0]===c)[1][L]});updM();addEventListener('click',()=>setTimeout(updM,50));</script>
 <script src="drop.js?v=3"></script>
 
 <script>
 (()=>{
 const sec=document.getElementById('drop'),ring=document.getElementById('dRing');
-const FEAT=['doom-mask','igris','devil-fruit','aek-eagle','ff7-stand','warhammer-stand','stand-hands','xmas-collection','console-keychains'].map(n=>ITEMS.findIndex(x=>x.img===n)).filter(i=>i>=0);
+const FEAT=['doom-mask','igris','devil-fruit-1','aek-eagle','ff7-stand-1','warhammer-stand-1','stand-hands-1','xmas-collection','console-keychains'].map(n=>ITEMS.findIndex(x=>x.img===n)).filter(i=>i>=0);
 const BUB=['WOW!','POW!','BOOM!','EPIC!','WOW!','YES!','HO HO!','LOOT!'];
 const N=FEAT.length;document.getElementById('dTot').textContent=String(N).padStart(2,'0');
 const cards=FEAT.map((i,k)=>{const b=document.createElement('button');b.type='button';b.className='d-card';b.innerHTML=`<img src="img/${ITEMS[i].img}.webp" alt="" loading="lazy"><span class="bub">${BUB[k%BUB.length]}</span><span class="d-t"></span>`;b.onclick=()=>{if(Math.round(cur)%N===k||Math.abs(diff(k,cur))<.5)SHOP.open(i);else goTo(k)};ring.appendChild(b);return b});
