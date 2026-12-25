@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AEK F.C. · Concept αρχικής με εισιτήρια σε 3D</title>
+<meta name="description" content="Concept από Nordlights: η αρχική του aekfc.gr με ενσωματωμένη αγορά εισιτηρίων σε 3D. Όχι επίσημη σελίδα της ΑΕΚ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd400;--y2:#f2c200;--k:#0a0a0b;--k2:#141416;--k3:#1d1d21;--line:rgba(255,255,255,.09);--mut:#a3a3aa;--r:6px;--R:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:var(--k);color:#f3f3f1;font:16px/1.6 Roboto,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.c{max-width:1200px;margin:0 auto;padding:0 24px}
+.cond{font-family:'Roboto Condensed',sans-serif}
+.bs{color:var(--y);letter-spacing:-.12em;margin-left:.35em;font-weight:300}
+/* concept ribbon */
+.ribbon{background:var(--y);color:#111;font:700 12px/1 'Roboto Condensed';letter-spacing:.04em;text-align:center;padding:7px 12px}
+.ribbon b{font-weight:800}
+/* top utility bar (as on aekfc.gr) */
+.util{background:#000;border-bottom:1px solid var(--line);font:700 12px/1 'Roboto Condensed';letter-spacing:.06em}
+.util .c{display:flex;align-items:center;gap:22px;height:36px}
+.util a{color:#cfcfd4}.util a:hover{color:var(--y)}
+.util .sp{flex:1}
+/* header */
+header.h{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.h .c{display:flex;align-items:center;gap:18px;height:78px}
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.brand .wm{font:800 34px/1 'Roboto Condensed';color:var(--y);letter-spacing:-.02em}
+.brand .wm i{font-style:normal;color:#fff;font-weight:300;font-size:.62em;margin-left:4px}
+.brand small{display:block;font:700 10px/1.25 'Roboto Condensed';letter-spacing:.08em;color:var(--mut);max-width:150px}
+nav.main{display:flex;gap:2px;flex:1;justify-content:center}
+nav.main>div{position:relative}
+nav.main>div>a{display:block;white-space:nowrap;padding:10px 8px;font:700 13px/1 'Roboto Condensed';letter-spacing:.04em;color:#e8e8ea;border-radius:var(--r)}
+nav.main>div>a:hover{color:var(--y)}
+nav.main .dd{position:absolute;left:0;top:100%;min-width:210px;background:var(--k2);border:1px solid var(--line);border-radius:var(--r);padding:8px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s}
+nav.main>div:hover .dd{opacity:1;visibility:visible;transform:none}
+.dd a{display:block;padding:8px 10px;font:700 13px/1.2 'Roboto Condensed';letter-spacing:.03em;color:#cfcfd4;border-radius:4px}.dd a:hover{background:var(--k3);color:var(--y)}
+.hbtn{display:flex;gap:6px;flex-shrink:0}.hbtn .btn{padding:11px 12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:800 13px/1 'Roboto Condensed';letter-spacing:.05em;padding:12px 16px;border-radius:var(--r);border:1px solid var(--line);color:#fff;transition:transform .15s,background .15s;cursor:pointer;background:transparent}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--y);color:#111;border-color:var(--y)}
+@media (hover:hover){.btn:hover{border-color:var(--y)}.btn.y:hover{background:#ffe04d}}
+.burger{display:none;background:none;border:0;color:#fff;font:800 13px 'Roboto Condensed';letter-spacing:.06em;cursor:pointer;padding:10px}
+/* hero */
+.hero{position:relative;padding:28px 0 0}
+.hero .c{display:grid;grid-template-columns:1fr 360px;gap:20px}
+.slides{position:relative;border-radius:var(--R);overflow:hidden;min-height:480px;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .7s cubic-bezier(.23,1,.32,1)}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 6s linear}
+.slide.on img{transform:scale(1)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.88))}
+.slide .tx{position:absolute;left:28px;right:28px;bottom:58px;z-index:2}
+.tag{display:inline-block;font:800 11px/1 'Roboto Condensed';letter-spacing:.1em;background:var(--y);color:#111;padding:6px 8px;border-radius:3px;margin-bottom:12px}
+.slide h2{font:800 clamp(1.6rem,3.2vw,2.6rem)/1.05 'Roboto Condensed';letter-spacing:-.02em;text-wrap:balance;max-width:24ch;text-transform:uppercase}
+.dots{position:absolute;left:28px;bottom:24px;z-index:3;display:flex;gap:8px}
+.dots button{width:34px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.3);cursor:pointer;padding:0}
+.dots button.on{background:var(--y)}
+.nm{background:var(--k2);border:1px solid var(--line);border-radius:var(--R);padding:24px;display:flex;flex-direction:column}
+.nm .k{font:800 12px/1 'Roboto Condensed';letter-spacing:.1em;color:var(--y)}
+.nm .lgue{font:700 12px/1.4 'Roboto Condensed';color:var(--mut);letter-spacing:.04em;margin-top:6px}
+.vs{display:flex;align-items:center;justify-content:space-between;margin:26px 0 18px;text-align:center}
+.vs .t{flex:1}
+.vs .t b{display:block;font:800 30px/1 'Roboto Condensed'}
+.vs .t span{font:700 11px 'Roboto Condensed';color:var(--mut);letter-spacing:.08em}
+.vs .x{font:300 26px 'Roboto Condensed';color:var(--mut);padding:0 8px}
+.when{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;font:700 15px/1.45 'Roboto Condensed';letter-spacing:.02em}
+.when small{display:block;color:var(--mut);font-weight:400;font-family:Roboto;font-size:13px}
+.price{display:flex;align-items:baseline;gap:8px;margin:16px 0}
+.price b{font:800 34px/1 'Roboto Condensed';color:var(--y)}
+.price span{color:var(--mut);font-size:13px}
+.nm .btn{justify-content:center;margin-top:auto}
+.nm .btn+.btn{margin-top:8px}
+/* section heads */
+section{padding:72px 0 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sh h3{font:800 clamp(1.6rem,2.6vw,2.2rem)/1 'Roboto Condensed';letter-spacing:-.01em;text-transform:uppercase}
+.sh a{font:800 12px 'Roboto Condensed';letter-spacing:.08em;color:var(--y)}
+/* 3D tickets */
+.t3d{position:relative}
+.t3d .wrap{display:flex;flex-direction:column;gap:16px}
+.steps{background:var(--k2);border:1px solid var(--line);border-radius:var(--R);padding:20px 24px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:22px;align-items:center}
+.steps .new{grid-column:1/-1;justify-self:start;font:800 11px/1 'Roboto Condensed';letter-spacing:.1em;color:#111;background:var(--y);padding:6px 8px;border-radius:3px;align-self:flex-start}
+.steps p.lead{color:#d8d8dc;font-size:15px;text-wrap:pretty}
+.step{display:flex;gap:14px}
+.step i{font:800 15px/1 'Roboto Condensed';font-style:normal;flex-shrink:0;width:32px;height:32px;border-radius:50%;border:1px solid var(--y);color:var(--y);display:grid;place-items:center}
+.step b{display:block;font:800 15px/1.2 'Roboto Condensed';letter-spacing:.02em;text-transform:uppercase}
+.step span{font-size:13.5px;color:var(--mut);line-height:1.5}
+.steps .btn{justify-content:center;white-space:nowrap}
+.frame{position:relative;border-radius:var(--R);overflow:hidden;border:1px solid rgba(255,212,0,.35);background:#000;height:min(760px,82vh);min-height:560px;box-shadow:0 24px 60px -20px rgba(255,212,0,.18)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;cursor:pointer}
+.poster img{width:100%;height:100%;object-fit:cover}
+.poster::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 30%,rgba(0,0,0,.55))}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.play b{width:84px;height:84px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-size:28px;box-shadow:0 0 0 10px rgba(255,212,0,.18);transition:transform .2s}
+@media (hover:hover){.poster:hover .play b{transform:scale(1.06)}}
+.play span{font:800 16px 'Roboto Condensed';letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 12px #000}
+.fs{position:absolute;right:12px;top:12px;z-index:3;font-size:12px;padding:9px 12px;background:rgba(0,0,0,.6)}
+/* standings + matches */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--k2);border:1px solid var(--line);border-radius:var(--R);padding:24px}
+.card h4{font:800 18px/1 'Roboto Condensed';text-transform:uppercase;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+th{font:700 11px 'Roboto Condensed';letter-spacing:.1em;color:var(--mut)}
+td.n,th.n{text-align:right}
+tr.aek td{color:var(--y);font-weight:700}
+.note{font-size:12.5px;color:var(--mut);margin-top:12px;text-wrap:pretty}
+.mrow{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.mrow .d{font:700 12px/1.3 'Roboto Condensed';color:var(--mut);letter-spacing:.04em}
+.mrow .m{font:800 17px/1.2 'Roboto Condensed';text-transform:uppercase}
+.mrow .m small{display:block;font:400 12.5px Roboto;color:var(--mut);text-transform:none}
+.mrow .s{font:800 20px 'Roboto Condensed';font-variant-numeric:tabular-nums}
+.mrow .s.next{font-size:12px;color:#111;background:var(--y);padding:8px 10px;border-radius:var(--r);letter-spacing:.05em}
+/* news */
+.news{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.nw{background:var(--k2);border:1px solid var(--line);border-radius:var(--R);overflow:hidden;display:flex;flex-direction:column}
+.nw .im{aspect-ratio:16/10;overflow:hidden}
+.nw img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.nw:hover img{transform:scale(1.04)}}
+.nw .b{padding:16px 18px 20px}
+.nw .cat{font:800 11px 'Roboto Condensed';letter-spacing:.1em;color:var(--y)}
+.nw h5{font:700 17px/1.25 'Roboto Condensed';margin-top:6px;text-wrap:balance}
+/* roster */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:800 12px 'Roboto Condensed';letter-spacing:.06em;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#ddd;cursor:pointer}
+.tabs button.on{background:var(--y);color:#111;border-color:var(--y)}
+.roster{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.pl{position:relative;background:linear-gradient(160deg,#1c1c20,#101012);border:1px solid var(--line);border-radius:var(--R);padding:18px 16px 16px;min-height:150px;overflow:hidden}
+.pl .no{position:absolute;right:10px;top:-6px;font:800 76px/1 'Roboto Condensed';color:rgba(255,212,0,.13);font-variant-numeric:tabular-nums}
+.pl .pos{font:800 10.5px 'Roboto Condensed';letter-spacing:.1em;color:var(--y)}
+.pl b{display:block;font:800 17px/1.1 'Roboto Condensed';text-transform:uppercase;margin-top:44px;position:relative}
+.pl span{font-size:12px;color:var(--mut)}
+.pl.coach{grid-column:span 2;background:linear-gradient(160deg,#2a2405,#121212)}
+.pl.coach b{margin-top:20px;font-size:22px}
+.pl.coach p{font-size:13px;color:#cfcfd4;margin-top:8px;max-width:46ch}
+/* arena bento */
+.bento{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px}
+.bento a{position:relative;border-radius:var(--R);overflow:hidden;display:block}
+.bento a:first-child{grid-row:span 2}
+.bento img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+@media (hover:hover){.bento a:hover img{transform:scale(1.04)}}
+.bento a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.8))}
+.bento span{position:absolute;left:16px;bottom:14px;z-index:2;font:800 15px 'Roboto Condensed';letter-spacing:.04em;text-transform:uppercase}
+/* legends */
+.leg{display:flex;gap:12px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.lg{flex:0 0 200px;scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--R);padding:18px;background:var(--k2)}
+.lg b{display:block;font:800 18px/1.1 'Roboto Condensed';text-transform:uppercase;min-height:40px}
+.lg span{font:700 11px 'Roboto Condensed';letter-spacing:.1em;color:var(--y)}
+/* history */
+.hist{position:relative;border-radius:var(--R);overflow:hidden}
+.hist>img{width:100%;height:340px;object-fit:cover;filter:saturate(.9)}
+.hist .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.35));display:flex;flex-direction:column;justify-content:center;padding:40px}
+.hist .ov h4{font:800 clamp(2rem,4vw,3.4rem)/1 'Roboto Condensed';text-transform:uppercase;letter-spacing:-.02em}
+.hist .ov p{max-width:52ch;color:#ddd;margin-top:12px}
+.tl{display:flex;gap:0;overflow-x:auto;margin-top:20px;border-top:2px solid var(--y);scrollbar-width:thin}
+.era{flex:0 0 220px;padding:18px 18px 8px 0;position:relative}
+.era::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--y)}
+.era b{display:block;font:800 22px 'Roboto Condensed';margin-top:6px;font-variant-numeric:tabular-nums}
+.era span{font-size:13.5px;color:#cfcfd4;line-height:1.5;display:block;padding-right:16px}
+/* my aek / newsletter / sponsors */
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.myaek{background:var(--y);color:#111;border-radius:var(--R);padding:28px;display:flex;flex-direction:column;gap:10px}
+.myaek h4{font:800 28px/1 'Roboto Condensed'}
+.myaek p{max-width:44ch}
+.myaek .btn{background:#111;color:var(--y);border-color:#111;align-self:flex-start;margin-top:6px}
+.spons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0;margin-top:72px}
+.spons span{font:800 14px 'Roboto Condensed';letter-spacing:.08em;color:#bdbdc3;padding:10px 16px;border:1px solid var(--line);border-radius:999px}
+footer{padding:48px 0 120px;color:#bdbdc3}
+.fcols{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.fcols h6{font:800 13px 'Roboto Condensed';letter-spacing:.08em;color:#fff;margin-bottom:10px}
+.fcols a{display:block;font-size:13.5px;padding:3px 0}.fcols a:hover{color:var(--y)}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:12.5px;color:var(--mut)}
+.fbot b{color:var(--y)}
+/* sticky ticket bar on phones */
+.mbar{display:none}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.23,1,.32,1),transform .8s cubic-bezier(.23,1,.32,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.slide img{transition:none}}
+/* responsive */
+@media (max-width:1340px){.brand small{display:none}}
+@media (max-width:1240px){nav.main>div>a{padding:10px 6px;font-size:12px}.hbtn .btn:not(.y){display:none}.brand small{display:none}}
+@media (max-width:1000px){
+ nav.main,.hbtn{display:none}.burger{display:block;margin-left:auto}
+ header.h.open nav.main{display:flex;flex-direction:column;position:absolute;top:78px;left:0;right:0;background:var(--k);border-bottom:1px solid var(--line);padding:10px 24px 20px}
+ header.h.open nav.main .dd{display:none}
+ .hero .c,.two,.strip{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.steps .lead{grid-column:1/-1}
+ .news{grid-template-columns:1fr 1fr}.roster{grid-template-columns:repeat(3,1fr)}
+ .bento{grid-template-columns:1fr 1fr;grid-template-rows:220px 180px 180px}.bento a:first-child{grid-column:span 2;grid-row:auto}
+ .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+ html{font-size:14.5px}.c{padding:0 16px}
+ .util .hide-s{display:none}
+ header.h .c{height:64px}.brand .wm{font-size:28px}.brand small{display:none}
+ header.h.open nav.main{top:64px}
+ section{padding-top:56px}
+ .slides{min-height:0;aspect-ratio:4/5}.slide .tx{left:18px;right:18px;bottom:48px}.dots{left:18px}
+ .frame{min-height:0;height:440px}.steps{grid-template-columns:1fr}
+ .news{grid-template-columns:1fr}.roster{grid-template-columns:1fr 1fr}.pl.coach{grid-column:span 2}
+ .bento{grid-template-columns:1fr;grid-template-rows:none}.bento a{height:220px}.bento a:first-child{grid-column:auto}
+ .hist .ov{padding:24px}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:8px;background:rgba(14,14,16,.95);border:1px solid var(--line);border-radius:var(--R);padding:8px;backdrop-filter:blur(8px)}
+ .mbar .btn{flex:1;justify-content:center;min-height:44px}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><b>CONCEPT</b> από Nordlights · Όχι η επίσημη σελίδα της ΑΕΚ · Πρόταση για το aekfc.gr με εισιτήρια σε 3D</div>
+
+<div class="util"><div class="c">
+ <a href="#arena">MEDIA GALLERY</a><a href="#" class="hide-s">S.E.S.</a><a href="#" class="hide-s">KIDS CLUB</a><a href="#arena" class="hide-s">SENSORY ROOM</a>
+ <span class="sp"></span><a href="#">ENGLISH</a><a href="#myaek">MY AEK</a>
+</div></div>
+
+<header class="h" id="hdr"><div class="c">
+ <a class="brand" href="#top" aria-label="AEK FC αρχική"><span class="wm">AEK<i>FC</i></span><small>ΑΘΛΗΤΙΚΗ ΕΝΩΣΙΣ ΚΩΝΣΤΑΝΤΙΝΟΥΠΟΛΕΩΣ</small></a>
+ <nav class="main" id="nav">
+  <div><a href="#matches">ΑΓΩΝΙΣΤΙΚΗ ΠΕΡΙΟΔΟΣ</a><div class="dd"><a href="#news">ΝΕΑ</a><a href="#matches">ΠΡΟΓΡΑΜΜΑ ΑΓΩΝΩΝ</a><a href="#matches">ΒΑΘΜΟΛΟΓΙΑ</a></div></div>
+  <div><a href="#footer">ΔΙΟΙΚΗΣΗ</a><div class="dd"><a href="#footer">ΠΡΟΦΙΛ</a><a href="#footer">ΔΙΟΙΚΗΤΙΚΟ ΣΥΜΒΟΥΛΙΟ</a><a href="#footer">ΣΤΕΛΕΧΗ</a><a href="#footer">ΕΠΙΚΟΙΝΩΝΙΑ</a></div></div>
+  <div><a href="#team">ΟΜΑΔΑ</a><div class="dd"><a href="#team">ΡΟΣΤΕΡ</a><a href="#team">ΟΙ ΠΟΔΟΣΦΑΙΡΙΣΤΕΣ</a><a href="#team">ΤΕΧΝΙΚΗ ΗΓΕΣΙΑ</a></div></div>
+  <div><a href="#footer">ΑΚΑΔΗΜΙΑ</a></div>
+  <div><a href="#history">ΙΣΤΟΡΙΑ</a><div class="dd"><a href="#history">ΓΕΓΟΝΟΤΑ</a><a href="#legends">ΜΕΓΑΛΕΣ ΜΟΡΦΕΣ</a><a href="#history">ΤΙΤΛΟΙ</a></div></div>
+  <div><a href="#arena">ALLWYN ARENA</a></div>
+  <div><a href="#sponsors">ΧΟΡΗΓΟΙ</a></div>
+ </nav>
+ <div class="hbtn">
+  <a class="btn y" href="#tickets">ΕΙΣΙΤΗΡΙΑ ΣΕ 3D</a>
+  <a class="btn" href="../?mode=season" target="_blank" rel="noopener">ΔΙΑΡΚΕΙΑΣ</a>
+  <a class="btn" href="https://shop.aekfc.gr/" target="_blank" rel="noopener">ESHOP</a>
+ </div>
+ <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">ΜΕΝΟΥ ☰</button>
+</div></header>
+
+<main id="top">
+<!-- HERO: news slider + next match (same place as on aekfc.gr, ticket card is new) -->
+<div class="hero"><div class="c">
+ <div class="slides" id="slides">
+  <div class="slide on"><img src="img/night-return.jpg" alt="Η Allwyn Arena φωτισμένη τη νύχτα, από ψηλά"><div class="tx"><span class="tag">ALLWYN ARENA</span><h2>Η ιστορική νύχτα της μεγάλης επιστροφής στο σπίτι μας</h2></div></div>
+  <div class="slide"><img src="img/history.jpg" alt="Γεμάτη Allwyn Arena σε αγώνα" loading="lazy"><div class="tx"><span class="tag">SUPER LEAGUE · 23/12</span><h2>Ολυμπιακός – ΑΕΚ 1-1: Ο Ρότα ισοφάρισε στο 90+7΄</h2></div></div>
+  <div class="slide"><img src="img/accessiball.jpg" alt="Παράδοση πιστοποίησης AccessiBall στον αγωνιστικό χώρο" loading="lazy"><div class="tx"><span class="tag">ΑΝΑΚΟΙΝΩΣΕΙΣ</span><h2>Κορυφαία πιστοποίηση για την Allwyn Arena από τον οργανισμό AccessiBall</h2></div></div>
+  <div class="slide"><img src="img/tour.jpg" alt="Stadium tour στην Allwyn Arena" loading="lazy"><div class="tx"><span class="tag">STADIUM TOUR</span><h2>Ξενάγηση στο γήπεδο: αποδυτήρια, τούνελ, μουσείο</h2></div></div>
+  <div class="dots" id="dots"></div>
+ </div>
+ <aside class="nm">
+  <span class="k">ΕΠΟΜΕΝΟΣ ΑΓΩΝΑΣ</span>
+  <span class="lgue">STOIXIMAN SUPER LEAGUE · 16η ΑΓΩΝΙΣΤΙΚΗ</span>
+  <div class="vs"><div class="t"><b>ΑΕΚ</b><span>ΕΝΤΟΣ</span></div><div class="x">vs</div><div class="t"><b>ΑΤΡΟΜΗΤΟΣ</b><span>ΕΚΤΟΣ</span></div></div>
+  <div class="when">Σάββατο 9 Ιανουαρίου 2027 · 19:00<small>Allwyn Arena · Νέα Φιλαδέλφεια</small></div>
+  <div class="price"><b>15 €</b><span>έως 185 € · +2 € χρέωση</span></div>
+  <a class="btn y" href="#tickets">ΔΙΑΛΕΞΕ ΘΕΣΗ ΣΕ 3D →</a>
+  <a class="btn" href="https://www.ticketmaster.gr/aek/showProductList.html" target="_blank" rel="noopener">ΣΤΟ TICKETMASTER</a>
+ </aside>
+</div></div>
+
+<!-- NEW: tickets in 3D -->
+<section class="t3d" id="tickets"><div class="c">
+ <div class="sh rv"><h3>Εισιτήρια σε 3D<span class="bs">\\</span></h3><a href="../" target="_blank" rel="noopener">ΠΛΗΡΗΣ ΟΘΟΝΗ ↗</a></div>
+ <div class="wrap">
+  <div class="steps rv">
+   <span class="new">ΝΕΟ</span>
+   <p class="lead">Πριν πληρώσεις, κάθεσαι στη θέση σου. Γύρνα το γήπεδο, πάτα μια θύρα και δες το ματς από εκεί.</p>
+   <div class="step"><i>1</i><div><b>Διάλεξε θύρα</b><span>Τιμή και διαθεσιμότητα σε κάθε θύρα, πάνω στο γήπεδο.</span></div></div>
+   <div class="step"><i>2</i><div><b>Δες από τη θέση σου</b><span>Η θέα από τη σειρά και τη θέση που διάλεξες, με το γήπεδο γεμάτο.</span></div></div>
+   <div class="step"><i>3</i><div><b>Στο καλάθι</b><span>Οι θέσεις κρατιούνται 10 λεπτά μέχρι να ολοκληρώσεις.</span></div></div>
+   <a class="btn y" href="#" id="start3d">ΑΝΟΙΞΕ ΤΟ ΓΗΠΕΔΟ</a>
+  </div>
+  <div class="frame rv" id="frame">
+   <div class="poster" id="poster" role="button" tabindex="0" aria-label="Άνοιξε το 3D γήπεδο"><img src="img/3d-poster.jpg" alt="Η Allwyn Arena σε 3D μέσα στη Νέα Φιλαδέλφεια"><div class="play"><b>▶</b><span>Μπες στην Allwyn Arena</span></div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- standings + matches -->
+<section id="matches"><div class="c">
+ <div class="two">
+  <div class="card rv">
+   <h4>Βαθμολογία<span class="bs">\\</span></h4>
+   <table><thead><tr><th>#</th><th>ΟΜΑΔΑ</th><th class="n">Β</th></tr></thead><tbody>
+    <tr><td>1</td><td>Παναθηναϊκός</td><td class="n">42</td></tr>
+    <tr><td>2</td><td>Ολυμπιακός</td><td class="n">36</td></tr>
+    <tr class="aek"><td>3</td><td>ΑΕΚ</td><td class="n">34</td></tr>
+   </tbody></table>
+   <p class="note">Κορυφή της Stoiximan Super League μετά το Ολυμπιακός – ΑΕΚ 1-1 (23/12/2026). Στην κανονική έκδοση ο πίνακας έρχεται ολόκληρος και ζωντανά.</p>
+  </div>
+  <div class="card rv">
+   <h4>Αγώνες<span class="bs">\\</span></h4>
+   <div class="mrow"><div class="d">ΤΕΤ 23/12<br>13η (εξ αναβ.)</div><div class="m">Ολυμπιακός – ΑΕΚ<small>Γκολ ΑΕΚ: Ρότα 90+7΄</small></div><div class="s">1-1</div></div>
+   <div class="mrow"><div class="d">ΣΑΒ 9/1<br>16η αγων.</div><div class="m">ΑΕΚ – Ατρόμητος<small>Allwyn Arena · 19:00</small></div><a class="s next" href="#tickets">ΕΙΣΙΤΗΡΙΑ</a></div>
+   <p class="note">Το πλήρες πρόγραμμα αγώνων φορτώνει από το σύστημα του συλλόγου.</p>
+  </div>
+ </div>
+</div></section>
+
+<!-- news -->
+<section id="news"><div class="c">
+ <div class="sh rv"><h3>Νέα<span class="bs">\\</span></h3><a href="#news">ΟΛΑ ΤΑ ΝΕΑ →</a></div>
+ <div class="news">
+  <a class="nw rv" href="#"><div class="im"><img src="img/fans.jpg" alt="Οπαδοί της ΑΕΚ στην κερκίδα" loading="lazy"></div><div class="b"><span class="cat">ΑΓΩΝΙΣΤΙΚΗ</span><h5>Ισοπαλία στο τελευταίο ντέρμπι του 2026, με γκολ του Ρότα στις καθυστερήσεις</h5></div></a>
+  <a class="nw rv" href="#"><div class="im"><img src="img/filoxenia.jpg" alt="Μαθητές με κίτρινα μπλουζάκια στον αγωνιστικό χώρο" loading="lazy"></div><div class="b"><span class="cat">S.E.S.</span><h5>Φιλοξενία της ΠΑΕ ΑΕΚ σε μαθητές από τα ελληνόφωνα χωριά της Κάτω Ιταλίας</h5></div></a>
+  <a class="nw rv" href="#"><div class="im"><img src="img/accessiball.jpg" alt="Πιστοποίηση AccessiBall" loading="lazy"></div><div class="b"><span class="cat">ALLWYN ARENA</span><h5>Κορυφαία πιστοποίηση προσβασιμότητας για την Allwyn Arena</h5></div></a>
+  <a class="nw rv" href="#"><div class="im"><img src="img/tour.jpg" alt="Stadium tour" loading="lazy"></div><div class="b"><span class="cat">STADIUM TOUR</span><h5>Η πρώτη μέρα του Stadium Tour στο γήπεδό μας</h5></div></a>
+ </div>
+</div></section>
+
+<!-- team -->
+<section id="team"><div class="c">
+ <div class="sh rv"><h3>Η ομάδα<span class="bs">\\</span></h3><a href="#team">ΡΟΣΤΕΡ 2026/27</a></div>
+ <div class="tabs" id="tabs"><button class="on" data-p="">ΟΛΟΙ</button><button data-p="Τερματοφύλακας">ΤΕΡΜΑΤΟΦΥΛΑΚΕΣ</button><button data-p="Αμυντικός">ΑΜΥΝΤΙΚΟΙ</button><button data-p="Μέσος">ΜΕΣΟΙ</button><button data-p="Επιθετικός">ΕΠΙΘΕΤΙΚΟΙ</button></div>
+ <div class="roster" id="roster"></div>
+</div></section>
+
+<!-- arena -->
+<section id="arena"><div class="c">
+ <div class="sh rv"><h3>Allwyn Arena<span class="bs">\\</span></h3><a href="#tickets">ΔΕΣ ΤΗΝ ΣΕ 3D →</a></div>
+ <div class="bento rv">
+  <a href="#tickets"><img src="img/aerial-sunset.jpg" alt="Η Allwyn Arena στο ηλιοβασίλεμα" loading="lazy"><span>Το σπίτι μας · Νέα Φιλαδέλφεια</span></a>
+  <a href="#tickets"><img src="img/inside-1924.jpg" alt="Η κερκίδα με το 1924 και τον αετό" loading="lazy"><span>Η κερκίδα 1924</span></a>
+  <a href="#"><img src="img/dressing.jpg" alt="Τα αποδυτήρια της ΑΕΚ" loading="lazy"><span>Αποδυτήρια</span></a>
+  <a href="#"><img src="img/vvip.jpg" alt="VVIP lounge" loading="lazy"><span>VVIP Lounge</span></a>
+  <a href="#"><img src="img/trophies.jpg" alt="Το μουσείο ιστορίας της ΑΕΚ" loading="lazy"><span>Μουσείο ιστορίας</span></a>
+ </div>
+</div></section>
+
+<!-- legends -->
+<section id="legends"><div class="c">
+ <div class="sh rv"><h3>Οι μεγάλες μορφές της ΑΕΚ<span class="bs">\\</span></h3></div>
+ <div class="leg rv" id="leg"></div>
+</div></section>
+
+<!-- history -->
+<section id="history"><div class="c">
+ <div class="hist rv"><img src="img/stands-1924.jpg" alt="Η κερκίδα 1924" loading="lazy"><div class="ov"><h4>Η ιστορία μας<span class="bs">\\</span></h4><p>Ένας μεγάλος σύλλογος, μια μεγάλη ιδέα. Από την Κωνσταντινούπολη στη Νέα Φιλαδέλφεια, από το 1924.</p></div></div>
+ <div class="tl rv" id="tl"></div>
+</div></section>
+
+<!-- my aek -->
+<section id="myaek"><div class="c">
+ <div class="strip">
+  <div class="myaek rv"><h4>MY AEK</h4><p>Φτιάξε τη σελίδα της ομάδας σου όπως θες: τα νέα, οι αγώνες και οι θέσεις σου, όλα στο ίδιο σημείο.</p><a class="btn" href="#">ΞΕΚΙΝΗΣΤΕ ΕΔΩ</a></div>
+  <div class="card rv"><h4>Newsletter<span class="bs">\\</span></h4><p style="color:#cfcfd4">Τα νέα της ΑΕΚ και οι ημερομηνίες κάθε διάθεσης εισιτηρίων, πρώτα στο email σου.</p><p class="note">Στο concept δεν υπάρχει φόρμα: η εγγραφή γίνεται στην κανονική έκδοση.</p></div>
+ </div>
+ <div class="spons rv" id="sponsors">
+  <span>ALLWYN · ΟΠΑΠ</span><span>NIKE</span><span>SEAJETS</span><span>MAGENTA TELEKOM</span><span>VOLTON</span><span>ΟΜΙΛΟΣ ΙΑΤΡΙΚΟΥ ΑΘΗΝΩΝ</span><span>AVIS</span><span>LAMBERTS</span><span>LYLE &amp; SCOTT</span>
+ </div>
+</div></section>
+</main>
+
+<footer id="footer"><div class="c">
+ <div class="fcols">
+  <div><h6>ΝΕΑ</h6><a href="#news">Ειδήσεις</a><a href="#news">Ανακοινώσεις</a><a href="#news">Τελευταία νέα</a><a href="#">Οικονομικά στοιχεία</a></div>
+  <div><h6>ΟΜΑΔΑ</h6><a href="#team">Ρόστερ</a><a href="#team">Ποδοσφαιριστές</a><a href="#team">Τεχνική ηγεσία</a><a href="#team">Ιατρικό επιτελείο</a></div>
+  <div><h6>ΙΣΤΟΡΙΑ</h6><a href="#history">Γεγονότα</a><a href="#legends">Μεγάλες μορφές</a><a href="#history">Οι τίτλοι της ΑΕΚ</a></div>
+  <div><h6>ΑΚΑΔΗΜΙΑ</h6><a href="#">Εισαγωγή</a><a href="#">Οργανόγραμμα</a><a href="#">Επικαιρότητα</a><a href="#">Δίκτυο</a></div>
+  <div><h6>ΕΓΚΑΤΑΣΤΑΣΕΙΣ</h6><a href="#arena">Allwyn Arena</a><a href="#">Γραφεία</a><a href="#">Προπονητικό κέντρο</a><a href="#tickets">Εισιτήρια σε 3D</a></div>
+ </div>
+ <div class="fbot"><span><b>Concept από Nordlights.</b> Δεν είναι η επίσημη σελίδα της ΑΕΚ. Φωτογραφίες: ΠΑΕ ΑΕΚ / Allwyn Arena. Δομή από το aekfc.gr.</span><span>Τιμές από την ανακοίνωση της ΠΑΕ ΑΕΚ για το ΑΕΚ – Ατρόμητος.</span></div>
+</div></footer>
+
+<div class="mbar"><a class="btn y" href="#tickets">ΕΙΣΙΤΗΡΙΑ ΣΕ 3D</a><a class="btn" href="#matches">ΑΓΩΝΕΣ</a></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* slider */
+{const sl=[...document.querySelectorAll('.slide')],dots=$('#dots');let i=0,t;
+ sl.forEach((_,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Άρθρο '+(k+1));b.onclick=()=>{go(k);run()};dots.appendChild(b)});
+ const go=k=>{sl[i].classList.remove('on');dots.children[i].classList.remove('on');i=k;sl[i].classList.add('on');dots.children[i].classList.add('on')};
+ const run=()=>{clearInterval(t);if(!RM)t=setInterval(()=>go((i+1)%sl.length),6000)};go(0);run()}
+/* menu */
+$('#burger').onclick=()=>{const h=$('#hdr');h.classList.toggle('open');$('#burger').setAttribute('aria-expanded',h.classList.contains('open'))};
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>$('#hdr').classList.remove('open')));
+/* 3D: load the real seat picker only when asked (keeps the homepage light) */
+function load3d(e){if(e)e.preventDefault();const f=$('#frame');if(f.querySelector('iframe')){const p=$('#poster');if(p)p.remove();f.querySelector('iframe').style.opacity=1;return f.scrollIntoView({behavior:'smooth',block:'center'})}
+ if(innerWidth<600){window.open('../','_blank');return}
+ const ifr=document.createElement('iframe');ifr.src='../?embed=1';ifr.title='Εισιτήρια σε 3D · Allwyn Arena';ifr.allow='fullscreen';f.appendChild(ifr);$('#poster').remove();f.scrollIntoView({behavior:'smooth',block:'center'})}
+$('#poster').onclick=load3d;if(innerWidth>=1000&&'IntersectionObserver'in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();if(!$('#frame iframe')){const f=$('#frame'),ifr=document.createElement('iframe');ifr.src='../?embed=1';ifr.title='Εισιτήρια σε 3D · Allwyn Arena';ifr.style.opacity=0;ifr.style.transition='opacity .8s';ifr.onload=()=>setTimeout(()=>{ifr.style.opacity=1;const p=$('#poster');if(p)p.remove()},900);f.appendChild(ifr)}}},{rootMargin:'200px'});o.observe($('#frame'))}$('#poster').onkeydown=e=>{if(e.key==='Enter'||e.key===' ')load3d(e)};$('#start3d').onclick=load3d;
+/* roster (aekfc.gr, Οκτ. 2026) */
+const R=[[1,'Θωμάς Στρακόσια','Τερματοφύλακας','Αλβανία'],[91,'Αλμπέρτο Μπρινιόλι','Τερματοφύλακας','Ιταλία'],[41,'Μάριος Μπαλαμώτης','Τερματοφύλακας','Ελλάδα'],
+[2,'Αρόλντ Μουκουντί','Αμυντικός',''],[3,'Σταύρος Πήλιος','Αμυντικός','Ελλάδα'],[5,'Χρήστος Αλεξίου','Αμυντικός','Ελλάδα'],[12,'Λάζαρος Ρότα','Αμυντικός','Ελλάδα'],[15,'Μάρτιν Γκεοργκίεφ','Αμυντικός',''],[21,'Ντομαγκόι Βίντα','Αμυντικός','Κροατία'],[22,'Μπάμπης Λυκογιάννης','Αμυντικός','Ελλάδα'],[44,'Φιλίπε Ρέλβας','Αμυντικός','Πορτογαλία'],
+[6,'Κάαν Καϊρινέν','Μέσος','Φινλανδία'],[8,'Μιγιάτ Γκατσίνοβιτς','Μέσος','Σερβία'],[14,'Λόβρο Μάγερ','Μέσος','Κροατία'],[16,'Κέρβιν Αριάγκα','Μέσος','Ονδούρα'],[17,'Δημήτρης Καλοσκάμης','Μέσος','Ελλάδα'],[18,'Ραζβάν Μαρίν','Μέσος','Ρουμανία'],[20,'Πέτρος Μάνταλος','Μέσος','Ελλάδα'],[27,'Μίλαν Βιτάλις','Μέσος','Ουγγαρία'],[80,'Χακίμ Σαχαμπό','Μέσος',''],
+[7,'Ντέρεκ Κουτέσα','Επιθετικός',''],[9,'Λούκα Γιόβιτς','Επιθετικός','Σερβία'],[10,'Ολεξάντρ Ζούμπκοφ','Επιθετικός','Ουκρανία'],[11,'Αμπουμπακαρί Κοϊτά','Επιθετικός',''],[19,'Μπαρναμπάς Βάργκα','Επιθετικός',''],[23,'Ζοάο Μάριο','Επιθετικός','Πορτογαλία'],[39,'Ζωής Καραργύρης','Επιθετικός','Ελλάδα'],[90,'Ζίνι','Επιθετικός','Αγκόλα']];
+function roster(p){const el=$('#roster');el.innerHTML=(p?'':`<div class="pl coach"><span class="pos">ΠΡΟΠΟΝΗΤΗΣ</span><b>Μάρκο Νίκολιτς</b><p>Γεννήθηκε το 1979 στο Βελιγράδι. Ξεκίνησε ως πρώτος προπονητής πολύ νέος, στη Ραντ τη σεζόν 2008-09.</p></div>`)+
+ R.filter(r=>!p||r[2]===p).map(r=>`<div class="pl"><span class="no">${r[0]}</span><span class="pos">${r[2].toUpperCase()}</span><b>${r[1]}</b><span>${r[3]||'&nbsp;'}</span></div>`).join('')}
+roster('');document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));roster(b.dataset.p)});
+/* legends */
+$('#leg').innerHTML=[['Μίμης Παπαϊωάννου','Επιθετικός'],['Κώστας Νεστορίδης','Επιθετικός'],['Θωμάς Μαύρος','Επιθετικός'],['Ντέμης Νικολαΐδης','Επιθετικός'],['Βασίλης Τσιάρτας','Μέσος'],['Στέλιος Μανωλάς','Αμυντικός'],['Τόνι Σαββέβσκι','Μέσος'],['Στέλιος Σκευοφύλαξ','Μέσος'],['Βασίλης Δημητριάδης','Επιθετικός'],['Παντελής Νικολάου','Αμυντικός'],['Ντούσαν Μπάγεβιτς','Επιθετικός'],['Κώστας Νεγρεπόντης','Επιθετικός'],['Κλεάνθης Μαρόπουλος','Επιθετικός'],['Μιχάλης Δελαβίνιας','Τερματοφύλακας'],['Ηλίας Ατματσίδης','Τερματοφύλακας'],['Στέλιος Σεραφείδης','Τερματοφύλακας'],['Γιάννης Κανάκης','Μέσος'],['Ανδρέας Σταματιάδης','Μέσος'],['Τρύφων Τζανετής','Αμυντικός'],['Νίκος Λυμπερόπουλος','Επιθετικός'],['Χρήστος Αρδίζογλου','Μέσος'],['Γιώργος Καραφέσκος','Μέσος'],['Μιχάλης Κασάπης','Αμυντικός'],['Κώστας Νικολαΐδης','Επιθετικός']]
+ .map(l=>`<div class="lg"><b>${l[0]}</b><span>${l[1].toUpperCase()}</span></div>`).join('');
+/* history timeline (short versions of the club's own chapters) */
+$('#tl').innerHTML=[['1924','Πρόσφυγες από την Κωνσταντινούπολη ιδρύουν την ΑΕΚ.'],['1931-32','Το πρώτο Κύπελλο Ελλάδας, στον πρώτο τελικό της διοργάνωσης.'],['1949 · 1950','Δύο συνεχόμενα Κύπελλα με τη γενιά του Μπίμπι.'],['1974-81','Η εποχή Μπάρλου: τετράδα του UEFA, νταμπλ το 1978.'],['1988-98','Ο Μπάγεβιτς στον πάγκο και ένδοξη δεκαετία.'],['1999','Το ταξίδι ειρήνης της 7ης Απριλίου.'],['2004','Μια ομάδα επιχειρηματιών με τον Ντέμη Νικολαΐδη σώζει την ΠΑΕ.'],['2013-15','Από τον υποβιβασμό ξανά στη Super League.'],['2016','Το 15ο Κύπελλο.'],['2018','Πρωταθλήτρια για πρώτη φορά μετά από 24 χρόνια.'],['2022-23','Επιστροφή στο σπίτι με νταμπλ.']]
+ .map(e=>`<div class="era"><b>${e[0]}</b><span>${e[1]}</span></div>`).join('');
+/* reveal */
+if(!RM&&'IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+</script>
+</body>
+</html>

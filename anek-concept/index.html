@@ -40,6 +40,7 @@ body{background:var(--ink);transition:background-color .6s}
 @keyframes wipe{0%{transform:translateX(-101%)}42%,58%{transform:translateX(0)}100%{transform:translateX(101%)}}
 @keyframes wipeT{0%,30%{opacity:0}45%,58%{opacity:1}75%,100%{opacity:0}}
 body:not([data-brand=anek]) .anek-only{display:none!important}
+body:not([data-brand=min]) .min-only{display:none!important}
 body[data-brand=anek] .other-only{display:none!important}
 body[data-brand=min] .attica-only{display:none!important}
 .routes{max-width:1200px;margin:0 auto;padding:96px 32px 32px}
@@ -74,6 +75,103 @@ body[data-brand=min] .attica-only{display:none!important}
 .menu{display:flex;gap:18px;font-size:13px;font-weight:600;color:var(--mute)}
 .menu button:hover{color:var(--text)}
 @media (max-width:1560px){.menu{display:none!important}}
+
+/* ANEK.GR HOME SLIDER + sections (v9) */
+.hslides{position:absolute;inset:0;pointer-events:none}
+.hsl{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--out);overflow:hidden;background:#0a2a5c}
+.hsl.on{opacity:1}
+.hsl .bg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(36px) saturate(1.1);opacity:.85}
+.hsl .fg{position:absolute;inset:0;background-repeat:no-repeat;background-position:50% 52%;background-size:contain}
+.hsl.cover .fg{background-size:cover}
+.hsl.cover .bg{display:none}
+.hero-copy.off{opacity:0!important;pointer-events:none}
+.hsl-ui{position:absolute;right:28px;bottom:96px;display:flex;align-items:center;gap:8px;z-index:3}
+.hsl-ui button.ar{width:44px;height:44px;border-radius:999px;background:rgba(6,17,28,.6);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:18px;transition:transform .15s var(--out)}
+.hsl-ui button.ar:active{transform:scale(.94)}
+.hsl-ui .cnt{font-size:12px;font-weight:700;min-width:54px;text-align:center;background:rgba(6,17,28,.6);border-radius:999px;padding:6px 10px}
+.hsl-cta{position:absolute;left:32px;bottom:96px;z-index:3;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:min(560px,60vw);opacity:0;transform:translateY(8px);transition:opacity .4s var(--out),transform .4s var(--out)}
+.hsl-cta.on{opacity:1;transform:none}
+.hsl-cta span{font-size:14px;font-weight:600;background:rgba(6,17,28,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:9px 14px;border-radius:12px;text-wrap:balance}
+.hsl-cta a{color:var(--ctaT);background:var(--sun);text-decoration:none;font-weight:800;font-size:13px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.hsl-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;display:flex;gap:6px;z-index:3}
+.hsl-dots i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.4);transition:width .3s var(--out),background .3s}
+.hsl-dots i.on{width:20px;background:var(--sun)}
+.hsec{max-width:1200px;margin:0 auto;padding:64px 32px}
+.hsec h2{font-size:clamp(1.7rem,2.6vw,2.3rem);margin:8px 0 24px}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dcard{position:relative;border-radius:var(--r2);overflow:hidden;aspect-ratio:910/630;color:#fff;text-decoration:none;display:block}
+.dcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--out)}
+.dcard div{position:absolute;inset:auto 0 0;padding:20px;background:linear-gradient(transparent,rgba(4,14,30,.85))}
+.dcard b{font-family:Fraunces,serif;font-size:1.6rem;display:block;line-height:1.1}
+.dcard small{font-size:13px;color:rgba(233,241,248,.85)}
+.ssban{display:flex;border-radius:var(--r2);overflow:hidden;position:relative;color:#fff;text-decoration:none;min-height:240px;background:#0b5aa8 center/cover no-repeat}
+.ssban div{position:relative;max-width:520px;padding:32px;background:linear-gradient(90deg,rgba(4,30,70,.85),rgba(4,30,70,0));max-width:none;width:62%;min-width:300px}
+.ssban h3{font-size:1.7rem;margin:8px 0}
+.ssban p{font-size:14px;color:rgba(233,241,248,.9)}
+.ssban em{display:inline-block;margin-top:14px;font-style:normal;font-weight:800;font-size:13px;background:var(--sun);color:var(--ctaT);padding:9px 16px;border-radius:999px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.vcard{border-radius:var(--r1);overflow:hidden;background:#fff;color:#14202c;text-decoration:none;display:flex;flex-direction:column}
+.vcard img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#fff}
+.vcard div{padding:12px 14px 14px;font-size:13px;line-height:1.4}
+.vcard b{display:block;font-size:14px;margin-bottom:2px}
+.vcard small{color:#566676}
+.vship{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 8px}
+.vship a{background:#fff;border-radius:var(--r1);padding:8px 14px;display:flex;align-items:center}
+.vship img{height:54px;display:block}
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.news a{display:block;border:1px solid var(--line);border-radius:var(--r1);padding:16px 18px;color:var(--text);text-decoration:none;background:rgba(13,32,50,.5)}
+.news time{font-size:12px;color:var(--sun2);font-weight:700;letter-spacing:.06em}
+.news b{display:block;font-size:15px;line-height:1.35;margin-top:6px;font-weight:600}
+.srcnote{font-size:12px;color:var(--mute);margin-top:14px}
+@media (hover:hover){.dcard:hover img{transform:scale(1.04)}.vcard:hover,.news a:hover{transform:translateY(-2px)}.vcard,.news a{transition:transform .2s var(--out)}}
+@media (max-width:760px){
+ .hsec{padding:48px 16px}.dgrid{grid-template-columns:1fr}
+ .hsl .fg{background-position:50% 46%}
+ .hsl-ui{right:12px;bottom:auto;top:calc(50% + 100vw*.21);}
+ .hsl-cta{left:12px;right:12px;max-width:none;bottom:auto;top:calc(50% + 100vw*.21 + 54px)}
+ .hsl-dots{bottom:auto;top:calc(50% + 100vw*.21 + 16px);left:16px;transform:none}
+ .hsl.mobimg .fg{background-size:cover;background-position:50% 50%}
+ .hsl.mobimg .bg{display:none}
+ .hsl.mobimg~.x{}
+ .vgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .ssban div{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){.hsl{transition:none}}
+
+/* MINOAN special (v9) */
+.mspiral{height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='22' viewBox='0 0 56 22'%3E%3Cpath d='M0 11 C8 11 10 3 18 3 C25 3 27 10 22 13 C18 15 14 11 18 9 M18 3 C30 3 30 19 42 19 C49 19 51 12 46 9 C42 7 38 11 42 13 M42 19 C50 19 52 11 56 11' fill='none' stroke='%23d9a441' stroke-width='2'/%3E%3C/svg%3E") repeat-x center;opacity:.9}
+.mpal{background:radial-gradient(120% 90% at 10% 0%,#5a0f17 0%,#2a080c 45%,#120507 100%);position:relative;overflow:hidden}
+.mpal:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='%23d9a441' stroke-opacity='.06' stroke-width='2'/%3E%3Ccircle cx='60' cy='60' r='26' fill='none' stroke='%23d9a441' stroke-opacity='.05' stroke-width='2'/%3E%3C/svg%3E");pointer-events:none}
+.mpal .in{max-width:1200px;margin:0 auto;padding:96px 32px;position:relative}
+.mpal .k{color:#e8b85a}
+.mpal h2{font-size:clamp(2rem,3.4vw,3rem);margin:10px 0 12px;color:#f6ead3}
+.mpal .lead{color:#d9c6a6;max-width:60ch;margin-bottom:40px}
+.pal{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:32px 0;border-top:1px solid rgba(217,164,65,.22)}
+.pal:nth-child(even) .pimg{order:2}
+.pimg{border-radius:var(--r2);overflow:hidden;position:relative;aspect-ratio:622/405;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pimg .num{position:absolute;left:16px;top:12px;font-family:Fraunces,serif;font-size:3.2rem;color:#fff;opacity:.9;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+.ptxt .pship{font-size:12px;letter-spacing:.2em;font-weight:800;color:#ff6274}
+.ptxt h3{font-size:clamp(1.7rem,2.6vw,2.4rem);color:#f6ead3;margin:6px 0 4px}
+.ptxt .palace{font-family:Fraunces,serif;font-style:italic;color:#e8b85a;font-size:1.15rem;margin-bottom:12px}
+.ptxt p{color:#d9c6a6;font-size:15px;max-width:48ch}
+.ptxt .rt{margin-top:14px;display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:#f6ead3;background:rgba(208,17,43,.25);border:1px solid rgba(255,98,116,.35);padding:8px 14px;border-radius:999px}
+.mawards{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;padding:40px 0 8px}
+.mawards img{height:120px;width:auto;display:block;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+.mawards p{color:#d9c6a6;font-size:14px;max-width:34ch}
+.mawards b{color:#f6ead3;display:block;font-family:Fraunces,serif;font-size:1.2rem}
+.mdest{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
+.mdest a{position:relative;border-radius:var(--r1);overflow:hidden;aspect-ratio:3/4;color:#fff;text-decoration:none}
+.mdest img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--out)}
+.mdest span{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(transparent,rgba(18,5,7,.85));font-family:Fraunces,serif;font-size:1.3rem}
+.mdest small{display:block;font-family:Manrope,sans-serif;font-size:12px;color:#e8b85a}
+.mbonus{margin-top:40px;border-radius:var(--r2);overflow:hidden;min-height:220px;display:flex;align-items:center;background:#0f6fa8 center/cover no-repeat;text-decoration:none;color:#fff}
+.mbonus div{padding:28px 32px;max-width:520px;background:linear-gradient(90deg,rgba(90,15,23,.9),rgba(90,15,23,0));align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.mbonus h3{font-size:1.6rem;margin:6px 0}
+.mbonus em{font-style:normal;font-weight:800;font-size:13px;background:#d0112b;color:#fff;padding:9px 16px;border-radius:999px;align-self:flex-start;margin-top:12px}
+body[data-brand=min] .hero-copy h1{font-style:italic}
+@media (hover:hover){.mdest a:hover img{transform:scale(1.05)}}
+@media (max-width:760px){.mpal .in{padding:64px 16px}.pal{grid-template-columns:1fr;gap:16px}.pal:nth-child(even) .pimg{order:0}.mdest{grid-template-columns:repeat(2,1fr)}.mawards img{height:90px}.mbonus div{padding:22px}}
 /* HERO */
 .hero{position:relative;height:135vh}
 .hstage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1200px;background:#0b3a8a}
@@ -160,6 +258,10 @@ body[data-brand=min] .attica-only{display:none!important}
 .decks .safe.act{background:var(--ok);color:var(--ink)}
 .legend{position:absolute;left:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--mute);opacity:0;transition:opacity .4s}
 .legend.on{opacity:1}
+.cap small.ai{display:block;margin-top:10px;font-size:11px;color:var(--mute);opacity:.8}
+.cap .sn{margin-top:6px;font-size:12px;color:var(--mute)}
+.cap .sn:empty{display:none}
+@media (max-width:759px){.cap .sn{display:none}}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
 .cab{cursor:pointer;transition:fill .15s}
 .cab:hover{fill:#e8f5ff}
@@ -380,6 +482,7 @@ footer p{margin-top:8px}
 <section class="hero" id="hero">
   <div class="hstage">
     <div id="hImg" class="himg" role="img" aria-label="Το πλοίο της εταιρείας εν πλω"></div>
+    <div class="hslides anek-only" id="hSlides"></div>
     <div class="hshade"></div>
     <div class="hnight" id="hNight"></div><div class="hfade" id="hFade"></div>
     <div class="hero-copy" id="hCopy">
@@ -401,6 +504,9 @@ footer p{margin-top:8px}
       <button class="d" data-dest="sit">Πειραιάς → Σητεία</button>
     </div>
     <div class="qbar other-only" id="qbar2"><span class="lbl">Ξεκίνησε το ταξίδι σου</span><span id="qDests"></span><button class="d act" data-go="#routes">Δρομολόγια ↓</button></div>
+    <div class="hsl-cta anek-only" id="hslCta"><span id="hslTxt"></span><a id="hslA" href="#" target="_blank" rel="noopener">Μάθε περισσότερα ↗</a></div>
+    <div class="hsl-dots anek-only" id="hslDots"></div>
+    <div class="hsl-ui anek-only"><button class="ar" id="hslPrev" aria-label="Προηγούμενο">‹</button><span class="cnt mono" id="hslCnt">1 / 15</span><button class="ar" id="hslNext" aria-label="Επόμενο">›</button></div>
     <div class="credit" id="hCredit"></div>
   </div>
 </section>
@@ -456,8 +562,8 @@ footer p{margin-top:8px}
   <div class="stage">
     <canvas id="sea"></canvas>
     <div class="shipwrap" id="ship"><svg id="topSvg"></svg></div>
-    <div class="cap" id="cap0"><div class="k">Βήμα 2 · Θέση</div><h2>Το Έλυρος, από ψηλά.</h2><p>192 μέτρα, 10 καταστρώματα. Ας μπούμε μέσα.</p></div>
-    <div class="cap" id="cap1"><h2>Διάλεξε κατάστρωμα και καμπίνα.</h2><p>Οι χρωματιστές είναι ελεύθερες. Πάτα μία για να δεις την τιμή σου.</p></div>
+    <div class="cap" id="cap0"><div class="k">Βήμα 2 · Θέση</div><h2 id="c0h">Το Έλυρος, από ψηλά.</h2><p id="c0p">192 μέτρα, 10 καταστρώματα. Κάνε scroll προς τα κάτω: η οροφή ανοίγει και βλέπεις τις θέσεις.</p><small class="ai">Ψηφιακή απεικόνιση (AI) του πλοίου, όχι πραγματική φωτογραφία</small></div>
+    <div class="cap" id="cap1"><h2>Διάλεξε κατάστρωμα και καμπίνα.</h2><p>Οι χρωματιστές είναι ελεύθερες. Πάτα μία για να δεις την τιμή σου.</p><p class="sn" id="shipNote"></p></div>
     <div class="legend" id="legend">
       <div><i style="background:#2f6c9e"></i>Εσωτερική</div>
       <div><i style="background:#4b9be0"></i>Εξωτερική</div>
@@ -555,6 +661,41 @@ footer p{margin-top:8px}
   <div class="strip" id="strip"></div>
 </section>
 
+
+<!-- MINOAN ONLY (v9) -->
+<section class="mpal min-only" id="palaces">
+ <div class="in">
+  <div class="k">Minoan Lines · από το 1972 στην Κρήτη</div>
+  <h2>Τρία πλοία, τρία παλάτια.</h2>
+  <p class="lead">Κάθε πλοίο της Minoan έχει το όνομα ενός μινωικού ανακτόρου. Ταξιδεύεις με το παλάτι και ξυπνάς δίπλα του.</p>
+  <div class="mspiral"></div>
+  <div class="pals">
+   <div class="pal"><div class="pimg"><img loading="lazy" src="img/min/f-knossos.jpg" alt="Knossos Palace"><span class="num">I</span></div>
+    <div class="ptxt"><div class="pship">H/S/F</div><h3>Knossos Palace</h3><div class="palace">Κνωσός · Ηράκλειο</div><p>Το μεγαλύτερο μινωικό ανάκτορο, λίγα χιλιόμετρα νότια του Ηρακλείου. Το πλοίο που το κουβαλάει στο όνομά του σε φτάνει εκεί κάθε πρωί.</p><span class="rt">Πειραιάς → Μήλος → Ηράκλειο · 21:00 → 06:30</span></div></div>
+   <div class="pal"><div class="pimg"><img loading="lazy" src="img/min/f-festos.jpg" alt="Festos Palace"><span class="num">II</span></div>
+    <div class="ptxt"><div class="pship">H/S/F</div><h3>Festos Palace</h3><div class="palace">Φαιστός · Μεσαρά</div><p>Το ανάκτορο της νότιας Κρήτης, εκεί όπου βρέθηκε ο Δίσκος της Φαιστού. Το αδελφό πλοίο κάνει τη διαδρομή ανάποδα.</p><span class="rt">Ηράκλειο → Μήλος → Πειραιάς · 21:00</span></div></div>
+   <div class="pal"><div class="pimg"><img loading="lazy" src="img/min/f-kydon.jpg" alt="Kydon Palace"><span class="num">III</span></div>
+    <div class="ptxt"><div class="pship">H/S/F</div><h3>Kydon Palace</h3><div class="palace">Κυδωνία · Χανιά</div><p>Η μινωική πόλη πάνω στην οποία χτίστηκαν τα σημερινά Χανιά. Η γραμμή του πλοίου αλλάζει ανά περίοδο.</p><span class="rt">≈ ανάλογα με την περίοδο</span></div></div>
+  </div>
+  <div class="mspiral" style="margin-top:24px"></div>
+  <div class="mawards">
+   <img loading="lazy" src="img/min/award.png" alt="Lloyd's List Greek Shipping Awards 2025 · Passenger Line of the Year">
+   <p><b>Passenger Line of the Year 2025</b>Lloyd’s List Greek Shipping Awards.</p>
+   <img loading="lazy" src="img/min/superbrand.png" alt="Superbrands Greece 2026–2027">
+   <p><b>Superbrand 2026–2027</b>Ελληνικό Superbrand για πέμπτη φορά.</p>
+  </div>
+  <div class="k" style="margin-top:56px">Προορισμοί</div>
+  <div class="mdest">
+   <a href="https://www.minoan.gr/el" target="_blank" rel="noopener"><img loading="lazy" src="img/min/dest1.jpg" alt="Ηράκλειο"><span>Ηράκλειο<small>Κρήτη</small></span></a>
+   <a href="https://www.minoan.gr/el" target="_blank" rel="noopener"><img loading="lazy" src="img/min/dest2.jpg" alt="Μήλος"><span>Μήλος<small>Κυκλάδες</small></span></a>
+   <a href="https://www.minoan.gr/el" target="_blank" rel="noopener"><img loading="lazy" src="img/min/dest3.jpg" alt="Πειραιάς"><span>Πειραιάς<small>Αττική</small></span></a>
+   <a href="https://www.minoan.gr/el" target="_blank" rel="noopener"><img loading="lazy" src="img/min/dest4.jpg" alt="Μπρίντιζι"><span>Μπρίντιζι<small>Ιταλία · Grimaldi</small></span></a>
+  </div>
+  <a class="mbonus" href="https://www.minoan.gr/el" target="_blank" rel="noopener" style="background-image:url(img/min/bonus.jpg)"><div><div class="k">Bonus Club</div><h3>Μας εμπιστεύεστε, σας επιβραβεύουμε.</h3><span style="font-size:14px;color:#f3e3e5">Μοναδικά προνόμια για τα ταξίδια σε Ελλάδα και εξωτερικό.</span><em>Μάθετε περισσότερα ↗</em></div></a>
+  <p class="srcnote" style="color:#b59c7c">Φωτογραφίες, βραβεία και προσφορές από την αρχική του minoan.gr (22/12/2026).</p>
+ </div>
+</section>
+
 <!-- OFFERS -->
 <section class="offers" id="offers">
   <div class="k">Προσφορές & εκπτώσεις</div>
@@ -575,6 +716,37 @@ footer p{margin-top:8px}
   </div>
   <div class="fgrid" id="fgrid"></div>
   <p class="fnote">Στόλος από attica-group.com. Τα τεχνικά στοιχεία είναι από τις επίσημες σελίδες των πλοίων όπου υπάρχουν. Με <b>≈</b> σημειώνονται οι συνήθεις γραμμές: τα πλοία αλλάζουν γραμμή ανά εποχή, οπότε στην κανονική έκδοση η ανάθεση έρχεται από το σύστημα κρατήσεων.</p>
+</section>
+
+
+<!-- ANEK.GR HOMEPAGE CONTENT (v9) -->
+<section class="hsec anek-only" id="hdests">
+  <div class="k">Προορισμοί</div>
+  <h2>Τρία λιμάνια της Κρήτης.</h2>
+  <div class="dgrid">
+    <a class="dcard" href="#search" data-dest2="chania"><img loading="lazy" src="img/home/d-chania.jpg" alt="Χανιά"><div><b>Χανιά</b><small>Κρήτη · Έλυρος / Κίσσαμος · μέσω Μήλου</small></div></a>
+    <a class="dcard" href="#search" data-dest2="her"><img loading="lazy" src="img/home/d-heraklion.jpg" alt="Ηράκλειο"><div><b>Ηράκλειο</b><small>Κρήτη · 9 ώρ. 50′ · καθημερινά</small></div></a>
+    <a class="dcard" href="#search" data-dest2="sit"><img loading="lazy" src="img/home/d-sitia.jpg" alt="Σητεία"><div><b>Σητεία</b><small>Κρήτη · Blue Star Chios · 1/εβδομάδα</small></div></a>
+  </div>
+</section>
+<section class="hsec anek-only" style="padding-top:0">
+  <a class="ssban" href="https://www.anek.gr/el-gr/seasmiles" target="_blank" rel="noopener" style="background-image:url(img/home/ss-banner.jpg)"><div><div class="k">Seasmiles</div><h3>Κάθε ταξίδι, μια εμπειρία.</h3><p>Γίνε μέλος στο loyalty πρόγραμμα: αποκλειστικές προσφορές, υπηρεσίες και πολύ ειδικές τιμές. Οι κάρτες ANEK Smart Bonus περνάνε στο Seasmiles.</p><em>Είσοδος / Εγγραφή μέλους ↗</em></div></a>
+</section>
+<section class="hsec anek-only" id="hmore">
+  <div class="k">Ο στόλος μας · Δες ακόμα</div>
+  <h2>Όλα όσα έχει η ANEK, σε ένα σημείο.</h2>
+  <div class="vship">
+    <a href="https://www.anek.gr/el-gr/o-stolos-mas/elyros" target="_blank" rel="noopener"><img loading="lazy" src="img/home/v-elyros.png" alt="Έλυρος"></a>
+    <a href="https://www.anek.gr/el-gr/o-stolos-mas/kissamos" target="_blank" rel="noopener"><img loading="lazy" src="img/home/v-kissamos.png" alt="Κίσσαμος"></a>
+    <a href="https://www.anek.gr/el-gr/o-stolos-mas/asterion-ii" target="_blank" rel="noopener"><img loading="lazy" src="img/home/v-asterion.png" alt="Asterion II"></a>
+  </div>
+  <div class="vgrid" id="vgrid"></div>
+</section>
+<section class="hsec anek-only" id="hnews">
+  <div class="k">Νέα & Ανακοινώσεις</div>
+  <h2>Τι νέο στην ANEK.</h2>
+  <div class="news" id="newsL"></div>
+  <p class="srcnote">Περιεχόμενο, εικόνες και σύνδεσμοι από την αρχική σελίδα του anek.gr (22/12/2026). Οι κάρτες ανοίγουν τις επίσημες σελίδες της ANEK.</p>
 </section>
 
 <!-- CLUB -->
@@ -613,9 +785,14 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 const RATES={DTS:52.5,ATS:60,AB4:86,A4:94,AB3:86,A3:94,AB2:116.5,A2:129,AB1:141,LUX:211.5};
 const NAMES={DTS:'Κατάστρωμα',ATS:'Αεροπορική θέση',AB4:'4κλινη εσωτερική',A4:'4κλινη εξωτερική',AB3:'3κλινη εσωτερική',A3:'3κλινη εξωτερική',AB2:'2κλινη εσωτερική',A2:'2κλινη εξωτερική',AB1:'1κλινη εσωτερική',LUX:'Lux'};
 const VEH={car:['Αυτοκίνητο',117.5],moto:['Μοτοσυκλέτα',28],camper:['Τροχόσπιτο έως 5 μ.',157.5]};
-const SCHED={
+const SCHEDS={chania:{
   out:{from:'Πειραιάς',to:'Χανιά',fc:'ΠΕΙ',tc:'ΧΑΝ',dep:'22:00',stop:'Μήλος 02:35–02:55',arr:'07:00',dur:'9 ώρες'},
-  in:{from:'Χανιά',to:'Πειραιάς',fc:'ΧΑΝ',tc:'ΠΕΙ',dep:'21:00',stop:'Μήλος 01:30–01:50',arr:'06:10',dur:'9 ώρ. 10′'}};
+  in:{from:'Χανιά',to:'Πειραιάς',fc:'ΧΑΝ',tc:'ΠΕΙ',dep:'21:00',stop:'Μήλος 01:30–01:50',arr:'06:10',dur:'9 ώρ. 10′'}},
+  her:{out:{from:'Πειραιάς',to:'Ηράκλειο',fc:'ΠΕΙ',tc:'ΗΡΑ',dep:'21:00',stop:'απευθείας',arr:'06:50',dur:'9 ώρ. 50′'},
+    in:{from:'Ηράκλειο',to:'Πειραιάς',fc:'ΗΡΑ',tc:'ΠΕΙ',dep:'21:00',stop:'απευθείας',arr:'06:40',dur:'9 ώρ. 40′'}},
+  sit:{out:{from:'Πειραιάς',to:'Σητεία',fc:'ΠΕΙ',tc:'ΣΗΤ',dep:'17:00',stop:'μέσω Κυκλάδων & Ηρακλείου',arr:'07:20',dur:'14 ώρ. 20′'},
+    in:{from:'Σητεία',to:'Πειραιάς',fc:'ΣΗΤ',tc:'ΠΕΙ',dep:'18:40',stop:'Ηράκλειο · Ανάφη · Σαντορίνη',arr:'09:10',dur:'14 ώρ. 30′'}}};
+const SC=()=>SCHEDS[S.dest][S.dir];
 const CATS=[
   {id:'ad',n:'Ενήλικας',pl:'Ενήλικες',s:'Κανονικό εισιτήριο',d:0,v:2},
   {id:'ch',n:'Παιδί 5–12',pl:'Παιδιά 5–12',s:'−50%',d:.5,v:0},
@@ -669,7 +846,7 @@ const HP={
  bsf:{d:'img/hero-bs2.jpg',pos:'55% 55%',cr:['Pjotr Mahhonin · CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Blue_Star_2_departing_Rhodes_5_August_2025.jpg']},
  sff:{d:'img/hero-sf11.jpg',pos:'55% 60%',cr:['Jean Housen · CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:20211103_108_saronikos.jpg']},
  hsw:{d:'img/hero-hhs.jpg',pos:'50% 60%',cr:['Periperi99 · CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Hellenic_Highspeed_off_Agios_Georgios_05-07-25.jpg']},
- min:{d:'img/hero-knossos.jpg',pos:'60% 60%',cr:['Jebulon · CC0','https://commons.wikimedia.org/wiki/File:Knossos_palace_Piraeus.jpg']}};
+ min:{d:'img/min/hero.jpg',pos:'50% 70%',cr:['MINOAN LINES · minoan.gr','https://www.minoan.gr/el']}};
 let heroP=0,heroKey='anek',heroPhone=null;
 function loadHero(key){heroKey=key;const P=HP[key],st=$('#hImg'),ph=innerWidth<760;heroPhone=ph;
   const fit=ph?!!P.m:(!!P.m&&innerWidth/innerHeight<2.3);st.classList.toggle('mob',fit);st.style.setProperty('--ar',ph?1.28:.375);
@@ -679,6 +856,76 @@ function loadHero(key){heroKey=key;const P=HP[key],st=$('#hImg'),ph=innerWidth<7
 function sizeHero(){if(heroPhone!==null)loadHero(heroKey)}
 function drawHero(){}
 loadHero('anek');
+
+/* ===== v9: anek.gr homepage slider + sections ===== */
+const A='https://www.anek.gr';
+const SL=[
+ {own:1},
+ {i:'s11-kissamos',t:'F/B Κίσσαμος · Πειραιάς ⇄ Μήλος ⇄ Χανιά',h:'/el-gr/o-stolos-mas/kissamos'},
+ {i:'s01-xmas',t:'Ώρα για το επόμενο ταξίδι προς/από την Κρήτη, για να ξαναδείς αυτούς που αγαπάς.',h:'/el-gr/prosfores-ekptoseis'},
+ {i:'s07-milos-serifos',t:'Νέοι προορισμοί: Μήλος & Σέριφος',h:'/el-gr/prosfores-ekptoseis'},
+ {i:'s02-students',t:'Νέες φοιτητικές τιμές Κρήτης',h:'/el-gr/prosfores-ekptoseis/prosfores-kai-pronomia-gia-foitites'},
+ {i:'s03-addons',m:'s03-addons-m',t:'Πρόσθετες υπηρεσίες με έκπτωση: γεύματα έως −20% & WiFi −10%',h:'/el-gr/prosthetes-ypiresies'},
+ {i:'s04-seamore',t:'Το νέο seamore app των Superfast, Blue Star, Hellenic Seaways & ANEK',h:'/el-gr/seamore'},
+ {i:'s05-magenta',t:'50% έκπτωση, με Magenta Moments!',h:'/el-gr/prosfores-ekptoseis/50-ekptosi-me-magenta-moments'},
+ {i:'s06-happymeals',t:'Happy Deals · Happy Meals: −20% στο Self Service, combo από 17,90 €',h:'/el-gr/prosfores-ekptoseis/happy-deals-happy-meals'},
+ {i:'s08-wifi',t:'WiFi στο πλοίο: −10% για αγορά πριν το ταξίδι',h:'/el-gr/wifi-sto-ploio'},
+ {i:'s09-digikey',m:'s09-digikey-m',t:'Το κλειδί της καμπίνας σου, τώρα στο κινητό σου!',h:'/el-gr/digikey-prosvasi-stin-kampina-sou-apo-to-kinito'},
+ {i:'s10-yellow',t:'Anek Lines & Yellow',h:'/el-gr/anek-lines-yellow'},
+ {i:'s12-careers',t:'Ξεκίνα την καριέρα σου στον μεγαλύτερο όμιλο επιβατηγού ναυτιλίας',h:'/el-gr/efkairies-karieras'},
+ {i:'s13-seasmiles',t:'Seasmiles: αποκλειστικά προνόμια & προσφορές',h:'/el-gr/seasmiles'},
+ {i:'s15-smartbonus',t:'Μετάβαση μελών ANEK Smart Bonus στο Seasmiles',h:'/el-gr/metavasi-melon-anek-smart-bonus-sto-seasmiles'}];
+let slI=0,slT=null;
+function buildSlides(){const w=$('#hSlides'),ph=innerWidth<760;w.innerHTML='';$('#hslDots').innerHTML='';
+  SL.forEach((s,k)=>{const d=document.createElement('div');d.className='hsl';
+    if(!s.own){const src=`img/home/${ph&&s.m?s.m:s.i}.jpg`;if(ph&&s.m)d.classList.add('mobimg');if(s.cover)d.classList.add('cover');
+      d.dataset.src=src;d.innerHTML='<div class="bg"></div><div class="fg"></div>'}
+    w.appendChild(d);$('#hslDots').appendChild(document.createElement('i'))});
+  showSlide(slI,true)}
+function loadSlide(k){const d=$('#hSlides').children[k];if(!d||!d.dataset.src||d.dataset.ok)return;d.dataset.ok=1;
+  d.querySelector('.bg').style.backgroundImage=d.querySelector('.fg').style.backgroundImage=`url(${d.dataset.src})`}
+function showSlide(k,quiet){const n=SL.length;slI=(k+n)%n;const s=SL[slI];
+  [...$('#hSlides').children].forEach((d,j)=>d.classList.toggle('on',j===slI&&!s.own));
+  [...$('#hslDots').children].forEach((d,j)=>d.classList.toggle('on',j===slI));
+  loadSlide(slI);loadSlide((slI+1)%n);
+  $('#hCopy').classList.toggle('off',!s.own);$('#hslCnt').textContent=`${slI+1} / ${n}`;
+  const c=$('#hslCta');c.classList.toggle('on',!s.own);if(!s.own){$('#hslTxt').textContent=s.t;$('#hslA').href=A+s.h}
+  $('#hCredit').style.opacity=s.own?1:0;
+  if(!quiet)autoSlide()}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function autoSlide(){clearTimeout(slT);if(RM||document.body.dataset.brand!=='anek')return;
+  slT=setTimeout(()=>{if(heroP<.4&&!document.hidden)showSlide(slI+1,true);autoSlide()},6500)}
+$('#hslPrev').onclick=()=>showSlide(slI-1);$('#hslNext').onclick=()=>showSlide(slI+1);
+(()=>{let x0=null;const st=document.querySelector('.hstage');
+  st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  st.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50&&document.body.dataset.brand==='anek')showSlide(slI+(dx<0?1:-1))},{passive:true})})();
+let slPh=innerWidth<760;addEventListener('resize',()=>{const p=innerWidth<760;if(p!==slPh){slPh=p;buildSlides()}});
+buildSlides();autoSlide();
+
+const MORE=[
+ ['m-happy.jpg','Happy Deals · Happy Meals','−20% στο Self Service & combo menus από 17,90 €','/el-gr/prosfores-ekptoseis/happy-deals-happy-meals'],
+ ['m-wifi.jpg','WiFi στο πλοίο','−10% για αγορά πριν το ταξίδι','/el-gr/wifi-sto-ploio'],
+ ['m-digikey.png','DigiKey','Το κλειδί της καμπίνας σου τώρα στο κινητό σου','/el-gr/digikey-prosvasi-stin-kampina-sou-apo-to-kinito'],
+ ['m-breathe.jpg','Breathe+ Καμπίνες','Με σύγχρονη τεχνολογία εξειδικευμένου καθαρισμού','/el-gr/generic-information-pages/breathekampines'],
+ ['m-anekorama.jpg','Περιοδικό Anekorama','Τεύχος 28 (PDF)','/aneklines/media/root/anekorama%20new/anekorama_t28_low.pdf'],
+ ['m-blog.jpg','Travel blog by Anek Lines','Ιδέες και προτάσεις για ταξίδια','/el-gr/travel-blog-by-anek-lines'],
+ ['m-infotainment.jpg','On board infotainment portal','Ψυχαγωγία και ενημέρωση εν πλω','/el-gr/sea-infotainment'],
+ ['m-env.jpg','Όλοι μαζί για το περιβάλλον','Προστατεύουμε το περιβάλλον','/el-gr/prostatevoume-to-perivallon'],
+ ['m-apodrasi.jpg','11η Περιβαλλοντική ΑπόΔραση','14–18 Οκτωβρίου, Νάξος','/el-gr/perivallontiki-apodrasi/14-eos-18-oktovriou-oloklirothike-sti-naxo-i-11i-perivallontiki-apodrasi-tou-omilou-attica'],
+ ['m-yellow.png','Anek Lines & Yellow','Συνεργασία με το Yellow','/el-gr/anek-lines-yellow'],
+ ['m-careers.png','Ευκαιρίες καριέρας','Στον μεγαλύτερο όμιλο επιβατηγού ναυτιλίας','/el-gr/efkairies-karieras'],
+ ['m-seamore.jpg','seamore app','Blue Star, Hellenic Seaways, ANEK & Superfast','/el-gr/seamore'],
+ ['m-recycle.jpg','Εγχειρίδιο Ανακύκλωσης','Οδηγός Attica (PDF)','/ANEKLines/media/Root/Files/entypo_RECYCLE_Attica_FIN_1.pdf'],
+ ['m-sailrail.jpg','Sail & Rail','Πλοίο + τρένο σε ένα εισιτήριο','/el-gr/prosfores-ekptoseis/sail-rail']];
+$('#vgrid').innerHTML=MORE.map(m=>`<a class="vcard" href="${A+m[3]}" target="_blank" rel="noopener"><img loading="lazy" src="img/home/${m[0]}" alt=""><div><b>${m[1]}</b><small>${m[2]}</small></div></a>`).join('');
+const NEWS=[
+ ['18/11/2026','Attica Group: Με δράση, συνεργασία και εκπαίδευση για την προστασία του θαλάσσιου περιβάλλοντος','/el-gr/news/2026/attica-group-me-drasi-synergasia-kai-ekpaidefsi-gia-tin-prostasia-tou-thalassiou-perivallontos'],
+ ['03/08/2026','Το Ι.ΝΕ.ΔΙ.ΒΙ.Μ. και ο Όμιλος Attica ενισχύουν τη συνεργασία τους με έκπτωση 20% μέσω της Ευρωπαϊκής Κάρτας Νέων','/el-gr/news/2026/to-inedivim-kai-o-omilos-attica-enischyoun-ti-synergasia-tous-me-ekptosi-20-sta-aktoploika-ei'],
+ ['27/06/2026','Ανακοίνωση: Κίσσαμος 27/6/26, 10.19 π.μ.','/el-gr/news/2026/anakoinosi-kissamos-27-6-26-1019-pm'],
+ ['27/06/2026','Ανακοίνωση: Κίσσαμος 27/6/26, 06.36 π.μ.','/el-gr/news/2026/276-anakoinosi-kissamos'],
+ ['10/03/2026','Tinos Beach: Το εμβληματικό ξενοδοχείο επιστρέφει το 2026 ως 5άστερη έκφραση της τηνιακής φιλοξενίας','/el-gr/news/2026/1003tinos-beach-to-emvlimatiko-xenodocheio-epistrefei-xana-to']];
+$('#newsL').innerHTML=NEWS.map(n=>`<a href="${A+n[2]}" target="_blank" rel="noopener"><time>${n[0]}</time><b>${n[1]}</b></a>`).join('')+`<a href="${A}/el-gr/news" target="_blank" rel="noopener"><time>ΑΡΧΕΙΟ</time><b>Όλα τα νέα ↗</b></a>`;
+document.querySelectorAll('[data-dest2]').forEach(a=>a.addEventListener('click',()=>{const b=document.querySelector(`#search [data-dest="${a.dataset.dest2}"]`);if(b)b.click()}));
 
 function heroScroll(){
   const r=$('#hero').getBoundingClientRect();heroP=clamp(-r.top/($('#hero').offsetHeight-innerHeight));
@@ -707,19 +954,28 @@ function buildPax(){
     p.onclick=()=>{if(paxCount()>=9)return toast('Έως 9 επιβάτες ανά κράτηση');k.v++;buildPax();updateAll()};
     c.appendChild(r)});
 }
-const DEST={her:{n:'Ηράκλειο',ship:'ASTERION II',dur:'9 ώρ. 50′',freq:'Καθημερινά',stop:'Σέριφος (ορισμένες ημέρες)'},sit:{n:'Σητεία',ship:'—',dur:'15 ώρ. 25′',freq:'Έως 2 δρομολόγια την εβδομάδα',stop:'μέσω Κυκλάδων/Δωδεκανήσων'}};
-function setDest(k){S.dest=k;$$('[data-dest]').forEach(b=>b.classList.toggle('act',b.dataset.dest===k));renderSail()}
+const DEST={her:{n:'Ηράκλειο',ship:'ASTERION II',dur:'9 ώρ. 50′',freq:'Καθημερινά',stop:'Σέριφος (ορισμένες ημέρες)'},sit:{n:'Σητεία',ship:'BLUE STAR CHIOS',dur:'14 ώρ. 20′',freq:'1 δρομολόγιο την εβδομάδα',stop:'μέσω Κυκλάδων'}};
+const SHIPS={
+ chania:{name:'Έλυρος',up:'ΕΛΥΡΟΣ',img:'img/aerial-elyros.jpg',box:[-105.6,-18.9,1343.3,337.8],h2:'Το Έλυρος, από ψηλά.',p:'192 μέτρα, 10 καταστρώματα. Κάνε scroll προς τα κάτω: η οροφή ανοίγει και βλέπεις τις θέσεις.',
+  decks:[['g','Γκαράζ'],['7','Κ7 · Σαλόνια'],['8','Κ8 · Καμπίνες & θέσεις'],['9','Κ9 · Καμπίνες & Ωκεανός'],['10','Κ10 · Γέφυρα'],['s','⛑ Ασφάλεια']],def:'8',ats:true,note:''},
+ her:{name:'Asterion II',up:'ASTERION II',img:'img/aerial-asterion.jpg',box:[-111.6,-26.5,1352.4,353.1],h2:'Άλλη γραμμή, άλλο πλοίο: το Asterion II.',p:'Για το Ηράκλειο ταξιδεύεις με το Asterion II. Κάνε scroll: καμπίνες στα Κ7 και Κ8, lounge και μπαρ στο Κ9.',
+  decks:[['7','Κ7 · Καμπίνες & σαλόνια'],['8','Κ8 · Καμπίνες & self service'],['9','Κ9 · Lounge & μπαρ'],['s','⛑ Ασφάλεια']],def:'8',ats:false,
+  note:'Asterion II: κάτοψη από την πινακίδα του πλοίου. Τιμές ενδεικτικές μέχρι τη σύνδεση με το σύστημα της ΑΝΕΚ.'},
+ sit:{name:'Blue Star Chios',up:'BLUE STAR CHIOS',img:'img/aerial-bschios.jpg',box:[-126.7,-22,1375,344],h2:'Για τη Σητεία: το Blue Star Chios.',p:'Άλλο πλοίο, άλλα καταστρώματα. Κάνε scroll για να δεις καμπίνες και θέσεις.',
+  decks:[['7','Κ7 · Καμπίνες'],['8','Κ8 · Σαλόνια & θέσεις'],['s','⛑ Ασφάλεια']],def:'7',ats:true,
+  note:'Blue Star Chios: ενδεικτική κάτοψη και τιμές. Στην κανονική έκδοση έρχονται από το επίσημο σχέδιο του πλοίου.'}};
+const SHIP=()=>SHIPS[S.dest];
+const STEPS={
+ her:{out:[['21:00 · ΠΕΙΡΑΙΑΣ','Λύνουμε κάβους.','Ανέβα στο μπαρ της πρύμνης στο Κ9 και δες την Αθήνα να μικραίνει.'],['00:30 · ΑΙΓΑΙΟ','Ανοιχτό πέλαγος.','Ήσυχη νύχτα. Εσύ ήδη κοιμάσαι.'],['06:00 · ΟΡΙΖΟΝΤΑΣ','Η Ντία και ο Ψηλορείτης.','Καφές στο κατάστρωμα. Η Κρήτη ξυπνάει μαζί σου.'],['06:50 · ΗΡΑΚΛΕΙΟ','Καλημέρα, Ηράκλειο.','Δένουμε δίπλα στο Κούλε, με όλη τη μέρα μπροστά σου.']],
+  in:[['21:00 · ΗΡΑΚΛΕΙΟ','Αντίο, Κρήτη.','Τα φώτα του Ηρακλείου και του Κούλε μένουν πίσω.'],['00:30 · ΑΙΓΑΙΟ','Ανοιχτό πέλαγος.','Ήσυχη νύχτα στην καμπίνα σου.'],['05:30 · ΣΑΡΩΝΙΚΟΣ','Τα πρώτα φώτα της Αττικής.','Καφές στο κατάστρωμα καθώς πλησιάζουμε.'],['06:40 · ΠΕΙΡΑΙΑΣ','Καλημέρα, Αθήνα.','Φτάνεις νωρίς, με όλη τη μέρα μπροστά σου.']]},
+ sit:{out:[['17:00 · ΠΕΙΡΑΙΑΣ','Λύνουμε κάβους.','Το απόγευμα πέφτει πάνω στον Σαρωνικό.'],['ΝΥΧΤΑ · ΚΥΚΛΑΔΕΣ','Στάσεις στα νησιά.','Το πλοίο πιάνει λιμάνια στον δρόμο. Εσύ κοιμάσαι.'],['06:00 · ΚΡΗΤΗ','Η ανατολική Κρήτη.','Βγες στο κατάστρωμα: ο ήλιος βγαίνει μπροστά σου.'],['07:20 · ΣΗΤΕΙΑ','Καλημέρα, Σητεία.','Η πιο ήσυχη άκρη της Κρήτης.']],
+  in:[['18:40 · ΣΗΤΕΙΑ','Αντίο, Σητεία.','Το λιμάνι μικραίνει πίσω σου.'],['ΒΡΑΔΥ · ΗΡΑΚΛΕΙΟ','Στάση στο Ηράκλειο.','Η πρώτη στάση της διαδρομής.'],['ΝΥΧΤΑ · ΑΝΑΦΗ · ΣΑΝΤΟΡΙΝΗ','Στάσεις στις Κυκλάδες.','Εσύ κοιμάσαι στην καμπίνα σου.'],['09:10 · ΠΕΙΡΑΙΑΣ','Καλημέρα, Αθήνα.','Φτάνεις το πρωί, ξεκούραστος.']]}};
+const DECKTXT={her:['Με θέση καταστρώματος κινείσαι παντού: lobby και σαλόνι στο Κ8, self service στην πρύμνη, lounge και μπαρ στο Κ9.',['Self service','Lounge & μπαρ','Κατάστημα','Video games']],
+ sit:['Με θέση καταστρώματος ή αεροπορική θέση κινείσαι παντού: σαλόνια, self service και μπαρ (ενδεικτικά).',['Σαλόνια','Self service','Μπαρ']]};
+function setDest(k){const ch=S.dest!==k;S.dest=k;$$('[data-dest]').forEach(b=>b.classList.toggle('act',b.dataset.dest===k));renderSail();if(ch)applyShip()}
 $$('[data-dest]').forEach(b=>b.addEventListener('click',()=>{setDest(b.dataset.dest);if(b.closest('#qbar'))scrollTo({top:$('#search').offsetTop-40,behavior:'smooth'})}));
 function renderSail(){
-  const sc=SCHED[S.dir],d=dayDate(S.day),c=$('#sailCard');
-  if(S.dest!=='chania'){const D=DEST[S.dest];
-    c.innerHTML=`<div class="sail"><div class="top"><span>${fmt(d)} · Πειραιάς ⇄ ${D.n}</span><span class="badge">ΓΡΑΜΜΗ ΑΝΕΚ</span></div>
-      <div class="times"><div><b class="mono">${D.dur}</b><small>διάρκεια ταξιδιού</small></div></div>
-      <p>${D.freq} · ${D.stop}${D.ship!=='—'?` · συνήθως με το <b>${D.ship}</b>`:''}.</p>
-      <p style="margin-top:8px">Σε αυτό το concept η πλήρης εμπειρία (κάτοψη, καμπίνες, τιμές) στήθηκε για τη γραμμή των Χανίων. Για ${D.n} συνδέεται με τον ίδιο τρόπο στο σύστημα της ΑΝΕΚ.</p>
-      <button class="pill hot" id="toChania">Δες τη γραμμή Χανίων με το Έλυρος</button>
-      <div class="demo">Πηγή: anek.gr/προορισμοί.</div></div>`;
-    $('#toChania').onclick=()=>setDest('chania');return}
+  const sc=SC(),d=dayDate(S.day),c=$('#sailCard');
   if(S.day===CANCEL_DAY){
     c.innerHTML=`<div class="sail cancel"><div class="top"><span>${fmt(d)} · ${sc.from} → ${sc.to}</span><span class="badge">ΑΚΥΡΩΣΗ</span></div>
       <div class="times"><div><b class="mono">${sc.dep}</b><small>${sc.from}</small></div><div class="ln"></div><div style="text-align:right"><b class="mono">—</b><small>${sc.to}</small></div></div>
@@ -729,11 +985,11 @@ function renderSail(){
     $('#nextOk').onclick=()=>{S.day=CANCEL_DAY+1;buildDates();renderSail();drawDeck();updateAll()};
     return;
   }
-  c.innerHTML=`<div class="sail"><div class="top"><span>${fmt(d)} · F/B ΕΛΥΡΟΣ</span><span class="badge">ΔΙΑΘΕΣΙΜΟ</span></div>
+  const sh=SHIP();c.innerHTML=`<div class="sail"><div class="top"><span>${fmt(d)} · F/B ${sh.up}</span><span class="badge">ΔΙΑΘΕΣΙΜΟ</span></div>
     <div class="times"><div><b class="mono">${sc.dep}</b><small>${sc.from}</small></div><div class="ln"><i>${sc.stop} · ${sc.dur}</i></div><div style="text-align:right"><b class="mono">${sc.arr}</b><small>${sc.to} · επόμενη μέρα</small></div></div>
     <div class="from">Από <b class="mono">${eur(RATES.DTS)}</b> / άτομο · καμπίνα από <b class="mono">${eur(RATES.AB4)}</b></div>
-    <button class="pill hot" data-go="#ride" data-deep="1">Διάλεξε θέση στο Έλυρος ↓</button>
-    <div class="demo">Ωράριο 2026, καθημερινά. Η ανάθεση πλοίου ανά ημέρα θα έρχεται από το σύστημα κρατήσεων.</div></div>`;
+    <button class="pill hot" data-go="#ride" data-deep="1">Διάλεξε θέση στο ${sh.name} ↓</button>
+    <div class="demo">${S.dest==='chania'?'Ωράριο 2026, καθημερινά. Η ανάθεση πλοίου ανά ημέρα θα έρχεται από το σύστημα κρατήσεων.':S.dest==='her'?'Ωράριο ενδεικτικό (anek.gr, 2026). Τιμές ενδεικτικές, ίδια κλίμακα με τη γραμμή Χανίων.':'Ωράριο ενδεικτικό (gtp.gr, χειμώνας 2026–27), 1 δρομολόγιο την εβδομάδα. Τιμές ενδεικτικές.'}</div></div>`;
   bindGo();
 }
 $$('#dir button').forEach(b=>b.onclick=()=>{S.dir=b.dataset.d;$$('#dir button').forEach(x=>x.classList.toggle('act',x===b));renderSail();drawDeck();updateAll()});
@@ -782,16 +1038,12 @@ function buildTop(){
   P(hull(0),{fill:'#f4f7fa',filter:'url(#sh)'});P(hull(5),{fill:'#26313d'});
   deckLayer=mk('g',{},topSvg);roofLayer=mk('g',{},topSvg);drawRoof(roofLayer);drawDeck();
 }
-function drawRoof(g){
-  P(hull(3),{fill:'#eef3f7'},g);
-  R(60,92,1000,116,{fill:'#6ec6e8',rx:14},g);R(80,104,960,92,{fill:'#5ab6da',rx:10},g);
-  for(let x=110;x<1000;x+=46)R(x,110,4,80,{fill:'rgba(255,255,255,.35)'},g);
-  R(70,80,120,140,{fill:'#e8eef4',rx:10},g);
-  for(let y=96;y<210;y+=18)for(let x=82;x<180;x+=22)C(x,y,5,{fill:'#c3ccd6'},g);
-  const [fx,fy]=T(300,150);mk('ellipse',{cx:fx,cy:fy,rx:vertical?40:62,ry:vertical?62:40,fill:'#14306e',stroke:'#f5c400','stroke-width':8},g);
-  C(700,150,34,{fill:'none',stroke:'#fff','stroke-width':4},g);TX(700,151,'H',{fill:'#fff','font-size':26},g);
-  R(980,96,90,108,{fill:'#f2f6fa',rx:16},g);R(1048,104,12,92,{fill:'#1b2a3a',rx:3},g);
-  for(let x=440;x<=900;x+=78){R(x,70,54,16,{fill:'#ff7b2e',rx:8},g);R(x,214,54,16,{fill:'#ff7b2e',rx:8},g)}
+function drawRoof(g){const sh=SHIP(),[x,y,w,h]=sh.box,d=topSvg.querySelector('defs');
+  const fb=mk('filter',{id:'rfb',x:'-20%',y:'-60%',width:'140%',height:'220%'},d);mk('feGaussianBlur',{stdDeviation:20},fb);
+  const m=mk('mask',{id:'rfm',maskUnits:'userSpaceOnUse',x:x-100,y:y-100,width:w+200,height:h+200},d);
+  mk('rect',{x:x+45,y:y+42,width:w-85,height:h-84,rx:70,fill:'#fff',filter:'url(#rfb)'},m);
+  const gg=mk('g',vertical?{transform:'matrix(0,-1,-1,0,300,1200)'}:{},g);
+  mk('image',{href:sh.img,x,y,width:w,height:h,preserveAspectRatio:'none',mask:'url(#rfm)'},gg);
 }
 const CAB={};let cabNodes=[];const tip=$('#tip');
 function hoverTip(n,html){
@@ -803,7 +1055,7 @@ const phHtml=n=>PH[n]?`<img src="img/${PH[n][0]}" alt=""><small>Φωτ.: ${PH[n]
 function zone(x,y,w,h,name,sub,fill,lab=true){const r=R(x,y,w,h,{fill,rx:6},deckLayer);
   if(lab&&name&&Math.min(w,h)>30)TX(x+w/2,y+h/2,name,{fill:'rgba(240,246,252,.92)','font-size':vertical?10:12,'pointer-events':'none'},deckLayer);
   hoverTip(r,()=>`${PH[name]?`<img src="img/${PH[name][0]}" alt="">`:''}<b>${name||sub}</b><span>${name?sub:''}</span>${PH[name]?`<small>Φωτ.: ${PH[name][1]} · ANEK</small>`:''}`);return r}
-function taken(id){let h=7;const s=id+'|'+S.day+'|'+S.dir;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h%100<34}
+function taken(id){let h=7;const s=id+'|'+S.day+'|'+S.dir+'|'+S.dest;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h%100<34}
 function cabin(x,y,w,h,id,type,beds,deck){
   const special=(type==='pet'||type==='petO')?'pet':type==='acc'?'acc':null;
   const base=type==='petO'?'out':(type==='pet'||type==='acc')?'in':type;
@@ -836,7 +1088,9 @@ function ccol(d,x0,x1,y0,y1,n,start,step,type){const [X,Y,W,H]=bx(d,x0,y0,x1,y1)
 function base(){P(hull(6),{fill:'#2a3542'},deckLayer)}
 function drawDeck(){
   if(!deckLayer)return;deckLayer.innerHTML='';cabNodes=[];
-  const d=cur==='s'?'7':cur;base();
+  const d=cur==='s'?(S.dest==='her'?'9':'7'):cur;base();
+  if(S.dest!=='chania'){(S.dest==='her'?drawAst:drawChi)(d);if(cur==='s')(S.dest==='her'?safeAst:safeChi)();
+    if(S.acc&&S.acc.kind==='cabin'){const r=cabNodes.find(c=>c.dataset.id===S.acc.id);if(r)r.classList.add('sel')}return}
   if(d==='g'){
     for(let y=78;y<226;y+=20)for(let x=150;x<1000;x+=34){if(y>140&&y<160)continue;R(x,y,26,13,{fill:['#5d7a96','#7a8ea3','#9aa9b8','#4a6a8a'][((x/34|0)+(y/20|0))%4],rx:3,'pointer-events':'none'},deckLayer)}
     zone(52,70,90,160,'','Πρύμνη · ράμπες φόρτωσης οχημάτων','#3a4757',false);
@@ -923,6 +1177,102 @@ function drawSafety(){
     hoverTip(z,()=>`<b>${l}</b><span>Εκεί μοιράζονται τα σωσίβια. Οδηγίες υπάρχουν στην καμπίνα, στις οθόνες και στα σημεία συγκέντρωσης.</span>`)});
 }
 
+/* ===== Asterion II, traced from the onboard assembly-station plan (plan: bow left → mirrored here, bow right) ===== */
+const AX=v=>40+(1495-v)*.792,AYB={'7':1240,'8':985,'9':725},AY=(d,v)=>64+(AYB[d]-v)*.819;
+function abx(d,x0,y0,x1,y1){return [AX(x1),AY(d,y1),AX(x0)-AX(x1),AY(d,y0)-AY(d,y1)]}
+function AZ(d,x0,y0,x1,y1,name,sub,fill,lab=true){const [x,y,w,h]=abx(d,x0,y0,x1,y1);return zone(x,y,w,h,name,sub,fill,lab)}
+function AST(d,x0,y0,x1,y1,lbl){const [x,y,w,h]=abx(d,x0,y0,x1,y1);zone(x,y,w,h,'',lbl+' · σκάλες & ανελκυστήρας','#3d5670',false);TX(x+w/2,y+h/2,'⇅',{fill:'#cfe3f5','font-size':vertical?11:14,'pointer-events':'none'},deckLayer)}
+const sq=(a,b,st=2)=>{const r=[];for(let i=a;i<=b;i+=st)r.push(i);return r};
+function frow(d,x0,x1,y0,y1,ids,type){const cw=(x1-x0)/ids.length;ids.forEach((id,i)=>cabin(x0+i*cw+.6,y0+.6,cw-1.2,y1-y0-1.2,String(id),type,type==='out'?(i%3?2:4):(i%2?4:2),d))}
+function arow(d,x0,x1,y0,y1,ids,type){const [X,Y,W,H]=abx(d,x0,y0,x1,y1);frow(d,X,X+W,Y,Y+H,ids.slice().reverse(),type)}
+function acell(d,x0,y0,x1,y1,id,type){const [X,Y,W,H]=abx(d,x0,y0,x1,y1);cabin(X+.6,Y+.6,W-1.2,H-1.2,String(id),type,type==='out'?2:4,d)}
+function boat(d,x0,y0,x1,y1){const [x,y,w,h]=abx(d,x0,y0,x1,y1);R(x,y,w,h,{fill:'#ff7b2e',rx:7,'pointer-events':'none'},deckLayer)}
+function drawAst(d){
+  const SV='#2b3846';
+  if(d==='7'){
+    TX(AX(215),150,'Πλώρη · χώρος πρόσδεσης',{fill:'#7f93a6','font-size':vertical?9:11,'pointer-events':'none'},deckLayer);
+    acell('7',364,1038,390.5,1072.6,7006,'out');arow('7',390.5,710.6,1038,1072.6,sq(7008,7028),'out');
+    [[1084.7,1107,7004],[1107,1129,7002],[1129,1149.6,7000],[1149.6,1172,7001],[1172,1194,7003],[1194,1216.5,7005]].forEach(([a,b,id])=>acell('7',364,a,406.7,b,id,'in'));
+    acell('7',364,1216.5,416.8,1238.7,7007,'out');
+    acell('7',414.8,1084.7,451.3,1107,7104,'in');acell('7',414.8,1107,451.3,1129,7102,'in');arow('7',469.5,662,1084.7,1120.4,sq(7106,7122),'in');
+    acell('7',414.8,1135,451.3,1158,7101,'in');acell('7',414.8,1158,451.3,1175,7103,'in');acell('7',414.8,1175,451.3,1192,7105,'in');
+    arow('7',451.3,662,1131,1161.7,sq(7127,7145),'in');arow('7',451.3,662,1161.7,1190,sq(7107,7125),'in');
+    arow('7',416.8,712.7,1202,1238.7,sq(7009,7027),'out');
+    AZ('7',662,1080,712,1190,'','WC','#2b3846',false);
+    AST('7',720.8,1072.6,785.6,1198,'Είσοδος & κεντρικό κλιμακοστάσιο');
+    arow('7',806,956,1034,1070.5,sq(7030,7038),'out');arow('7',806,956,1198,1232.7,sq(7029,7037),'out');
+    acell('7',806,1080.7,839.4,1121,'ΑμεΑ-1','acc');acell('7',839.4,1080.7,872.8,1121,'ΑμεΑ-2','acc');
+    AZ('7',897,1080.7,956,1121,'+','Νοσοκομείο του πλοίου','#8b2f3c');
+    AZ('7',806,1135,897,1190,'MINI','Μίνι κινηματογράφος (mini theater)','#5a3f7a');
+    AZ('7',897,1135,956,1190,'','Card room · αίθουσα παιχνιδιών','#5a3f7a');
+    AZ('7',960,1036,1495,1238,'','Βοηθητικοί χώροι & χώροι πληρώματος',SV,false);
+  }else if(d==='8'){
+    [[777,826,8004],[826,853.5,8002],[853.5,881,8000],[881,909,8001],[909,936,8003],[936,982,8005]].forEach(([a,b,id])=>acell('8',373,a,413,b,id,'out'));
+    arow('8',413,709,777,813,sq(8006,8024),'out');arow('8',415.5,708.6,945.5,982,sq(8007,8025),'out');
+    arow('8',464,661.5,826,861,sq(8102,8118),'in');
+    arow('8',424.7,553.5,872,902,sq(8121,8131),'in');arow('8',553.5,661.5,872,902,sq(8133,8141),'in');
+    acell('8',424.7,903.5,448.4,932,8101,'in');arow('8',468,661.5,903.5,932,sq(8103,8119),'in');
+    AZ('8',661.5,826,709,940,'','WC · WC ΑμεΑ',SV,false);
+    AST('8',715,815,790,935,'Είσοδος & κεντρικό κλιμακοστάσιο');
+    AZ('8',795,777,975,832,'LOBBY','Lobby · καθιστικός χώρος','#3a4a5c');
+    AZ('8',795,832,845,880,'','Ρεσεψιόν · γραφείο πληροφοριών','#3a4a5c');
+    AZ('8',845,880,975,935,'SHOP','Κατάστημα του πλοίου','#7a5a2f');
+    AZ('8',795,935,975,982,'','Lobby · καθίσματα δίπλα στο παράθυρο','#3a4a5c',false);
+    AZ('8',975,777,1030,830,'','Video games','#5a3f7a',false);
+    AZ('8',1030,777,1135,830,'ΣΑΛΟΝΙ','Σαλόνι (salon)','#2f6c9e');
+    AZ('8',1135,777,1235,830,'','Τραπεζαρία οδηγών (drivers mess room)','#3a4a5c',false);
+    AZ('8',975,830,1235,940,'','Βοηθητικοί χώροι · κουζίνα',SV,false);
+    AZ('8',975,940,1235,982,'','Καθίσματα κατά μήκος των παραθύρων','#2f6c9e',false);
+    AZ('8',1235,777,1440,982,'SELF SERVICE','Self service με κυκλικό καθιστικό στην πρύμνη','#7a5a2f');
+  }else{
+    acell('9',380,515,445,565,9002,'out');acell('9',380,565,445,615,9000,'out');acell('9',380,615,445,670,9001,'out');acell('9',380,670,445,720,9003,'out');
+    AZ('9',450,548,718,690,'','Χώροι πληρώματος',SV,false);
+    [[585,640],[665,720],[750,830]].forEach(([a,b])=>{boat('9',a,515,b,540);boat('9',a,693,b,718)});
+    AST('9',720,575,790,670,'Κεντρικό κλιμακοστάσιο');
+    AZ('9',835,513,1030,553,'','Ανοιχτό κατάστρωμα','#2f6c9e',false);AZ('9',835,670,1030,722,'','Ανοιχτό κατάστρωμα','#2f6c9e',false);
+    AZ('9',795,555,1030,668,'LOUNGE','Lounge με μπαρ','#7a5a2f');
+    AZ('9',1030,545,1095,600,'','WC',SV,false);AZ('9',1030,600,1095,690,'','Ανοιχτό κατάστρωμα','#2f6c9e',false);
+    AZ('9',1095,525,1310,705,'ΜΠΑΡ','Μπαρ πρύμνης · ανοιχτό κατάστρωμα','#2f6c9e');
+    AZ('9',1310,530,1385,705,'','Πρύμνη · ανοιχτό κατάστρωμα','#2f6c9e',false);
+  }
+}
+function safeAst(){
+  const g=mk('g',{'pointer-events':'none'},deckLayer);
+  [[520,682,'A'],[520,550,'B'],[935,694,'C'],[935,532,'D'],[1062,642,'E'],[1290,570,'F']].forEach(([x,y,l])=>{const X=AX(x),Y=AY('9',y);C(X,Y,15,{fill:'#3ccf8e'},g);TX(X,Y+1,l,{fill:'#0b2a1c','font-size':13},g)});
+  TX(600,40,'⚑ Σταθμοί συγκέντρωσης A–F στο Κ9 · από την πινακίδα του πλοίου',{fill:'#e9f1f8','font-size':vertical?9:13},g);
+  TX(600,262,'Σε έκτακτη ανάγκη δεν χρησιμοποιούμε ανελκυστήρες · οδηγίες στην καμπίνα σου',{fill:'#93a8bb','font-size':vertical?8:11},g);
+}
+/* ===== Blue Star Chios: indicative layout (no public deck plan) ===== */
+function drawChi(d){
+  const SV='#2b3846';
+  if(d==='7'){
+    zone(150,80,300,140,'ΣΑΛΟΝΙ','Σαλόνι πρύμνης (ενδεικτικά)','#2f6c9e');
+    zone(455,96,34,108,'','Κλιμακοστάσιο · σκάλες & ανελκυστήρας','#3d5670',false);TX(472,150,'⇅',{fill:'#cfe3f5','font-size':14,'pointer-events':'none'},deckLayer);
+    frow('7',500,1010,72,100,sq(7002,7034),'out');frow('7',500,1010,112,142,sq(7102,7134),'in');
+    frow('7',500,1010,158,188,sq(7101,7133),'in');frow('7',500,1010,200,228,sq(7001,7033),'out');
+    const ch=140/6;for(let i=0;i<6;i++)cabin(1016.6,80+i*ch+.6,36,ch-1.2,String(7201+i),'lux',2,'7');
+    TX(1100,150,'Πλώρη',{fill:'#7f93a6','font-size':11,'pointer-events':'none'},deckLayer);
+  }else{
+    zone(150,80,230,140,'SELF SERVICE','Self service (ενδεικτικά)','#7a5a2f');
+    zone(385,80,190,140,'ΜΠΑΡ','Μπαρ & καθιστικό (ενδεικτικά)','#7a5a2f');
+    zone(580,96,34,108,'','Κλιμακοστάσιο · σκάλες & ανελκυστήρας','#3d5670',false);TX(597,150,'⇅',{fill:'#cfe3f5','font-size':14,'pointer-events':'none'},deckLayer);
+    const r=zone(620,80,200,140,'AIRSEATS','Αεροπορικές θέσεις (ενδεικτικά) · πάτα για να διαλέξεις','#4b6f99');r.style.cursor='pointer';r.addEventListener('click',()=>selectSimple('ATS','Αεροπορική θέση'));
+    zone(825,80,180,140,'ΣΑΛΟΝΙ','Σαλόνι πλώρης (ενδεικτικά)','#2f6c9e');
+    zone(1010,96,50,108,'','Ρεσεψιόν (ενδεικτικά)','#3a4a5c',false);
+  }
+}
+function safeChi(){
+  const g=mk('g',{'pointer-events':'none'},deckLayer);
+  [[300,'Α'],[915,'Β']].forEach(([x,l])=>{C(x,150,18,{fill:'#f5c400'},g);TX(x,151,l,{fill:'#14202c','font-size':15},g)});
+  TX(600,40,'⚑ Σημεία συγκέντρωσης: ενδεικτικά · ισχύει η πινακίδα του πλοίου',{fill:'#e9f1f8','font-size':vertical?9:13},g);
+}
+function applyShip(){
+  const sh=SHIP();$('#c0h').textContent=sh.h2;$('#c0p').textContent=sh.p;$('#shipNote').textContent=sh.note;
+  $('#decks').innerHTML=sh.decks.map(([k,l])=>`<button data-deck="${k}" class="${k==='s'?'safe':''}${k===sh.def?' act':''}">${l}</button>`).join('');
+  cur=sh.def;bindDecks();const ab=$('.alt [data-k="ATS"]');if(ab)ab.hidden=!sh.ats;
+  S.acc=null;cabNodes=[];if(vertical!==null)buildTop();updateAll();
+}
+
 /* ================= SELECTION ================= */
 function selectCabin(id){
   if(!deckActive)return;const c=CAB[id];
@@ -955,16 +1305,16 @@ function updateAll(){
   const t=!a?'out':a.kind==='cabin'?a.type:'deck';
   const port=$('#port');port.classList.toggle('lux',t==='lux');port.classList.toggle('inner',t==='in');
   $('#vNo').textContent=a?a.id:'6214';
-  const sc=SCHED[S.dir];
+  const sc=SC();
   const V={in:['Σκοτάδι, ησυχία, ύπνος.','Εσωτερική καμπίνα: χωρίς παράθυρο, οπότε κοιμάσαι μέχρι το λιμάνι. Τη θέα την κρατάς για το πρωί, με καφέ στον ΩΚΕΑΝΟ.',['Ιδιωτικό WC & ντους','Τηλεόραση','Κλιματισμός']],
-    out:['Η θάλασσα, δική σου όλη νύχτα.',`Εξωτερική καμπίνα με παράθυρο στο Αιγαίο. Περνάμε από τη Μήλο τη νύχτα και ξυπνάς λίγο πριν ${S.dir==='out'?'τη Σούδα':'τον Πειραιά'}.`,['Παράθυρο','Ιδιωτικό WC & ντους','Τηλεόραση','Κλιματισμός']],
+    out:['Η θάλασσα, δική σου όλη νύχτα.',`Εξωτερική καμπίνα με παράθυρο στο Αιγαίο. ${S.dest==='chania'?`Περνάμε από τη Μήλο τη νύχτα και ξυπνάς λίγο πριν ${S.dir==='out'?'τη Σούδα':'τον Πειραιά'}.`:`Ξυπνάς λίγο πριν ${sc.to==='Πειραιάς'?'τον Πειραιά':'την Κρήτη'}, με τη στεριά στο παράθυρο.`}`,['Παράθυρο','Ιδιωτικό WC & ντους','Τηλεόραση','Κλιματισμός']],
     lux:['Το καλύτερο παράθυρο του πλοίου.','Lux καμπίνα με μεγάλο παράθυρο. Το πρωί ανοίγεις την κουρτίνα και βλέπεις τη στεριά να πλησιάζει.',['Μεγάλο παράθυρο','Ιδιωτικό WC & ντους','Τηλεόραση','Έως 2 άτομα']],
-    deck:['Όλο το πλοίο δικό σου.','Με θέση καταστρώματος ή αεροπορική θέση κινείσαι παντού: ΚΟΧΥΛΙ, GOLD, τα σαλόνια ΘΑΛΑΣΣΑ, ΚΥΜΑΤΑ, ΦΑΡΟΣ και ο ΩΚΕΑΝΟΣ στην πρύμνη.',['Wi-Fi','Καταστήματα','Παιδότοπος','Ιατρείο']]}[t];
+    deck:S.dest==='chania'?['Όλο το πλοίο δικό σου.','Με θέση καταστρώματος ή αεροπορική θέση κινείσαι παντού: ΚΟΧΥΛΙ, GOLD, τα σαλόνια ΘΑΛΑΣΣΑ, ΚΥΜΑΤΑ, ΦΑΡΟΣ και ο ΩΚΕΑΝΟΣ στην πρύμνη.',['Wi-Fi','Καταστήματα','Παιδότοπος','Ιατρείο']]:['Όλο το πλοίο δικό σου.',...DECKTXT[S.dest]]}[t];
   const VI={in:['in-cabin4.jpg','Καμπίνα του Έλυρος'],out:['in-cabin4.jpg','Καμπίνα του Έλυρος'],lux:['in-lux.jpg','Lux καμπίνα · Κίσσαμος'],deck:['in-lounge.jpg','Σαλόνι του Έλυρος']}[t];
-  if(!$('#vImg').src.endsWith(VI[0]))$('#vImg').src='img/'+VI[0];$('#vCap').textContent=VI[1]+' · φωτ. ANEK';
+  if(!$('#vImg').src.endsWith(VI[0]))$('#vImg').src='img/'+VI[0];$('#vCap').textContent=VI[1]+' · φωτ. ANEK'+(S.dest==='chania'?'':' · ενδεικτική φωτογραφία');
   $('#vTitle').textContent=V[0];$('#vText').textContent=V[1];
   $('#vFeat').innerHTML=V[2].concat(a&&a.special==='pet'?['Επιτρέπονται κατοικίδια']:[]).concat(a&&a.special==='acc'?['Πρόσβαση με αμαξίδιο']:[]).map(x=>`<span>${x}</span>`).join('');
-  const steps=S.dir==='out'?[
+  const steps=S.dest!=='chania'?STEPS[S.dest][S.dir]:S.dir==='out'?[
     [`${sc.dep} · ΠΕΙΡΑΙΑΣ`,'Λύνουμε κάβους.','Η Αθήνα μικραίνει πίσω σου. Το καλύτερο σημείο είναι ο ΩΚΕΑΝΟΣ στην πρύμνη.'],
     ['02:35 · ΜΗΛΟΣ','Σύντομη στάση στη Μήλο.','Είκοσι λεπτά στο λιμάνι. Εσύ ήδη κοιμάσαι.'],
     ['06:00 · ΟΡΙΖΟΝΤΑΣ','Τα Λευκά Όρη.','Βγες στο κατάστρωμα με καφέ. Η Κρήτη ξυπνάει μαζί σου.'],
@@ -974,7 +1324,7 @@ function updateAll(){
     ['05:30 · ΣΑΡΩΝΙΚΟΣ','Τα πρώτα φώτα της Αττικής.','Καφές στο κατάστρωμα καθώς πλησιάζουμε.'],
     [`${sc.arr} · ΠΕΙΡΑΙΑΣ`,'Καλημέρα, Αθήνα.','Φτάνεις νωρίς, με όλη τη μέρα μπροστά σου.']];
   $('#nsteps').innerHTML=steps.map(s=>`<div class="ns"><div class="t mono">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
-  $('#snow').style.display=S.dir==='out'?'':'none';
+  $('#snow').style.display=S.dir==='out'&&S.dest==='chania'?'':'none';
   const d=dayDate(S.day);
   $('#bpFrom').textContent=sc.fc;$('#bpTo').textContent=sc.tc;$('#bpFromT').textContent=`${sc.from} · ${sc.dep}`;$('#bpToT').textContent=`${sc.to} · ${sc.arr}`;
   $('#bpDate').textContent=fmt(d);$('#bpNo').textContent=a?a.id:'—';$('#bpBig').textContent=a?(a.kind==='cabin'?a.id:a.kind):'—';
@@ -982,7 +1332,7 @@ function updateAll(){
   $('#bd').innerHTML=q?q.rows.map(r=>`<div><span>${r[0]}${r[1]?' · '+r[1]:''}</span><span class="mono">${eur(r[2])}</span></div>`).join('')+(q.vrow?`<div><span>${q.vrow[0]}${q.vrow[1]?' · '+q.vrow[1]:''}</span><span class="mono">${eur(q.vrow[2])}</span></div>`:'')+q.extra.map(r=>`<div><span>${r[0]} · ${r[1]}</span><span class="mono">${eur(r[2])}</span></div>`).join('')+`<div class="sum"><span>Σύνολο${S.ret?' (με επιστροφή)':''}</span><span class="mono">${eur(q.total)}</span></div><div style="font-size:11px;color:#7b8794">Στις τιμές περιλαμβάνεται το περιβαλλοντικό τέλος ETS. Οι εκπτώσεις δεν αθροίζονται: ισχύει η μεγαλύτερη.</div>`:'<div>Διάλεξε θέση στο πλοίο για να δεις την τιμή.</div>';
   onScroll();
 }
-$$('#decks button').forEach(b=>b.addEventListener('click',()=>{$$('#decks button').forEach(x=>x.classList.toggle('act',x===b));cur=b.dataset.deck;drawDeck()}));
+function bindDecks(){$$('#decks button').forEach(b=>b.addEventListener('click',()=>{$$('#decks button').forEach(x=>x.classList.toggle('act',x===b));cur=b.dataset.deck;drawDeck()}))}bindDecks();
 function bindGo(){$$('[data-go]').forEach(b=>b.onclick=()=>{const t=$(b.dataset.go);let y=t.offsetTop;if(b.dataset.deep)y=t.offsetTop+(t.offsetHeight-innerHeight)*.86;scrollTo({top:y,behavior:'smooth'})})}
 $('#pay').onclick=()=>toast(S.acc?'Concept demo: εδώ συνδέεται η πληρωμή της ΑΝΕΚ (κάρτα, Apple/Google Pay, πόντοι Seasmiles).':'Διάλεξε πρώτα θέση στο πλοίο.');
 
@@ -1023,7 +1373,7 @@ const FLEET={
   ['HIGHSPEED 3','Ταχύπλοο',[],['Πειραιάς','Σύρος','Τήνος','Μύκονος'],'',1],
   ['HELLENIC HIGHSPEED','Ταχύπλοο',[],['Πειραιάς','Πάρος','Νάξος'],'',1],
   ...[1,2,3,4,5].map(n=>[`AERO ${n} HIGHSPEED`,'Aero catamaran',n===1?[['36,07 μ.','μήκος'],['32,2 κν.','ταχύτητα'],['152','επιβάτες']]:[],['Πειραιάς','Αίγινα','Πόρος','Ύδρα','Σπέτσες'],'Αργοσαρωνικός',1])]};
-const SHIPPH={"ΕΛΥΡΟΣ": ["img/elyros-port.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Elyros_in_Piraeus_01-03-25.jpg"], "ΚΙΣΣΑΜΟΣ": ["img/ship-kissamos.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Kissamos_in_Piraeus_09-07-25.jpg"], "ASTERION II": ["img/fl-asterion.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Asterion_II_approaching_Quay_in_Akandia_Harbour_Port_of_Rhodes_28_August_2024.jpg"], "ΠΡΕΒΕΛΗΣ": ["img/fl-prevelis.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Prevelis_in_Eleusis_anchorage_01-05-25.jpg"], "BLUE STAR 1": ["img/fl-bs1.jpg", "Jebulon · CC0", "https://commons.wikimedia.org/wiki/File:Ferry_Blue_star_1_Rhodes.jpg"], "BLUE STAR 2": ["img/fl-bs2.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Star_2_departing_Rhodes_5_August_2025.jpg"], "BLUE STAR DELOS": ["img/fl-bsdelos.jpg", "Robot8A · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Mykonos_Jun_2023_22_23_22_902000.jpeg"], "BLUE STAR NAXOS": ["img/fl-bsnaxos.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20221029_Naxos_742.jpg"], "BLUE STAR PAROS": ["img/fl-bsparos.jpg", "Bgabel · CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:GR-cyclades-paros-faehre-einfahrt.jpg"], "BLUE STAR MYCONOS": ["img/fl-bsmyconos.jpg", "C messier · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Star_Myconos_8617.jpg"], "BLUE STAR PATMOS": ["img/fl-bspatmos.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Star_Patmos_arriving_in_Rhodes_1_August_2025.jpg"], "BLUE STAR CHIOS": ["img/fl-bschios.jpg", "C messier · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Star_Chios_2026092_2496.jpg"], "ΔΙΑΓΟΡΑΣ": ["img/fl-diagoras.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Diagoras_in_Patmos_21-08-23.jpg"], "BLUE CARRIER 1": ["img/fl-bc1.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Carrier_1_moored_at_Quay_in_Akandia_Harbour_Port_of_Rhodes_4_August_2025.jpg"], "SUPERFAST I": ["img/fl-sf1.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Superfast_I_off_Perama_12-05-23.jpg"], "SUPERFAST III": ["img/fl-sf3.jpg", "Kefalonitis94 · CC0", "https://commons.wikimedia.org/wiki/File:Superfast_III_Igoumenitsa.png"], "SUPERFAST XI": ["img/fl-sf11.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20211103_108_saronikos.jpg"], "ΝΗΣΟΣ ΣΑΜΟΣ": ["img/fl-nsamos.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20211103_582_peiraia.jpg"], "ΝΗΣΟΣ ΡΟΔΟΣ": ["img/fl-nrodos.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nissos_Rodos_in_Piraeus_31-07-25.jpg"], "HELLENIC HIGHSPEED": ["img/fl-hhs.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Hellenic_Highspeed_off_Agios_Georgios_05-07-25.jpg"], "BLUE CARRIER 2": ["img/fl-bc2.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Carrier_2_moored_at_Quay_in_Akandia_Harbour_Port_of_Rhodes_10_September_2026.jpg"], "SUPERFAST II": ["img/fl-sf2.jpg", "GreekShipSpotting · CC0", "https://commons.wikimedia.org/wiki/File:Superfast_II.jpg"], "SUPERFAST IV": ["img/fl-sf4.jpg", "GreekShipSpotting · CC0", "https://commons.wikimedia.org/wiki/File:Superfast_IV.png"], "SUPERFAST V": ["img/fl-sf5.jpg", "Jean Housen · CC BY 3.0", "https://commons.wikimedia.org/wiki/File:20090723_anek_olympic34_(cropped).jpg"], "ΑΡΙΑΔΝΗ": ["img/fl-ariadne.jpg", "AleWi · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ariadne,_Aten_-_20251009_-_03_(cropped).jpg"], "ΑΡΤΕΜΙΣ": ["img/fl-generic-hsw.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20211103_574_peiraia.jpg", "ενδεικτική, όχι το ίδιο πλοίο"], "HIGHSPEED 3": ["img/fl-hs3.jpg", "Georgios Pazios · CC BY", "https://commons.wikimedia.org/wiki/File:Highspeed_3.JPG"], "AERO 1 HIGHSPEED": ["img/fl-aero.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_140.jpg", "αδελφό Aero 2"], "AERO 2 HIGHSPEED": ["img/fl-aero.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_140.jpg"], "AERO 3 HIGHSPEED": ["img/fl-aero2.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_022.jpg", "αδελφό Aero 2"], "AERO 4 HIGHSPEED": ["img/fl-aero.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_140.jpg", "αδελφό Aero 2"], "AERO 5 HIGHSPEED": ["img/fl-aero2.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_022.jpg", "αδελφό Aero 2"], "KNOSSOS PALACE": ["img/fl-knossos.jpg", "Jebulon · CC0", "https://commons.wikimedia.org/wiki/File:Knossos_palace_Piraeus.jpg", "παλαιότερη, ενδεικτική"], "FESTOS PALACE": ["img/fl-festos.jpg", "Drdoht · CC0", "https://commons.wikimedia.org/wiki/File:Festos_Palace_at_PIRAEUS_2012_P1000872.JPG", "2012, ενδεικτική"], "KYDON PALACE": ["img/fl-kydon.jpg", "Take Off To Land · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:KYDON_PALACE_at_Corfu_Port_(2025).jpg"]};
+const SHIPPH={"ΕΛΥΡΟΣ": ["img/elyros-port.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Elyros_in_Piraeus_01-03-25.jpg"], "ΚΙΣΣΑΜΟΣ": ["img/ship-kissamos.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Kissamos_in_Piraeus_09-07-25.jpg"], "ASTERION II": ["img/fl-asterion.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Asterion_II_approaching_Quay_in_Akandia_Harbour_Port_of_Rhodes_28_August_2024.jpg"], "ΠΡΕΒΕΛΗΣ": ["img/fl-prevelis.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Prevelis_in_Eleusis_anchorage_01-05-25.jpg"], "BLUE STAR 1": ["img/fl-bs1.jpg", "Jebulon · CC0", "https://commons.wikimedia.org/wiki/File:Ferry_Blue_star_1_Rhodes.jpg"], "BLUE STAR 2": ["img/fl-bs2.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Star_2_departing_Rhodes_5_August_2025.jpg"], "BLUE STAR DELOS": ["img/fl-bsdelos.jpg", "Robot8A · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Mykonos_Jun_2023_22_23_22_902000.jpeg"], "BLUE STAR NAXOS": ["img/fl-bsnaxos.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20221029_Naxos_742.jpg"], "BLUE STAR PAROS": ["img/fl-bsparos.jpg", "Bgabel · CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:GR-cyclades-paros-faehre-einfahrt.jpg"], "BLUE STAR MYCONOS": ["img/fl-bsmyconos.jpg", "C messier · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Star_Myconos_8617.jpg"], "BLUE STAR PATMOS": ["img/fl-bspatmos.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Star_Patmos_arriving_in_Rhodes_1_August_2025.jpg"], "BLUE STAR CHIOS": ["img/fl-bschios.jpg", "C messier · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Star_Chios_2026092_2496.jpg"], "ΔΙΑΓΟΡΑΣ": ["img/fl-diagoras.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Diagoras_in_Patmos_21-08-23.jpg"], "BLUE CARRIER 1": ["img/fl-bc1.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Carrier_1_moored_at_Quay_in_Akandia_Harbour_Port_of_Rhodes_4_August_2025.jpg"], "SUPERFAST I": ["img/fl-sf1.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Superfast_I_off_Perama_12-05-23.jpg"], "SUPERFAST III": ["img/fl-sf3.jpg", "Kefalonitis94 · CC0", "https://commons.wikimedia.org/wiki/File:Superfast_III_Igoumenitsa.png"], "SUPERFAST XI": ["img/fl-sf11.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20211103_108_saronikos.jpg"], "ΝΗΣΟΣ ΣΑΜΟΣ": ["img/fl-nsamos.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20211103_582_peiraia.jpg"], "ΝΗΣΟΣ ΡΟΔΟΣ": ["img/fl-nrodos.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Nissos_Rodos_in_Piraeus_31-07-25.jpg"], "HELLENIC HIGHSPEED": ["img/fl-hhs.jpg", "Periperi99 · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Hellenic_Highspeed_off_Agios_Georgios_05-07-25.jpg"], "BLUE CARRIER 2": ["img/fl-bc2.jpg", "Pjotr Mahhonin · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Blue_Carrier_2_moored_at_Quay_in_Akandia_Harbour_Port_of_Rhodes_10_September_2026.jpg"], "SUPERFAST II": ["img/fl-sf2.jpg", "GreekShipSpotting · CC0", "https://commons.wikimedia.org/wiki/File:Superfast_II.jpg"], "SUPERFAST IV": ["img/fl-sf4.jpg", "GreekShipSpotting · CC0", "https://commons.wikimedia.org/wiki/File:Superfast_IV.png"], "SUPERFAST V": ["img/fl-sf5.jpg", "Jean Housen · CC BY 3.0", "https://commons.wikimedia.org/wiki/File:20090723_anek_olympic34_(cropped).jpg"], "ΑΡΙΑΔΝΗ": ["img/fl-ariadne.jpg", "AleWi · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Ariadne,_Aten_-_20251009_-_03_(cropped).jpg"], "ΑΡΤΕΜΙΣ": ["img/fl-generic-hsw.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20211103_574_peiraia.jpg", "ενδεικτική, όχι το ίδιο πλοίο"], "HIGHSPEED 3": ["img/fl-hs3.jpg", "Georgios Pazios · CC BY", "https://commons.wikimedia.org/wiki/File:Highspeed_3.JPG"], "AERO 1 HIGHSPEED": ["img/fl-aero.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_140.jpg", "αδελφό Aero 2"], "AERO 2 HIGHSPEED": ["img/fl-aero.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_140.jpg"], "AERO 3 HIGHSPEED": ["img/fl-aero2.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_022.jpg", "αδελφό Aero 2"], "AERO 4 HIGHSPEED": ["img/fl-aero.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_140.jpg", "αδελφό Aero 2"], "AERO 5 HIGHSPEED": ["img/fl-aero2.jpg", "Jean Housen · CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:20240317_aegina_022.jpg", "αδελφό Aero 2"], "KNOSSOS PALACE": ["img/min/f-knossos.jpg", "MINOAN LINES · minoan.gr", "https://www.minoan.gr/el"], "FESTOS PALACE": ["img/min/f-festos.jpg", "MINOAN LINES · minoan.gr", "https://www.minoan.gr/el"], "KYDON PALACE": ["img/min/f-kydon.jpg", "MINOAN LINES · minoan.gr", "https://www.minoan.gr/el"]};
 function renderFleet(co){
   $$('#ftabs button').forEach(b=>b.classList.toggle('act',b.dataset.co===co));
   $('#fgrid').innerHTML=FLEET[co].map(([n,ty,sp,rt,note,ap,idle])=>`<div class="ship${idle?' idle':''}" style="--bc:${BC[co]}">
@@ -1052,10 +1402,10 @@ const BRAND={
   feats:['Πισίνα & Pool Bar (Superfast XI)','Bar ανοιχτό 24ωρο','À la carte & Self-Service','Καζίνο','Dancing Club (XI)','Καμπίνες & χώροι κατοικιδίων','Breathe+ (III, IV, V, XI)','@sea infotainment'],
   offers:[['−20%','Early Booking','Κλείσε νωρίς.'],['−20%','Εισιτήρια επιστροφής','Με έκδοση επιστροφής.'],['−50%','Παιδιά','Έκπτωση παιδιών.'],['−20%','Ενήλικες άνω των 60','Για επιβάτες 60+.'],['−15%','Λέσχες αυτοκινήτου / τροχόσπιτου','Για μέλη λεσχών.'],['−30%','Εισιτήρια εσωτερικού','Στις γραμμές εσωτερικού.']]},
  min:{name:'MINOAN LINES',wc:'#d0112b',kick:'Minoan Lines · Grimaldi Group · εκτός Attica',h1:'Πειραιάς → Ηράκλειο.<br>Κάθε βράδυ, 21:00.',p:'Με τα Knossos Palace και Festos Palace μέσω Μήλου: δείπνο με κρητικό μενού, πισίνα, καμπίνα, και στις 06:30 είσαι στο Ηράκλειο.',
-  dests:['Ηράκλειο','Μήλος','Χανιά'],
+  dests:['Ηράκλειο','Μήλος','Μπρίντιζι'],
   routes:[['Κρήτη','Πειραιάς → Μήλος → Ηράκλειο',['Πειραιάς','Μήλος','Ηράκλειο'],'Knossos Palace · 21:00 → 06:30'],['Κρήτη','Ηράκλειο → Μήλος → Πειραιάς',['Ηράκλειο','Μήλος','Πειραιάς'],'Festos Palace · 21:00'],['Κρήτη','Πειραιάς → Χανιά',['Πειραιάς','Χανιά'],'Kydon Palace · ≈ ανάλογα με την περίοδο']],
   feats:['Πισίνα με ξαπλώστρες','Εστιατόριο με νέο κρητικό μενού','Bar & disco','Δωρεάν WiFi','Κινηματογράφος','Παιδότοπος & mini market'],
-  offers:[['−30%','Εισιτήριο επιστροφής','Πειραιάς–Μήλος–Ηράκλειο, και τα δύο εισιτήρια στην ίδια κράτηση.'],['−30%','Ημερήσια δρομολόγια','Σε όλες τις καμπίνες εκτός μονόκλινων & Lux, σε επιλεγμένα δρομολόγια.'],['−20%','Early Offer','Deck, VIP & AB4, κράτηση 45 ημέρες πριν (2026: ταξίδια έως 31/10).'],['−25%','Mid-week','Οικονομική θέση Τρίτη & Τετάρτη (άνοιξη 2026).'],['−40%','Day trip επιστροφή','Economy, καλοκαίρι 2026.'],['%','Δες τι ισχύει σήμερα','Οι προσφορές 2026 είναι από το minoan.gr· κάποιες έχουν λήξει.']]},
+  offers:[['−25%','Άνω των 60 ετών','Πειραιάς–Μήλος–Ηράκλειο.'],['−50 €','Αγόρασε τώρα, πλήρωσε αργότερα','Χωρίς πιστωτική κάρτα, Πειραιάς–Μήλος–Ηράκλειο.'],['έως −20%','Bonus Club','Ελλάδα–Ιταλία.'],['έως −100%','Παιδιά','Πειραιάς–Μήλος–Ηράκλειο.'],['−30%','Island Hopping','Πειραιάς–Μήλος–Ηράκλειο.'],['έως −50%','Φοιτητές','Γραμμές εσωτερικού· και φοιτητικό πρωινό κερασμένο.'],['από 25 €','Φοιτητές σε καμπίνα','Πειραιάς–Μήλος–Ηράκλειο.'],['−30%','Camper & Meals','Ελλάδα–Ιταλία.'],['−20%','Νέοι · άνω των 70','Ελλάδα–Ιταλία.'],['−30%','Αδριατική ⇄ εσωτερικό','Έκπτωση με εισιτήριο της άλλης γραμμής.']]},
  hsw:{name:'HELLENIC SEAWAYS',wc:'#0b2a63',kick:'Hellenic Seaways · Σαρωνικός · Β. Αιγαίο · Κυκλάδες',h1:'Καλώς ήρθες<br>εν πλω.',p:'Με τα Aero Highspeed στον Σαρωνικό σε λίγα λεπτά, και με τα μεγάλα πλοία προς Χίο, Πάρο και Ρόδο.',
   dests:['Πόρος','Πάρος','Ρόδος','Χίος'],
   routes:[['Σαρωνικός','Πειραιάς → Αίγινα → Πόρος → Ύδρα → Σπέτσες',['Πειραιάς','Αίγινα','Πόρος','Ύδρα','Σπέτσες'],'Aero 1–5 Highspeed · 32,2 κν. · 152 επιβάτες'],['Κυκλάδες','Πειραιάς → Πάρος → Νάξος',['Πειραιάς','Πάρος','Νάξος'],'Hellenic Highspeed, Highspeed 3'],['Β. Αιγαίο','Πειραιάς → Χίος → Μυτιλήνη',['Πειραιάς','Χίος','Μυτιλήνη'],'Νήσος Σάμος'],['Δωδεκάνησα','Πειραιάς → Ρόδος',['Πειραιάς','Ρόδος'],'Νήσος Ρόδος']],
@@ -1074,7 +1424,7 @@ function setBrand(k,anim=true){
     $$('#brands button').forEach(b=>b.classList.toggle('act',b.dataset.b===k));
     $('#hKick').textContent=B.kick;$('#hH1').innerHTML=B.h1;$('#hP').textContent=B.p;
     document.title=B.name+(k==='min'?' · Grimaldi Group':' · Attica Group')+' · Concept';$('.nav .group').textContent=k==='min'?'GRIMALDI GROUP':'ATTICA GROUP';
-    renderOffers(k);renderRoutes(k);renderFleet(k);loadHero(k);scrollTo({top:0,behavior:'instant'});layout();onScroll()};
+    renderOffers(k);renderRoutes(k);renderFleet(k);loadHero(k);if(k==='anek'){showSlide(0)}else{clearTimeout(slT);$('#hCopy').classList.remove('off');$('#hCredit').style.opacity=1}scrollTo({top:0,behavior:'instant'});layout();onScroll()};
   if(!anim||reduce)return apply();
   const w=$('#wipe');w.style.setProperty('--wc',B.wc);$('#wipeT').textContent=B.name;w.classList.remove('go');void w.offsetWidth;w.classList.add('go');
   setTimeout(apply,470);
@@ -1085,7 +1435,7 @@ renderOffers('anek');
 
 
 /* ===== MENU overlay ===== */
-const MNU={anek:{img:'img/elyros-hero.jpg',k:'Πιλοτικό πλοίο',ship:'F/B Έλυρος · Πειραιάς ⇄ Χανιά'},bsf:{img:'img/hero-bs2.jpg',k:'Blue Star Ferries',ship:'Blue Star 2 · Δωδεκάνησα'},sff:{img:'img/hero-sf11.jpg',k:'Superfast Ferries',ship:'Superfast XI · Ελλάδα ⇄ Ιταλία'},hsw:{img:'img/hero-hhs.jpg',k:'Hellenic Seaways',ship:'Hellenic Highspeed · Κυκλάδες'},min:{img:'img/hero-kydon.jpg',k:'Minoan Lines · Grimaldi',ship:'Kydon Palace'}};
+const MNU={anek:{img:'img/elyros-hero.jpg',k:'Πιλοτικό πλοίο',ship:'F/B Έλυρος · Πειραιάς ⇄ Χανιά'},bsf:{img:'img/hero-bs2.jpg',k:'Blue Star Ferries',ship:'Blue Star 2 · Δωδεκάνησα'},sff:{img:'img/hero-sf11.jpg',k:'Superfast Ferries',ship:'Superfast XI · Ελλάδα ⇄ Ιταλία'},hsw:{img:'img/hero-hhs.jpg',k:'Hellenic Seaways',ship:'Hellenic Highspeed · Κυκλάδες'},min:{img:'img/min/hero.jpg',k:'Minoan Lines · Grimaldi',ship:'Knossos · Festos · Kydon Palace'}};
 const BNAME={anek:'ANEK LINES',bsf:'BLUE STAR FERRIES',sff:'SUPERFAST FERRIES',hsw:'HELLENIC SEAWAYS',min:'MINOAN LINES'};
 function buildMenu(){const k=brandNow,an=k==='anek';
   const items=an?[['Κράτηση εισιτηρίου','#search','Πειραιάς · Χανιά · Ηράκλειο'],['Καταστρώματα & καμπίνες','#ride','σχέδιο του Έλυρος','deep'],['Θέα από την καμπίνα','#view','εσωτ. · εξωτ. · lux'],['Η νύχτα στο πλοίο','#night','21:30 → 06:00'],['Προσφορές','#offers','έως −50%'],['Στόλος','#fleet','32 πλοία']]
