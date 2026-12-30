@@ -321,7 +321,7 @@ function bgAthens(t){
 
 /* ================= scenes ================= */
 const NAMES={SYS:['ΣΥΣΤΗΜΑ','#3ddc84'],E:['ΕΛΠΙΔΑ','#ffd23f'],F1:['ΚΟΛΛΗΤΗ #1','#ff4fa3'],F2:['ΚΟΛΛΗΤΗ #2','#5ec8ff'],
-  Q:['???','#ffffff'],T:['ΤΑΧΙΡ','#ffffff'],B:['Η ΕΞΕΤΑΣΗ','#ff4a4a']};
+  Q:['???','#ffffff'],B:['Η ΕΞΕΤΑΣΗ','#ff4a4a']};
 const SCENES=[
  {lv:'ΕΠΙΠΕΔΟ 1',nm:'ΧΑΝΙΑ',bg:bgChania,cast:[['E',-14,52,0]],lines:[
   ['SYS','ΚΑΠΟΥ ΣΤΑ ΧΑΝΙΑ, ΜΙΑ ΚΟΠΕΛΑ ΕΙΧΕ ΜΙΑ ΑΠΟΣΤΟΛΗ...'],
@@ -349,12 +349,12 @@ const SCENES=[
   ['Q','ΤΩΡΑ ΕΙΣΑΙ ΚΑΙ ΕΞΥΠΝΗ ΚΑΙ ΜΕ ΤΕΤΟΙΑ ΒΥΖΙΑ... ΑΔΙΚΟ ΓΙΑ ΤΙΣ ΥΠΟΛΟΙΠΕΣ 🔥'],
   ['F1','ΠΟΙΟΣ ΤΑ ΛΕΕΙ ΑΥΤΑ;'],
   ['F2','ΝΟΜΙΖΩ ΞΕΡΟΥΜΕ ΠΟΙΟΣ 👀']]},
- {lv:'ΕΠΟΜΕΝΟ ΕΠΙΠΕΔΟ',nm:'ΑΘΗΝΑ',bg:bgAthens,heart:true,cast:[['T',-14,40,0]],lines:[
+ {lv:'ΕΠΟΜΕΝΟ ΕΠΙΠΕΔΟ',nm:'ΑΘΗΝΑ',bg:bgAthens,heart:true,cast:[['E',-14,40,0]],lines:[
   ['SYS','ΕΠΟΜΕΝΟ ΕΠΙΠΕΔΟ: ΑΘΗΝΑ 🔒'],
-  ['T','ΕΓΩ ΗΜΟΥΝ 😏 ΑΝΕΒΑ ΑΘΗΝΑ ΝΑ ΣΟΥ ΤΑ ΠΩ ΑΠΟ ΚΟΝΤΑ.'],
-  ['SYS','ΚΑΤΑΣΤΑΣΗ ΤΑΧΙΡ: ΚΟΜΠΛΕ ✓ · ΣΕ ΑΝΑΜΟΝΗ: ΕΣΥ ♥'],
+  ['Q','ΑΝΕΒΑ ΑΘΗΝΑ ΝΑ ΣΟΥ ΤΑ ΠΩ ΑΠΟ ΚΟΝΤΑ 😏'],
+  ['E','ΘΑ ΔΟΥΜΕ... 💅'],
   ['SYS','ΤΟ ΕΠΙΠΕΔΟ ΞΕΚΛΕΙΔΩΝΕΙ ΟΤΑΝ ΑΝΕΒΕΙΣ.'],
-  ['T','ΚΑΙ ΚΑΤΙ ΑΚΟΜΑ... ΠΑΤΑ ♥']]}
+  ['SYS','ΚΑΙ ΚΑΤΙ ΑΚΟΜΑ... ΠΑΤΑ ♥']]}
 ];
 
 let si=0,li=0,sceneT=0,busy=true,typing=false,typer=null,curFull='',fight=false,hp=100,bossDead=false,hitT=-9999,parts=[],turn=0,ended=false,started=false;
@@ -395,7 +395,7 @@ function frame(t){
     R(118,8,7,6,'#ffd23f');R(119,5,5,3,'#ffd23f');R(120,6,3,2,'#000');R(121,10,1,2,'#000');}
   S.cast.forEach((c,i)=>{const [x,y]=castPos(c,t,i);drawMap(g,CAST[c[0]].m,CAST[c[0]].p,x,y);
     if(S.party||(S.boss&&bossDead&&li>=5))drawMap(g,CAP,{K:'#ff4fa3',Y:'#ffd23f'},x+2,y-4);
-    if(S.heart&&c[0]==='T'){R(x+11,y+11,2,2,'#ff4fa3');R(x+11,y+13,1,4,'#2bb36a')}});
+});
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.l-=.015;if(p.l<=0){parts.splice(i,1);continue}R(p.x,p.y,2,2,p.c)}
   if($('#game').classList.contains('on'))requestAnimationFrame(frame);
 }
